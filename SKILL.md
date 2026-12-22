@@ -1,20 +1,32 @@
 ---
 name: fintech-research
 description: >
-  100% free, self-hosted equity research toolkit for Copilot with global
-  market support (US, HK, CN). Provides 24 analysis skills across 4 command
-  families (/probe, /dive, /track, /landscape) backed by a local MCP server
-  connecting to yfinance (global quotes), SEC EDGAR (US filings), HKEX News
-  (HK announcements), FRED (US macro), NewsAPI and RSS (global news) - all
-  free, zero subscription required. Use when analyzing stocks, screening
-  sectors, valuing companies, or tracking portfolios.
+  100% free equity research toolkit with global market support (US, HK, CN).
+  Provides 24 analysis skills across 4 command families (/probe, /dive,
+  /track, /landscape): standardized Signal Block outputs, plain-language
+  summaries, plus zero-dependency valuation (DCF, Reverse DCF, EPV, EVA,
+  Monte Carlo) and forensic engines (Beneish M-Score, Altman Z-Score).
+  Data via local MCP server (yfinance, SEC EDGAR, HKEX, FRED - all free)
+  on local agents, or the host's own market-data plugin on hosted agents.
+  Use when analyzing stocks, screening sectors, valuing companies, or
+  tracking portfolios.
 license: MIT
 ---
 
 
 # Fintech Research Toolkit
 
-Transform your AI coding agent into a professional equity research analyst for **global equity markets** — all 100% free and self-hosted. Works with any agent that supports MCP (Copilot, Claude Code, Cursor, Windsurf, etc.).
+Transform your AI agent into a professional equity research analyst for **global equity markets** — all 100% free. Works in two modes:
+
+- **MCP mode** (local agents: Claude Code, Copilot CLI, Cursor, Windsurf): the local MCP server in `mcp-server/` fetches and caches free market data automatically.
+- **Hosted mode** (cloud agents: Kimi, ChatGPT, etc. where no local process can run): **skip the MCP server entirely** and use the host's own market-data plugins/tools (e.g., iFinD, Yahoo Finance plugins) as the data layer. The analysis methodology, valuation engines, forensic checks, and output standards below apply unchanged.
+
+## ⛔ Non-Negotiable Rules (MANDATORY on every analysis)
+
+1. **Latest data first.** Always use the most recently published reporting period available from the data source — never rely on memory or training data for financials. For HK/CN tickers prefer annual + latest interim (quarterly/semi-annual); cross-check the report's publish date. State the exact period used in the Data & Sources header.
+2. **Signal Block required.** Every `/dive`, `/value`, and `/track` output MUST end with the standardized Signal Block (BULLISH/NEUTRAL/BEARISH + Score/10 + Confidence + Horizon + Action + Conviction), followed by a machine-readable JSON footer, followed by the Plain-Language Summary (普通投资者解读: what it means / key drivers / biggest risk / who it suits / next steps). See `community-skills/_shared/signal-block.md`.
+3. **Data & Sources header.** Every analysis opens with: as-of date, exact reporting periods used, data source/tool, and confidence.
+4. **Thesis invalidation.** State the specific conditions under which the thesis breaks, and 3–5 key tracking variables.
 
 ## What This Skill Provides
 
@@ -87,13 +99,15 @@ A local MCP server (`mcp-server/server.py`) providing 10 tools across three mark
 
 ## Setup
 
+**Local agents (MCP mode):**
 ```bash
 git clone https://github.com/fredtai/Fintech-research.git
 cd Fintech-research
 pip install -r requirements.txt
-# Start your agent (Copilot CLI, Claude Code, etc.), then verify the MCP server:
 # /mcp → confirm fintech-data server connected → then /probe, /dive, /track, /landscape
 ```
+
+**Hosted agents (Kimi, ChatGPT, etc.):** no setup — upload this skill package and use the host's market-data plugin as the data source. All command files, skills, and engine logic below work unchanged; only the data-fetch step differs.
 
 ## Optional API Keys (enhanced features, not required)
 
