@@ -135,7 +135,7 @@ Immediately after the Signal Block (before human-readable section), output:
 
 ```json
 {
-  "fintech_research": "1",
+  "fintech_equity_research": "1",
   "skill": "<skill_name>",
   "ticker": "<TICKER or null>",
   "as_of": "<YYYY-MM-DD>",
