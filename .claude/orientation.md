@@ -89,8 +89,8 @@ Contributions go to the **community library**. If you have a lens you use — a 
 ### Installation
 
 ```bash
-git clone https://github.com/fredtai/Fintech-research.git
-cd Fintech-research
+git clone https://github.com/fredtai/fintech-equity-research.git
+cd fintech-equity-research
 pip install -r requirements.txt
 ```
 
