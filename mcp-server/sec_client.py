@@ -39,7 +39,7 @@ _TICKER_PATTERN = re.compile(r"^[A-Z]{1,5}$")
 _DEFAULT_HEADERS = {
     "User-Agent": (
         "FintechResearch-MCP/2.0 "
-        "(https://github.com/fredtai/Fintech-research; "
+        "(https://github.com/fredtai/fintech-equity-research; "
         "sec-edgar-filing-search)"
     ),
     "Accept": "application/atom+xml, application/xml, */*",
