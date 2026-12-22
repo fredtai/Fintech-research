@@ -4,8 +4,8 @@
 
 **The Free Equity Research Agent — Institutional-Grade Analysis for US · HK · CN Markets, Zero Subscription**
 
-[![GitHub Stars](https://img.shields.io/github/stars/fredtai/Fintech-research?style=social)](https://github.com/fredtai/Fintech-research/stargazers)
-[![Version](https://img.shields.io/badge/version-2.2.0-blue.svg)](https://github.com/fredtai/Fintech-research/releases)
+[![GitHub Stars](https://img.shields.io/github/stars/fredtai/fintech-equity-research?style=social)](https://github.com/fredtai/fintech-equity-research/stargazers)
+[![Version](https://img.shields.io/badge/version-3.0.0-blue.svg)](https://github.com/fredtai/fintech-equity-research/releases)
 [![100% Free](https://img.shields.io/badge/cost-%240-brightgreen.svg)](#data-sources--free-forever)
 [![Zero Dependency Core](https://img.shields.io/badge/dependencies-stdlib%20core-brightgreen.svg)](scripts/)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-native-blueviolet.svg)](#-quick-start)
@@ -42,8 +42,8 @@ This project removes the trade-off: **real data + institutional methods + zero c
 ### Install from GitHub
 
 ```bash
-git clone https://github.com/fredtai/Fintech-research.git
-cd Fintech-research
+git clone https://github.com/fredtai/fintech-equity-research.git
+cd fintech-equity-research
 pip install -r requirements.txt
 claude
 ```
@@ -53,9 +53,9 @@ Then inside Claude Code: run `/mcp` to confirm the local server connects, and st
 ### Install from ClawHub
 
 ```bash
-clawhub install fredtai/fintech-research
+clawhub install fredtai/fintech-equity-research
 # or
-npx clawhub@latest install fredtai/fintech-research
+npx clawhub@latest install fredtai/fintech-equity-research
 ```
 
 ### 30-Second Demo
