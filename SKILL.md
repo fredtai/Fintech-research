@@ -7,7 +7,7 @@ description: >
   connecting to yfinance (global quotes), SEC EDGAR (US filings), HKEX News
   (HK announcements), FRED (US macro), NewsAPI and RSS (global news) — all
   free, zero subscription required.
-version: 2.0.2
+version: 2.2.0
 license: Apache-2.0
 metadata:
   openclaw:
