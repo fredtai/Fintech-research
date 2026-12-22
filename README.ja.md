@@ -4,8 +4,8 @@
 
 **無料の株式リサーチエージェント — 米国・香港・中国株に対応する機関水準の分析、サブスク費用ゼロ**
 
-[![GitHub Stars](https://img.shields.io/github/stars/fredtai/Fintech-research?style=social)](https://github.com/fredtai/Fintech-research/stargazers)
-[![Version](https://img.shields.io/badge/version-2.2.0-blue.svg)](https://github.com/fredtai/Fintech-research/releases)
+[![GitHub Stars](https://img.shields.io/github/stars/fredtai/fintech-equity-research?style=social)](https://github.com/fredtai/fintech-equity-research/stargazers)
+[![Version](https://img.shields.io/badge/version-3.0.0-blue.svg)](https://github.com/fredtai/fintech-equity-research/releases)
 [![100% Free](https://img.shields.io/badge/cost-%240-brightgreen.svg)](#-データソース--完全無料)
 [![Zero Dependency Core](https://img.shields.io/badge/dependencies-stdlib%20core-brightgreen.svg)](scripts/)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-native-blueviolet.svg)](#-クイックスタート)
@@ -42,8 +42,8 @@
 ### GitHub からインストール
 
 ```bash
-git clone https://github.com/fredtai/Fintech-research.git
-cd Fintech-research
+git clone https://github.com/fredtai/fintech-equity-research.git
+cd fintech-equity-research
 pip install -r requirements.txt
 claude
 ```
@@ -53,9 +53,9 @@ Claude Code 内で `/mcp` を実行してローカルサーバー接続を確認
 ### ClawHub からインストール
 
 ```bash
-clawhub install fredtai/fintech-research
+clawhub install fredtai/fintech-equity-research
 # または
-npx clawhub@latest install fredtai/fintech-research
+npx clawhub@latest install fredtai/fintech-equity-research
 ```
 
 ---
