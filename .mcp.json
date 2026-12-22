@@ -1,9 +1,0 @@
-{
-  "mcpServers": {
-    "fintech-equity-data": {
-      "type": "stdio",
-      "command": "python",
-      "args": ["mcp-server/server.py"]
-    }
-  }
-}
