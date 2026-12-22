@@ -52,7 +52,7 @@ _ALLOWED_SERIES = {
 _DEFAULT_HEADERS = {
     "User-Agent": (
         "FintechResearch-MCP/2.0 "
-        "(https://github.com/fredtai/Fintech-research; "
+        "(https://github.com/fredtai/fintech-equity-research; "
         "FRED-macro-data-client)"
     ),
     "Accept": "application/json",
