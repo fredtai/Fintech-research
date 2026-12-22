@@ -1,5 +1,5 @@
 ---
-name: fintech-research
+name: fintech-equity-research
 description: >
   100% free equity research toolkit with global market support (US, HK, CN).
   Provides 24 analysis skills across 4 command families (/probe, /dive,
@@ -11,10 +11,11 @@ description: >
   Use when analyzing stocks, screening sectors, valuing companies, or
   tracking portfolios.
 license: MIT
+version: 3.0.0
 ---
 
 
-# Fintech Research Toolkit
+# Fintech Equity Research Toolkit
 
 Transform your AI agent into a professional equity research analyst for **global equity markets** — all 100% free. Works in two modes:
 
@@ -101,10 +102,10 @@ A local MCP server (`mcp-server/server.py`) providing 10 tools across three mark
 
 **Local agents (MCP mode):**
 ```bash
-git clone https://github.com/fredtai/Fintech-research.git
-cd Fintech-research
+git clone https://github.com/fredtai/fintech-equity-research.git
+cd fintech-equity-research
 pip install -r requirements.txt
-# /mcp → confirm fintech-data server connected → then /probe, /dive, /track, /landscape
+# /mcp → confirm fintech-equity-data server connected → then /probe, /dive, /track, /landscape
 ```
 
 **Hosted agents (Kimi, ChatGPT, etc.):** no setup — upload this skill package and use the host's market-data plugin as the data source. All command files, skills, and engine logic below work unchanged; only the data-fetch step differs.
