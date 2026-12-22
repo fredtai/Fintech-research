@@ -1,53 +1,20 @@
 ---
 name: fintech-research
 description: >
-  100% free, self-hosted equity research toolkit for Claude Code with global
+  100% free, self-hosted equity research toolkit for Copilot with global
   market support (US, HK, CN). Provides 24 analysis skills across 4 command
   families (/probe, /dive, /track, /landscape) backed by a local MCP server
   connecting to yfinance (global quotes), SEC EDGAR (US filings), HKEX News
-  (HK announcements), FRED (US macro), NewsAPI and RSS (global news) — all
-  free, zero subscription required.
-version: 2.2.0
-license: Apache-2.0
-metadata:
-  openclaw:
-    tags:
-      - fintech
-      - equity-research
-      - us-stocks
-      - hong-kong-stocks
-      - a-shares
-      - yfinance
-      - sec-edgar
-      - hkex
-      - fred
-      - free-data
-      - claude-code
-      - mcp
-      - finance
-      - investing
-    category: Data & APIs
-    languages:
-      - en
-      - zh-CN
-      - ja
-    requires:
-      - description: "Python 3.10+ with pip"
-        command: "python3 --version"
-      - description: "Claude Code CLI"
-        command: "claude --version"
-    env:
-      - name: FRED_API_KEY
-        description: "Optional. Free API key from fred.stlouisfed.org for US macro data"
-        required: false
-      - name: NEWS_API_KEY
-        description: "Optional. Free API key from newsapi.org for global news signals"
-        required: false
+  (HK announcements), FRED (US macro), NewsAPI and RSS (global news) - all
+  free, zero subscription required. Use when analyzing stocks, screening
+  sectors, valuing companies, or tracking portfolios.
+license: MIT
 ---
+
 
 # Fintech Research Toolkit
 
-Transform Claude Code into a professional equity research agent for **global equity markets** — all 100% free and self-hosted.
+Transform your AI coding agent into a professional equity research analyst for **global equity markets** — all 100% free and self-hosted. Works with any agent that supports MCP (Copilot, Claude Code, Cursor, Windsurf, etc.).
 
 ## What This Skill Provides
 
@@ -62,8 +29,15 @@ Transform Claude Code into a professional equity research agent for **global equ
 
 ### 24 Analysis Skills
 
-- **9 Anthropic official skills** (Apache 2.0): initiating-coverage, earnings-preview, earnings-analysis, model-update, morning-note, catalyst-calendar, thesis-tracker, idea-generation, sector-overview
-- **14 Community skills**: themes, supply-chain, alt-plays, business-model, financial-forensics, earnings-scorecard, reporting-quality, management, watchlist, thesis-check, event-radar, yield-curve, trade-flows, labor-market
+- **14 Core skills**: themes, supply-chain, alt-plays, business-model, financial-forensics, earnings-scorecard, reporting-quality, management, watchlist, thesis-check, event-radar, yield-curve, trade-flows, labor-market
+- **Deep-dive workflows** (initiating-coverage, earnings-analysis, thesis-tracker, etc.) provided inline within the core skill set
+
+### Valuation & Forensic Engines (Zero-Dependency Scripts)
+
+| Script | Capability |
+|--------|------------|
+| `scripts/valuation.py` | 3-scenario DCF, Reverse DCF, EPV, EVA, Monte Carlo, PVGO, Kelly-lite sizing — stdlib only |
+| `scripts/forensic.py` | Beneish M-Score, Altman Z-Score, earnings quality, red-flag detector, A/B/C/D credibility grade — stdlib only |
 
 ### Free Data MCP Server
 
@@ -117,8 +91,8 @@ A local MCP server (`mcp-server/server.py`) providing 10 tools across three mark
 git clone https://github.com/fredtai/Fintech-research.git
 cd Fintech-research
 pip install -r requirements.txt
-claude
-# /mcp to verify → then /probe, /dive, /track, /landscape
+# Start your agent (Copilot CLI, Claude Code, etc.), then verify the MCP server:
+# /mcp → confirm fintech-data server connected → then /probe, /dive, /track, /landscape
 ```
 
 ## Optional API Keys (enhanced features, not required)
@@ -128,9 +102,11 @@ claude
 
 ## Personalization
 
-- `.claude/mode.md` — `new` or `experienced`
+- `.claude/mode.md` — `new` or `experienced` investor mode
 - `.claude/style.md` — depth(quick/balanced/deep), tone(professional/conversational), coverage(global/us-only/hk-only)
+
+> The `.claude/` directory is the conventional location for agent instructions. Agents following the Agent Skills standard read these files regardless of vendor.
 
 ## License
 
-Apache 2.0 — Community skills and scaffolding. Anthropic skills bundle is also Apache 2.0 (vendored from `anthropics/financial-services`).
+MIT — see LICENSE file.
