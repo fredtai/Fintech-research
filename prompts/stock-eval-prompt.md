@@ -129,7 +129,7 @@ What could make the stock go UP in the next 6-12 months?
 
 ```json
 {
-  "fintech_research": "1",
+  "fintech_equity_research": "1",
   "mode": "pure_prompt",
   "signal": "BULLISH|NEUTRAL|BEARISH",
   "score": 0.0,
