@@ -48,7 +48,7 @@ _QUERY_PATTERN = re.compile(r"^[\w\s\-.,;:!?'\"()/&@+$*=|<>]+$")
 _DEFAULT_HEADERS = {
     "User-Agent": (
         "FintechResearch-MCP/2.0 "
-        "(https://github.com/fredtai/Fintech-research; "
+        "(https://github.com/fredtai/fintech-equity-research; "
         "news-aggregator)"
     ),
     "Accept": "application/json, application/rss+xml, text/xml, */*",
