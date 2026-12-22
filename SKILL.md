@@ -11,17 +11,25 @@ description: >
   Use when analyzing stocks, screening sectors, valuing companies, or
   tracking portfolios.
 license: MIT
-version: 3.0.1
+version: 3.0.2
+displayName: Fintech Equity Research
+author: fredtai
+tags:
+  - equity-research
+  - valuation
+  - forensic-accounting
+  - financial-analysis
+  - us-hk-cn-markets
 
 metadata:
   data-classification: public
   network-egress:
-    - https://query1.finance.yahoo.com
-    - https://query2.finance.yahoo.com
-    - https://data.sec.gov
-    - https://www1.hkexnews.hk
-    - https://api.stlouisfed.org
-    - https://newsapi.org
+    - "https://query1.finance.yahoo.com"
+    - "https://query2.finance.yahoo.com"
+    - "https://data.sec.gov"
+    - "https://www1.hkexnews.hk"
+    - "https://api.stlouisfed.org"
+    - "https://newsapi.org"
   scopes:
     - read:market-data
     - read:financial-statements
