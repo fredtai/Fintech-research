@@ -25,7 +25,7 @@ except ImportError:
     print("ERROR: mcp package not installed. Run: pip install mcp", file=sys.stderr)
     sys.exit(1)
 
-mcp = FastMCP("fintech-data")
+mcp = FastMCP("fintech-equity-data")
 cache = Cache(db_path=os.path.join(DIR, "cache.db"))
 ds = UnifiedDataSource(cache)
 
