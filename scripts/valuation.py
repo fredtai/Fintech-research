@@ -12,8 +12,10 @@ Implements:
 
 All calculations use pure Python stdlib. No pandas, no numpy.
 
-Reference: Based on rollingSirius/equity-research-skill (MIT License),
-rewritten for zero-dependency constraint.
+Third-Party Attribution: Adapted from rollingSirius/equity-research-skill
+(https://github.com/rollingSirius/equity-research-skill), MIT License.
+Rewritten for zero-dependency constraint (pure Python stdlib).
+MIT License terms: https://opensource.org/licenses/MIT
 """
 import json, math, random, sys, argparse
 from datetime import datetime
