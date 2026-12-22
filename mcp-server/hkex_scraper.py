@@ -32,7 +32,7 @@ _STOCK_CODE_PATTERN = re.compile(r"^\d{4,5}$")
 _DEFAULT_HEADERS = {
     "User-Agent": (
         "FintechResearch-MCP/2.0 "
-        "(https://github.com/fredtai/Fintech-research; "
+        "(https://github.com/fredtai/fintech-equity-research; "
         "HKEX-public-disclosure-scraper)"
     ),
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
