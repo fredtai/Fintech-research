@@ -11,7 +11,36 @@ description: >
   Use when analyzing stocks, screening sectors, valuing companies, or
   tracking portfolios.
 license: MIT
-version: 3.0.0
+version: 3.0.1
+
+metadata:
+  data-classification: public
+  network-egress:
+    - https://query1.finance.yahoo.com
+    - https://query2.finance.yahoo.com
+    - https://data.sec.gov
+    - https://www1.hkexnews.hk
+    - https://api.stlouisfed.org
+    - https://newsapi.org
+  scopes:
+    - read:market-data
+    - read:financial-statements
+    - read:filings
+    - read:macro-data
+    - write:local-cache
+  env-required: optional
+  env-vars:
+    - FRED_API_KEY
+    - NEWS_API_KEY
+  third-party-licenses:
+    - package: anthropic-equity-research-skills
+      license: Apache-2.0
+      source: github.com/anthropics/financial-services
+      attribution: vendored with LICENSE and NOTICE preserved in-tree
+    - package: equity-research-skill valuation engine
+      license: MIT
+      source: github.com/rollingSirius/equity-research-skill
+      attribution: rewritten in scripts/valuation.py; credit in source header and .claude/commands/value.md
 ---
 
 
