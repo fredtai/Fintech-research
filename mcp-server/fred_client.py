@@ -14,6 +14,7 @@ Network behavior:
 
 Free API key registration: https://fred.stlouisfed.org/docs/api/api_key.html
 """
+import json
 import os
 import re
 import requests
@@ -143,7 +144,7 @@ def get_series(series_id, start_date=None, end_date=None, limit=100):
                 }
 
         resp.raise_for_status()
-        data = resp.json()
+        data = json.loads(content)
 
         observations = [
             {"date": o["date"], "value": o["value"]}

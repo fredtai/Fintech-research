@@ -222,7 +222,7 @@ def generate_report(d, company_name='Company'):
     z = altman_z_score(d)
     z_interp = interpret_z_score(z)
     print(f"  Z-Score: {z:.2f}")
-    print(f"  Zones: > 2.99 Safe | 1.81-2.99 Grey | < 1.81 Distress")
+    print("  Zones: > 2.99 Safe | 1.81-2.99 Grey | < 1.81 Distress")
     print(f"  {z_interp['emoji']} {z_interp['zone']} ZONE: {z_interp['label']}")
     print(f"\n  Plain Language: {z_interp['plain']}")
     
@@ -232,7 +232,7 @@ def generate_report(d, company_name='Company'):
     cfo = d.get('cfo', 0)
     ni = d.get('net_income', 0)
     ratio, eq_interp = earnings_quality(cfo, ni)
-    if ratio:
+    if ratio is not None:
         print(f"  CFO / Net Income: {ratio:.2f}x")
         print(f"  {eq_interp['emoji']} QUALITY: {eq_interp['quality']}")
         print(f"\n  Plain Language: {eq_interp['plain']}")
@@ -260,7 +260,7 @@ def generate_report(d, company_name='Company'):
     if z < 1.81: risk_score += 2
     elif z < 2.99: risk_score += 1
     
-    if ratio and ratio < 0.8: risk_score += 1
+    if ratio is not None and ratio < 0.8: risk_score += 1
     
     risk_score += len([f for f in flags if f['severity'] == 'HIGH']) * 2
     risk_score += len([f for f in flags if f['severity'] == 'MEDIUM']) * 1

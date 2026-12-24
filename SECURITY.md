@@ -47,7 +47,7 @@ pandas>=2.0.0       # Data manipulation (BSD license)
 requests>=2.31.0    # HTTP client (Apache 2.0)
 beautifulsoup4>=4.12.0  # HTML parsing (MIT license)
 feedparser>=6.0.10  # RSS parsing (BSD license)
-mcp>=1.0.0          # MCP SDK (MIT license)
+mcp>=1.12.0,<2      # MCP SDK (MIT license)
 httpx>=0.27.0       # HTTP client (BSD license)
 ```
 

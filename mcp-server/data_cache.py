@@ -40,6 +40,10 @@ class Cache:
             );
             CREATE INDEX IF NOT EXISTS idx_price ON price_history(ticker);
         """)
+        # Migrate legacy caches once. Undated records must be refreshed.
+        conn.execute("BEGIN IMMEDIATE")
+        if "expires_at" not in {row[1] for row in conn.execute("PRAGMA table_info(fundamentals)")}:
+            conn.execute("ALTER TABLE fundamentals ADD COLUMN expires_at REAL")
         conn.commit()
 
         if self.db_path != ":memory:":
@@ -100,7 +104,7 @@ class Cache:
         try:
             conn = self._connect()
             try:
-                cur = conn.execute("SELECT data FROM fundamentals WHERE ticker = ?", (ticker,))
+                cur = conn.execute("SELECT data FROM fundamentals WHERE ticker = ? AND expires_at > ?", (ticker, datetime.now().timestamp()))
                 row = cur.fetchone()
                 return json.loads(row[0]) if row else None
             finally:
@@ -108,13 +112,13 @@ class Cache:
         except Exception:
             return None
 
-    def set_fundamentals(self, ticker, data):
+    def set_fundamentals(self, ticker, data, ttl_seconds=86400):
         try:
             conn = self._connect()
             try:
                 conn.execute(
-                    "INSERT OR REPLACE INTO fundamentals (ticker, data) VALUES (?, ?)",
-                    (ticker, json.dumps(data, default=str)),
+                    "INSERT OR REPLACE INTO fundamentals (ticker, data, expires_at) VALUES (?, ?, ?)",
+                    (ticker, json.dumps(data, default=str), datetime.now().timestamp() + ttl_seconds),
                 )
                 conn.commit()
             finally:

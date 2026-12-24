@@ -17,8 +17,7 @@ Third-Party Attribution: Adapted from rollingSirius/equity-research-skill
 Rewritten for zero-dependency constraint (pure Python stdlib).
 MIT License terms: https://opensource.org/licenses/MIT
 """
-import json, math, random, sys, argparse
-from datetime import datetime
+import json, random, sys, argparse
 
 def d(msg): raise ValueError(f"[Config Error] {msg}")
 
@@ -160,7 +159,7 @@ def run_eva(c, top):
     if rr is not None and roiic is not None:
         g_implied = rr * roiic
         print(f"  Consistency Check: g = Reinvestment Rate {rr:.0%} × ROIIC {roiic:.1%} = {g_implied:.1%}")
-        print(f"  (If DCF assumes higher growth, it implies external capital or inconsistent assumptions)")
+        print("  (If DCF assumes higher growth, it implies external capital or inconsistent assumptions)")
     pv_eva, ic_t, nopat_t = 0.0, ic, nopat
     for t in range(1, fade + 1):
         spread_t = spread0 * (1 - t / fade)
@@ -284,7 +283,7 @@ def human_summary(results, cfg):
     weighted = sum(sc.get('prob', 0) * results[sc['name']]['per_share'] for sc in cfg.get('scenarios', []))
     upside = (weighted / price - 1) * 100 if price else 0
     
-    print(f"\n📊 WHAT THIS MEANS:")
+    print("\n📊 WHAT THIS MEANS:")
     print(f"   Our model says the stock is worth about ${weighted:.2f}")
     print(f"   The current price is ${price:.2f}")
     
@@ -293,20 +292,20 @@ def human_summary(results, cfg):
         print(f"   💡 Think of it like buying a $100 bill for ${100/(1+upside/100):.0f}")
     elif upside > 5:
         print(f"   → MODERATE UPSIDE: {upside:.0f}% (somewhat undervalued)")
-        print(f"   💡 A reasonable buy if you believe the assumptions")
+        print("   💡 A reasonable buy if you believe the assumptions")
     elif upside > -5:
         print(f"   → FAIRLY VALUED: {upside:.0f}% (priced about right)")
-        print(f"   💡 Neither cheap nor expensive; hold or wait for a dip")
+        print("   💡 Neither cheap nor expensive; hold or wait for a dip")
     elif upside > -20:
         print(f"   → OVERVALUED: {upside:.0f}% (priced above fair value)")
-        print(f"   ⚠️  You're paying more than it's worth; risk of correction")
+        print("   ⚠️  You're paying more than it's worth; risk of correction")
     else:
         print(f"   → SIGNIFICANTLY OVERVALUED: {upside:.0f}% (bubble territory?)")
-        print(f"   🚨 Strong sell signal; price assumes unrealistic growth")
+        print("   🚨 Strong sell signal; price assumes unrealistic growth")
     
     # Scenario analysis
     if cfg.get('scenarios'):
-        print(f"\n🎲 SCENARIO ANALYSIS:")
+        print("\n🎲 SCENARIO ANALYSIS:")
         for sc in cfg['scenarios']:
             r = results.get(sc['name'])
             if r:
@@ -318,14 +317,14 @@ def human_summary(results, cfg):
     avg_tv = sum(r['tv_share'] for r in results.values()) / len(results) if results else 0
     if avg_tv > 0.7:
         print(f"\n⚠️  CAUTION: {avg_tv:.0%} of the value comes from 'terminal value' (years 10+)")
-        print(f"   This means the stock's worth depends heavily on distant future assumptions.")
-        print(f"   If those assumptions are wrong, the real value could be much lower.")
+        print("   This means the stock's worth depends heavily on distant future assumptions.")
+        print("   If those assumptions are wrong, the real value could be much lower.")
     
     # Reverse DCF insight
     if cfg.get('reverse') and price:
         rev = reverse_dcf(price, cfg['shares'], cfg.get('net_debt', 0), cfg['wacc'], cfg['terminal_g'],
                          cfg['reverse']['interim_fcf'], cfg['reverse']['steady_margins'], cfg['reverse'].get('base_revenue'))
-        print(f"\n🔍 WHAT THE MARKET EXPECTS (Reverse DCF):")
+        print("\n🔍 WHAT THE MARKET EXPECTS (Reverse DCF):")
         implied_growth = [r['implied_cagr'] for r in rev['rows'] if r['implied_cagr'] is not None]
         if implied_growth:
             avg_g = sum(implied_growth) / len(implied_growth)
@@ -337,22 +336,22 @@ def human_summary(results, cfg):
             else:
                 print(f"   → LOW EXPECTATIONS: {avg_g:.0%} growth is conservative; market may be too pessimistic")
     
-    print(f"\n✅ WHO THIS SUITS:")
+    print("\n✅ WHO THIS SUITS:")
     if upside > 15:
-        print(f"   • Long-term investors (1-3 year horizon)")
-        print(f"   • Value-oriented buyers looking for a margin of safety")
-        print(f"   • People comfortable with volatility (price may drop before rising)")
+        print("   • Long-term investors (1-3 year horizon)")
+        print("   • Value-oriented buyers looking for a margin of safety")
+        print("   • People comfortable with volatility (price may drop before rising)")
     elif upside < -10:
-        print(f"   • Short sellers (betting on price decline)")
-        print(f"   • Current holders considering taking profits")
-        print(f"   • NOT for new buyers at current price")
+        print("   • Short sellers (betting on price decline)")
+        print("   • Current holders considering taking profits")
+        print("   • NOT for new buyers at current price")
     else:
-        print(f"   • Existing holders (hold, don't add)")
-        print(f"   • Wait for a better entry point or new information")
+        print("   • Existing holders (hold, don't add)")
+        print("   • Wait for a better entry point or new information")
     
-    print(f"\n📅 NEXT STEPS:")
-    print(f"   1. Verify the assumptions (revenue growth, margins, WACC)")
-    print(f"   2. Check next earnings date: if results miss, re-run this analysis")
+    print("\n📅 NEXT STEPS:")
+    print("   1. Verify the assumptions (revenue growth, margins, WACC)")
+    print("   2. Check next earnings date: if results miss, re-run this analysis")
     print(f"   3. Set a price alert: buy below ${weighted * 0.85:.2f} (15% margin of safety)")
 
 # ============================================================
@@ -369,18 +368,26 @@ def run(cfg):
 
     print(f"=== INPUTS === Shares: {shares} | Net Debt: {nd} | WACC: {wacc:.1%} | Terminal g: {g:.1%}" + (f" | Price: {price}" if price else ""))
 
-    weighted, probs, results = 0.0, 0.0, {}
+    scenarios = cfg.get('scenarios') or []
+    names = [need(sc, 'name', 'scenario') for sc in scenarios]
+    if len(set(names)) != len(names):
+        d("Scenario names must be unique")
+    weighted_run = any('prob' in sc for sc in scenarios)
+    if weighted_run:
+        weights = [need(sc, 'prob', 'scenario') for sc in scenarios]
+        if not all(isinstance(p, (int, float)) and 0 <= p <= 1 for p in weights) or abs(sum(weights) - 1) > 1e-6:
+            d("Scenario probabilities must be in [0, 1] and sum to 1")
+    weighted, results = 0.0, {}
     if cfg.get('scenarios'):
         print("\n=== SCENARIO DCF ===")
         for sc in cfg['scenarios']:
             r = dcf_value(sc, wacc, g, shares, nd)
             results[sc['name']] = r
-            p = sc.get('prob', 0.0); probs += p; weighted += p * r['per_share']
+            weighted += sc.get('prob', 0.0) * r['per_share']
+            probability = f"p={sc['prob']:.0%}" if weighted_run else "unweighted"
             tv_warn = " ⚠TV>80%" if r['tv_share'] > 0.80 else ""
-            print(f"  {sc['name']:<8} p={p:.0%}  EV {r['ev']:>9,.0f} | Per Share {r['per_share']:>7,.1f} | Exit P/FCF {r['exit_pfcf']:.1f}x | TV% {r['tv_share']:.0%}{tv_warn}")
-        if abs(probs - 1.0) > 1e-6:
-            print(f"  [WARNING] Probabilities sum to {probs:.2f} ≠ 1")
-        else:
+            print(f"  {sc['name']:<8} {probability}  EV {r['ev']:>9,.0f} | Per Share {r['per_share']:>7,.1f} | Exit P/FCF {r['exit_pfcf']:.1f}x | TV% {r['tv_share']:.0%}{tv_warn}")
+        if weighted_run:
             print(f"  ── Probability-Weighted Fair Value: {weighted:,.1f}/share" + (f" ({weighted/price-1:+.0%} vs current)" if price else ""))
 
     if cfg.get('sensitivity') and cfg.get('scenarios'):
@@ -406,8 +413,9 @@ def run(cfg):
     if cfg.get('epv'): run_epv(cfg['epv'])
     if cfg.get('eva'): run_eva(cfg['eva'], cfg)
     if cfg.get('montecarlo'): run_montecarlo(cfg['montecarlo'], cfg)
-    run_position(results, cfg)
-    human_summary(results, cfg)
+    if weighted_run:
+        run_position(results, cfg)
+        human_summary(results, cfg)
 
     if price and cfg.get('range_low') and cfg.get('range_high'):
         lo, hi = cfg['range_low'], cfg['range_high']

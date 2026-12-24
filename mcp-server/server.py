@@ -6,7 +6,8 @@ Data: yfinance (HK+US), HKEX, FRED, NewsAPI, RSS, SEC EDGAR.
 """
 import os
 import sys
-import json
+from contextlib import closing
+from pathlib import Path
 
 DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, DIR)
@@ -22,7 +23,7 @@ from fiscal_utils import fiscal_calendar_tool
 try:
     from mcp.server.fastmcp import FastMCP
 except ImportError:
-    print("ERROR: mcp package not installed. Run: pip install mcp", file=sys.stderr)
+    print("ERROR: mcp package not installed. Install compatible dependencies with pip install -r requirements.txt", file=sys.stderr)
     sys.exit(1)
 
 mcp = FastMCP("fintech-equity-data")
@@ -39,7 +40,6 @@ _STOCK_CODE_RE = re.compile(r"^\d{1,6}$")
 _ALLOWED_PERIODS = {"1d", "5d", "1mo", "3mo", "6mo", "1y", "2y", "5y", "10y", "ytd", "max"}
 _ALLOWED_INTERVALS = {"1d", "5d", "1wk", "1mo", "3mo"}
 _ALLOWED_SOURCES = {"newsapi", "rss"}
-_ALLOWED_ACTIONS = {"get", "list", "quarter_end", "fiscal_year"}
 _READONLY_SQL = re.compile(r"^\s*(select|with|explain|pragma)\b", re.IGNORECASE)
 _FORBIDDEN_SQL = re.compile(
     r"\b(insert|update|delete|drop|alter|create|replace|attach|detach|vacuum|reindex)\b",
@@ -76,14 +76,14 @@ def run_sql(query: str, params: list = None) -> dict:
     if ";" in query.strip().rstrip(";"):
         return {"error": "multiple statements not allowed", "rows": [], "row_count": 0}
     try:
-        conn = sqlite3.connect(os.path.join(DIR, "cache.db"))
-        conn.row_factory = sqlite3.Row
-        c = conn.cursor()
-        c.execute(query, params or [])
-        rows = c.fetchmany(20)
-        columns = [d[0] for d in c.description] if c.description else []
-        result = [{k: r[k] for k in columns} for r in rows]
-        return {"columns": columns, "rows": result, "row_count": len(result)}
+        uri = (Path(DIR) / "cache.db").resolve().as_uri() + "?mode=ro"
+        with closing(sqlite3.connect(uri, uri=True)) as conn:
+            conn.execute("PRAGMA query_only=ON")
+            conn.row_factory = sqlite3.Row
+            cursor = conn.execute(query, params or [])
+            columns = [d[0] for d in cursor.description or ()]
+            rows = [dict(row) for row in cursor.fetchmany(20)]
+            return {"columns": columns, "rows": rows, "row_count": len(rows)}
     except Exception as e:
         return {"error": str(e), "mock": True, "rows": [], "row_count": 0}
 
@@ -148,9 +148,7 @@ def get_news_signals(query: str, source: str = "newsapi", limit: int = 5) -> dic
 def fiscal_calendar(
     action: str, ticker: str = None, fiscal_year: int = None, quarter: int = None
 ) -> dict:
-    """Fiscal calendar utility."""
-    if action not in _ALLOWED_ACTIONS:
-        return {"error": f"action must be one of {sorted(_ALLOWED_ACTIONS)}"}
+    """List calendars (list), look up a ticker (get/fiscal_year), or request quarter_end with fiscal_year and quarter."""
     if ticker is not None and not _valid_ticker(ticker):
         return {"error": "invalid ticker format"}
     if fiscal_year is not None and not (2000 <= int(fiscal_year) <= 2100):
@@ -168,9 +166,8 @@ def batch_ticker_info(tickers: list) -> dict:
     clean = [t for t in tickers[:10] if _valid_ticker(t)]
     if not clean:
         return {"error": "no valid tickers provided"}
-    results = []
-    for t in clean:
-        results.append(ds.get_ticker_info(t))
+    by_ticker = {t: ds.get_ticker_info(t) for t in dict.fromkeys(clean)}
+    results = [by_ticker[t] for t in clean]
     return {"results": results, "count": len(results)}
 
 

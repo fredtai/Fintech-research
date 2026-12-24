@@ -13,7 +13,7 @@ Every skill fetches the **same fields** through whichever data layer the host pr
 |---|---|---|
 | Current price, market cap | `get_ticker_info` | host quote/fundamentals tool |
 | Price history (momentum) | `get_price_history` | host K-line/history tool |
-| Financial statements (multi-year) | `get_ticker_info` → financials | host financial-statement tool |
+| Financial statements (multi-year) | Extract from issuer filings via SEC/HKEX links. `get_ticker_info` provides a snapshot only. | host financial-statement tool |
 | US filings | `get_sec_filings` | host filings/EDGAR tool |
 | HK announcements | `get_hkex_disclosures` | host announcements tool |
 | Macro series (rates, CPI) | `get_macro_data` | host macro tool |
@@ -34,6 +34,9 @@ sector, currency, reporting_period (exact!)
 ```
 
 ## Rules
+
+- Treat `mock: true`, errors and missing fields as unavailable. Never feed synthetic values into ratings, valuations or recommendations. Check each batch item individually.
+- Check `regularMarketTime` before using `regularMarketPrice`. Cached fundamentals can be up to 24 hours old. For AH spreads use same-date closes in a common currency.
 
 1. **Latest period first** — most recently published reporting period; never training data. State the exact period in the Data & Sources header.
 2. **Cross-market tickers** — HK: `0700.HK`; A-share: `600519.SS` / `000858.SZ`; US: plain ticker.

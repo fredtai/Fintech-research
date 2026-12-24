@@ -140,7 +140,7 @@ def search_disclosures(stock_code, category="announcements", since=None, limit=5
         return {"announcements": [], "count": 0, "error": f"SSL verification failed: {e}"}
     except requests.exceptions.Timeout:
         return {"announcements": [], "count": 0, "error": "Request timed out (30s)"}
-    except Exception as e:
+    except Exception:
         # Fallback to mock data on any error
         return _mock_disclosures(str(stock_code).strip(), limit)
 

@@ -6,13 +6,13 @@
 
 | 工具 | 資料來源 | 免費依據 | 港股支援 | 頻率限制 | 快取 |
 |------|----------|----------|----------|----------|------|
-| `run_sql` | yfinance + SQLite | 開源 | 是 | 不適用 | 4h |
+| `run_sql` | yfinance + SQLite | 開源 | 是 | 不適用 | — |
 | `get_ticker_info` | yfinance | 公開數據 | 是 | 禮貌訪問 | 24h |
 | `get_price_history` | yfinance | 公開數據 | 是 | 禮貌訪問 | 1h |
-| `get_sec_filings` | SEC EDGAR | 免費官方 API | 否（僅美股） | 10 次/秒 | 24h |
-| `get_hkex_disclosures` | HKEX 披露易 | 免費公開訪問 | 是 | 間隔 2 秒 | 4h |
-| `get_macro_data` | FRED | 免費官方 API | 不適用 | 120 次/分鐘 | 24h |
-| `get_news_signals` | NewsAPI + RSS | 免費額度 | 是 | 100 次/天（NewsAPI） | 30min |
+| `get_sec_filings` | SEC EDGAR | 免費官方 API | 否（僅美股） | 10 次/秒 | — |
+| `get_hkex_disclosures` | HKEX 披露易 | 免費公開訪問 | 是 | 間隔 2 秒 | — |
+| `get_macro_data` | FRED | 免費官方 API | 不適用 | 120 次/分鐘 | — |
+| `get_news_signals` | NewsAPI + RSS | 免費額度 | 是 | 100 次/天（NewsAPI） | — |
 | `fiscal_calendar` | 本地 JSON | 自行維護 | 是 | 不適用 | 靜態 |
 | `batch_ticker_info` | yfinance | 公開數據 | 是 | 每次最多 10 檔 | 24h |
 | `get_ah_spread` | yfinance | 公開數據 | 是 | 每次最多 10 檔 | 1h |
@@ -20,7 +20,7 @@
 ## 工具詳情
 
 ### run_sql
-對本地 SQLite 快取資料庫執行任意 SQL 查詢。
+唯讀查詢本機 SQLite 快取，最多回傳 20 列。
 - **輸入**：SQL 查詢字串
 - **輸出**：JSON 結果集
 - **用途**：跨標的複雜篩選、歷史對比
@@ -63,18 +63,18 @@
 
 ### fiscal_calendar
 查詢主要港股公司的財年截止日。
-- **輸入**：標的代碼（如 `0700.HK`）
+- **輸入** — `action="list"` / `action="get", ticker="9988.HK"` / `action="quarter_end", ticker="9988.HK", fiscal_year=2026, quarter=1`
 - **輸出**：財年截止月份、財季映射 JSON
 - **港股支援**：是——覆蓋 15+ 家主要港股公司
 
 ### batch_ticker_info
 一次呼叫高效獲取多檔標的資訊。
 - **輸入**：標的代碼陣列（最多 10 個）
-- **輸出**：以代碼為鍵的 JSON 物件
+- `{"results": [...], "count": n}`
 - **港股支援**：是——支援美股 + 港股混合批量
 
 ### get_ah_spread
 計算兩地上市公司的 A 股對 H 股溢價/折讓價差。
-- **輸入**：H 股代碼（如 `0700.HK`）或 A 股代碼
-- **輸出**：AH 價格、溢價/折讓百分比、最後更新時間的 JSON
+- `h_ticker="2318.HK"`
+- 最近共同交易日的收盤價、每港元兌人民幣匯率及日期。 `spread_pct = (a_price_cny / (h_price * cny_per_hkd) - 1) * 100`
 - **港股支援**：是——南向通資金流分析的核心功能
