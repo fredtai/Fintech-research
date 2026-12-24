@@ -4,6 +4,6 @@ new
 
 <!--
   Modes:
-    - "new"          → Claude presents orientation and capability map at session start.
-    - "experienced"  → Claude skips orientation. Skill invocations get straight to work.
+    - "new"          → The agent presents orientation and capability map at session start.
+    - "experienced"  → Skips orientation. Skill invocations get straight to work.
 -->
