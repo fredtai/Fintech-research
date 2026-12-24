@@ -1,0 +1,16 @@
+.DS_Store
+*.pyc
+__pycache__/
+.env
+.env.local
+node_modules/
+local/
+
+# MCP server cache and logs
+mcp-server/cache.db
+mcp-server/*.log
+mcp-server/__pycache__/
+
+# Virtual environments
+venv/
+.venv/
