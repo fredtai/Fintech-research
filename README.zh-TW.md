@@ -83,8 +83,8 @@ Claude: [透過本地 MCP 獲取真實數據 → 執行分析 → 輸出訊號�
 └──────────────────────────────┬─────────────────────────────────────┘
                                │
                     ┌──────────▼──────────┐
-                    │   命令調度層          │  .claude/commands/*.md
-                    │  + 技能庫            │  community-skills/（24 個）
+                    │   命令調度層          │  commands/*.md
+                    │  + 技能庫            │  skills/（24 個）
                     └──────────┬────────────┘
                                │
               ┌────────────────┼─────────────────────┐
@@ -219,8 +219,9 @@ python3 scripts/forensic.py --demo-manipulative   # → D 級 🚨
 
 ```
 ├── .mcp.json                     # 本地 MCP 伺服器註冊
-├── .claude/                      # 命令 + mode/style 配置
-├── community-skills/             # 24 個技能: probe(3) dive(5) track(3) landscape(3) + shared
+├── commands/                     # 5 command dispatchers
+├── config/                       # mode/style presets
+├── skills/                       # 24 個技能: probe(3) dive(5) track(3) landscape(3) + shared
 │   └── _shared/signal-block.md   # 輸出標準（EN + 中文）
 ├── anthropic-equity-research-skills/  # 內建深度研究深度研究參考（懶加載）
 ├── mcp-server/                   # FastMCP 伺服器：SQLite 快取 + 各數據源客戶端
