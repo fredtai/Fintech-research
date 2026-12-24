@@ -92,7 +92,7 @@ WHERE ticker = '<TICKER>'
 ## What to avoid
 
 - Don't restate what the data shows. Skills teach the lens, not the answer.
-- Don't write tutorials about MCP server internals or Claude Code itself.
+- Don't write tutorials about MCP server internals or any specific agent platform.
 - Don't add procedural ceremony. If the skill can be expressed as one paragraph, write one paragraph.
 - Don't include SQL in skill cards (only in `-workflow.md` files).
 
