@@ -8,7 +8,7 @@
 [![Version](https://img.shields.io/badge/version-3.0.0-blue.svg)](https://github.com/fredtai/fintech-equity-research/releases)
 [![100% Free](https://img.shields.io/badge/cost-%240-brightgreen.svg)](#data-sources--free-forever)
 [![Zero Dependency Core](https://img.shields.io/badge/dependencies-stdlib%20core-brightgreen.svg)](scripts/)
-[![Claude Code](https://img.shields.io/badge/Claude%20Code-native-blueviolet.svg)](#-quick-start)
+[![MCP-native](https://img.shields.io/badge/MCP-native-blueviolet.svg)](#-quick-start)
 [![License](https://img.shields.io/badge/license-MIT-yellow.svg)](#-license)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
@@ -19,7 +19,7 @@
 
 ## ✨ What Is This?
 
-**CC Fintech Research Toolkits** turns Claude Code into a professional equity research agent covering **global markets** — US equities (AAPL, NVDA, TSLA), Hong Kong equities (0700.HK, 9988.HK), and A-share Connect — through one unified interface.
+**CC Fintech Research Toolkits** turns any MCP-capable AI agent into a professional equity research analyst covering **global markets** — US equities (AAPL, NVDA, TSLA), Hong Kong equities (0700.HK, 9988.HK), and A-share Connect — through one unified interface.
 
 > 🎯 **Data-first, valuation-ready, human-readable.** Real market data flows in automatically through a free local MCP server; institutional-grade valuation engines (DCF, Reverse DCF, EPV, EVA, Monte Carlo) and forensic accounting scanners (Beneish M-Score, Altman Z-Score) analyze it — and every conclusion arrives with a plain-language summary for non-professional readers.
 
@@ -45,10 +45,10 @@ This project removes the trade-off: **real data + institutional methods + zero c
 git clone https://github.com/fredtai/fintech-equity-research.git
 cd fintech-equity-research
 pip install -r requirements.txt
-claude
+claude  # or cursor / windsurf — any MCP-capable local agent
 ```
 
-Then inside Claude Code: run `/mcp` to confirm the local server connects, and start with `/probe AI us`.
+In your MCP-capable local agent, run `/mcp` to confirm the local server connects, and start with `/probe AI us`.
 
 ### Install from ClawHub
 
@@ -63,7 +63,7 @@ npx clawhub@latest install fredtai/fintech-equity-research
 ```
 You:    /dive 0700.HK
 
-Claude: [fetches real data via local MCP → runs analysis → Signal Block]
+Agent: [fetches real data via local MCP → runs analysis → Signal Block]
         ╔══════════════════════════════════════════╗
         ║  Signal: BULLISH · Score 8.2/10 · HIGH   ║
         ╚══════════════════════════════════════════╝
@@ -78,7 +78,7 @@ Claude: [fetches real data via local MCP → runs analysis → Signal Block]
 
 ```
 ┌────────────────────────────────────────────────────────────────────┐
-│                        YOU (Claude Code)                          │
+│                        YOU (your AI agent)                          │
 │     /probe      /dive      /track      /landscape      /value      │
 └──────────────────────────────┬─────────────────────────────────────┘
                                │
@@ -187,8 +187,8 @@ Every analysis closes with **three mandatory parts**:
 
 | Mode | When | How |
 |------|------|-----|
-| **MCP mode** (default) | Claude Code with local tools | Data auto-fetched, cached, capped |
-| **Pure-prompt mode** | ChatGPT / Claude.ai / any LLM | Use `prompts/stock-eval-prompt.md` — structured framework, no local setup |
+| **MCP mode** (default) | Any local agent with MCP tools (Claude Code, Cursor, …) | Data auto-fetched, cached, capped |
+| **Pure-prompt mode** | Any hosted AI chat (web agents) | Use `prompts/stock-eval-prompt.md` — structured framework, no local setup |
 | **Standalone scripts** | CI, notebooks, other agents | `python3 scripts/valuation.py --config x.json` |
 
 ## 🏭 Sector KPI Packs
@@ -226,7 +226,7 @@ Deep-dive skills adapt metrics by industry (`docs/industries/`):
 ├── anthropic-equity-research-skills/  # Vendored deep-dive references (lazy-loaded)
 ├── mcp-server/                   # FastMCP server: SQLite cache + source clients
 ├── scripts/                      # ⭐ valuation.py · forensic.py (stdlib only)
-├── prompts/                      # Pure-LLM mode for non-Claude-Code users
+├── prompts/                      # Pure-prompt mode for hosted/web agents
 ├── docs/
 │   ├── data-sources.md           # EN · 中文简体 · 中文繁體
 │   ├── tools.md                  # MCP tool reference (EN · 中文 · 繁體)
