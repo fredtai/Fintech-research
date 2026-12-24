@@ -15,6 +15,7 @@ Network behavior:
 
 Free API key: https://newsapi.org/register
 """
+import json
 import os
 import re
 import requests
@@ -134,7 +135,7 @@ def _newsapi(query, limit):
             return {"articles": [], "error": "Response exceeds size limit (1MB)"}
 
     resp.raise_for_status()
-    data = resp.json()
+    data = json.loads(content)
 
     articles = []
     for article in data.get("articles", [])[:limit]:
@@ -175,8 +176,11 @@ def _rss_feeds(query, limit):
                     break
 
             fp = feedparser.parse(content)
-            for entry in fp.entries[:limit]:
+            for entry in fp.entries:
                 title = entry.get("title", "")
+                text = title + " " + entry.get("summary", "")
+                if query.casefold() not in text.casefold():
+                    continue
                 if title in seen_titles:
                     continue
                 seen_titles.add(title)

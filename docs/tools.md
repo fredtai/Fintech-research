@@ -8,13 +8,13 @@ All tools are exposed through the local MCP server (`mcp-server/server.py`) and 
 
 | Tool | Data Source | Free Basis | HK Support | Rate Limit | Cache |
 |------|-------------|------------|------------|------------|-------|
-| `run_sql` | yfinance + SQLite | Open source | Yes | N/A | 4h |
+| `run_sql` | yfinance + SQLite | Open source | Yes | N/A | — |
 | `get_ticker_info` | yfinance | Public data | Yes | Respectful | 24h |
 | `get_price_history` | yfinance | Public data | Yes | Respectful | 1h |
-| `get_sec_filings` | SEC EDGAR | Free official API | No (US only) | 10 req/s | 24h |
-| `get_hkex_disclosures` | HKEX News | Free public access | Yes | 2s delay | 4h |
-| `get_macro_data` | FRED | Free official API | N/A | 120 req/min | 24h |
-| `get_news_signals` | NewsAPI + RSS | Free tier | Yes | 100/day (NewsAPI) | 30min |
+| `get_sec_filings` | SEC EDGAR | Free official API | No (US only) | 10 req/s | — |
+| `get_hkex_disclosures` | HKEX News | Free public access | Yes | 2s delay | — |
+| `get_macro_data` | FRED | Free official API | N/A | 120 req/min | — |
+| `get_news_signals` | NewsAPI + RSS | Free tier | Yes | 100/day (NewsAPI) | — |
 | `fiscal_calendar` | Local JSON | Self-maintained | Yes | N/A | Static |
 | `batch_ticker_info` | yfinance | Public data | Yes | Max 10/tick | 24h |
 | `get_ah_spread` | yfinance | Public data | Yes | Max 10/tick | 1h |
@@ -22,7 +22,7 @@ All tools are exposed through the local MCP server (`mcp-server/server.py`) and 
 ## Tool Details
 
 ### run_sql
-Execute arbitrary SQL queries against the local SQLite cache database.
+Read the SQLite cache with a read-only query (up to 20 rows).
 - **Input**: SQL query string
 - **Output**: JSON result set
 - **Use case**: Complex cross-ticker screening, historical comparisons
@@ -65,18 +65,18 @@ Aggregate news headlines from NewsAPI and RSS feeds.
 
 ### fiscal_calendar
 Look up fiscal year-end dates for major HK-listed companies.
-- **Input**: Ticker symbol (e.g., `0700.HK`)
+- **Input** — `action="list"` / `action="get", ticker="9988.HK"` / `action="quarter_end", ticker="9988.HK", fiscal_year=2026, quarter=1`
 - **Output**: JSON with fiscal year-end month, fiscal quarter mapping
 - **HK Support**: Yes — covers 15+ major HK-listed companies
 
 ### batch_ticker_info
 Efficiently retrieve info for multiple tickers in one call.
 - **Input**: Array of ticker symbols (max 10)
-- **Output**: JSON object keyed by ticker
+- `{"results": [...], "count": n}`
 - **HK Support**: Yes — mixed US + HK batches supported
 
 ### get_ah_spread
 Calculate A-share vs H-share premium/discount spread for dual-listed companies.
-- **Input**: H-ticker (e.g., `0700.HK`) or A-ticker
-- **Output**: JSON with AH prices, premium/discount %, last update
+- `h_ticker="2318.HK"`
+- Latest common daily closes, CNY per HKD and date. `spread_pct = (a_price_cny / (h_price * cny_per_hkd) - 1) * 100`
 - **HK Support**: Yes — core HK feature for connect-flow analysis

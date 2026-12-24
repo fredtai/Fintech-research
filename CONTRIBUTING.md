@@ -112,3 +112,12 @@ If your skill is highly opinionated or domain-specific (e.g., a particular secto
 ## Translated READMEs
 
 `README.md` is the canonical source. Localized versions live alongside it: `README.ja.md` (Japanese), `README.zh-CN.md` (Simplified Chinese). If you change the English README in a way that affects substance — not just typo fixes — please update the translations in the same PR, or flag it in the PR description so a native-speaker maintainer can follow up. Translations are allowed to localize examples (tickers, market references) where natural, but section structure should stay aligned across files.
+
+## Maintainer delivery workflow
+
+For project maintenance in this workspace, the maintainer agent manages the full delivery through GitHub Release unless the task explicitly limits the scope.
+
+1. Start from current main. Use `python ci/version.py --bump patch` for fixes, `minor` for new capabilities or `major` for breaking changes. Bump once per release. The manifest in SKILL.md is the version source.
+2. Install `requirements-dev.txt`, run `bash ci/check.sh`, review the changes, commit and open a PR. Wait for the PR checks to appear.
+3. Run `bash ci/merge.sh NUMBER` from the clean, reviewed local branch for this task. This uses the authenticated maintainer CLI so the merge triggers main CI. Preserve approval requirements. Never run this helper from an untrusted checkout.
+4. Monitor the resulting main run through packaging and release. Confirm the tag points to the tested merge commit and the ZIP and checksum are available. Resolve failures before reporting delivery. Keep published tags immutable.

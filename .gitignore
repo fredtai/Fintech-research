@@ -14,3 +14,9 @@ mcp-server/__pycache__/
 # Virtual environments
 venv/
 .venv/
+
+# Local verification and packaging
+.coverage
+.ruff_cache/
+dist/
+mcp-server/cache.db-*

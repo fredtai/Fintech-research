@@ -1,7 +1,7 @@
 """Fiscal calendar utilities."""
 import json
 import os
-from datetime import datetime, timedelta
+from datetime import timedelta
 
 FISCAL_CALENDAR_PATH = os.path.join(os.path.dirname(__file__), "..", "docs", "fiscal_calendar.json")
 
@@ -48,22 +48,34 @@ def get_next_earnings_estimate(ticker):
     today = date.today()
     fy_end = get_fiscal_year_end(ticker)
     month, _ = map(int, fy_end.split("-"))
-    current_q = ((today.month - month) % 12) // 3 + 1
-    q_end = get_quarter_end(ticker, today.year, current_q)
-    # Earnings typically 4-6 weeks after quarter end
-    q_date = datetime.strptime(q_end, "%Y-%m-%d").date()
-    est = q_date + timedelta(weeks=5)
-    return est.strftime("%Y-%m-%d")
+    # Include the preceding quarter when its estimated report is still ahead.
+    fy = today.year + (today.month > month)
+    for year in (fy - 1, fy, fy + 1):
+        for quarter in range(1, 5):
+            end = date.fromisoformat(get_quarter_end(ticker, year, quarter))
+            estimate = end + timedelta(weeks=5)
+            if estimate >= today:
+                return estimate.isoformat()
 
 
 def fiscal_calendar_tool(action, ticker=None, fiscal_year=None, quarter=None):
-    """MCP-facing fiscal calendar tool."""
-    if action == "get_quarter_end":
+    """Resolve MCP actions, retaining the original utility names as aliases."""
+    calendars = load_fiscal_calendar()
+    if not calendars:
+        return {"error": "Fiscal calendar unavailable"}
+    if action == "list":
+        return {"fiscal_calendars": calendars}
+    ticker = (ticker or "").upper()
+    if ticker not in calendars:
+        return {"error": "Ticker missing or not in fiscal calendar"}
+    if action in ("quarter_end", "get_quarter_end"):
+        if fiscal_year is None or quarter not in (1, 2, 3, 4):
+            return {"error": "quarter_end requires fiscal_year and quarter (1-4)"}
         return {
             "ticker": ticker,
             "quarter_end_date": get_quarter_end(ticker, fiscal_year, quarter),
         }
-    elif action == "get_fiscal_year_end":
+    elif action in ("get", "fiscal_year", "get_fiscal_year_end"):
         return {"ticker": ticker, "fiscal_year_end": get_fiscal_year_end(ticker)}
     elif action == "get_next_earnings":
         return {

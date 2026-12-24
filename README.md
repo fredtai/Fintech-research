@@ -5,7 +5,7 @@
 **The Free Equity Research Agent — Institutional-Grade Analysis for US · HK · CN Markets, Zero Subscription**
 
 [![GitHub Stars](https://img.shields.io/github/stars/fredtai/fintech-equity-research?style=social)](https://github.com/fredtai/fintech-equity-research/stargazers)
-[![Version](https://img.shields.io/badge/version-3.0.0-blue.svg)](https://github.com/fredtai/fintech-equity-research/releases)
+[![Version](https://img.shields.io/github/v/release/fredtai/fintech-equity-research)](https://github.com/fredtai/fintech-equity-research/releases)
 [![100% Free](https://img.shields.io/badge/cost-%240-brightgreen.svg)](#data-sources--free-forever)
 [![Zero Dependency Core](https://img.shields.io/badge/dependencies-stdlib%20core-brightgreen.svg)](scripts/)
 [![MCP-native](https://img.shields.io/badge/MCP-native-blueviolet.svg)](#-quick-start)

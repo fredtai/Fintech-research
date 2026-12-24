@@ -174,6 +174,7 @@ def search_filings(ticker, form_types=None, limit=5):
                 except ET.ParseError:
                     continue
 
+        results.sort(key=lambda item: item["filing_date"], reverse=True)
         return {"filings": results[:limit], "count": len(results[:limit])}
 
     except requests.exceptions.SSLError as e:

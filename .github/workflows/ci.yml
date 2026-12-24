@@ -1,0 +1,84 @@
+name: Research checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: python -m pip install -r requirements-dev.txt
+      - run: bash ci/check.sh
+
+  package:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 ci/version.py
+      - run: bash ci/package.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: research-${{ github.sha }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: research-${{ github.sha }}
+          path: downloaded
+      - name: Verify downloaded bundle and run its standalone engines
+        working-directory: downloaded
+        run: |
+          sha256sum -c ../dist/research.zip.sha256
+          cmp research.zip.sha256 ../dist/research.zip.sha256
+          unzip -q research.zip
+          cd fintech-equity-research
+          test -s .mcp.json
+          test -s anthropic-equity-research-skills/LICENSE
+          python3 scripts/valuation.py --demo > /dev/null
+          python3 scripts/forensic.py --demo-healthy > /dev/null
+
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency: github-release-main
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: research-${{ github.sha }}
+          path: dist
+      - name: Publish versioned release and verify asset digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ci/release.sh

@@ -8,7 +8,7 @@
     },
     "9988.HK": {
       "name": "Alibaba Group",
-      "a_share": "688988.SH",
+      "a_share": null,
       "sector": "Consumer Cyclical",
       "market_cap_usd_b": 220
     },
@@ -20,7 +20,7 @@
     },
     "1810.HK": {
       "name": "Xiaomi Corp",
-      "a_share": "688981.SH",
+      "a_share": null,
       "sector": "Technology",
       "market_cap_usd_b": 90
     },
@@ -80,7 +80,7 @@
     },
     "9999.HK": {
       "name": "NetEase Inc",
-      "a_share": "688008.SH",
+      "a_share": null,
       "sector": "Technology",
       "market_cap_usd_b": 65
     },
@@ -170,7 +170,7 @@
     },
     "0762.HK": {
       "name": "China Unicom",
-      "a_share": "600050.SH",
+      "a_share": null,
       "sector": "Communication Services",
       "market_cap_usd_b": 35
     },
@@ -242,7 +242,7 @@
     },
     "0968.HK": {
       "name": "Xinyi Solar Holdings",
-      "a_share": "600586.SH",
+      "a_share": null,
       "sector": "Technology",
       "market_cap_usd_b": 12
     },
@@ -302,15 +302,9 @@
     },
     "9888.HK": {
       "name": "Baidu Inc",
-      "a_share": "688114.SH",
+      "a_share": null,
       "sector": "Technology",
       "market_cap_usd_b": 35
-    },
-    "06160.HK": {
-      "name": "BeiGene Ltd",
-      "a_share": "688235.SH",
-      "sector": "Healthcare",
-      "market_cap_usd_b": 28
     },
     "1177.HK": {
       "name": "Sino Biopharmaceutical",
@@ -378,12 +372,6 @@
       "sector": "Communication Services",
       "market_cap_usd_b": 30
     },
-    "0388.HK": {
-      "name": "Hong Kong Exchanges and Clearing",
-      "a_share": null,
-      "sector": "Financial Services",
-      "market_cap_usd_b": 60
-    },
     "0881.HK": {
       "name": "Zhongsheng Group Holdings",
       "a_share": null,
@@ -395,6 +383,12 @@
       "a_share": null,
       "sector": "Financial Services",
       "market_cap_usd_b": 2
+    },
+    "6160.HK": {
+      "name": "BeiGene Ltd",
+      "a_share": "688235.SH",
+      "sector": "Healthcare",
+      "market_cap_usd_b": 28
     }
   }
 }
