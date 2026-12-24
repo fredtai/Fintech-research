@@ -1,0 +1,40 @@
+# Data Access Adapter — Two Modes, One Methodology
+
+Every skill fetches the **same fields** through whichever data layer the host provides. Pick the mode first, then follow the field mapping. **Never fail silently** — if a field is unavailable in your mode, state it in the Data & Sources header.
+
+## Mode Detection (do this once per session)
+
+- **MCP mode** — the local `fintech-equity-data` server tools are available (local agents: Claude Code, Copilot CLI, Cursor, Windsurf, or any host with MCP). Confirm with one cheap call (`fiscal_calendar(action="list")`).
+- **Hosted mode** — no local process can run (Kimi, ChatGPT, web agents). Use the host's own market-data plugin/tooling (e.g., iFinD, Yahoo Finance, quote cards) as the data layer.
+
+## Field Mapping
+
+| Field needed | MCP mode (local) | Hosted mode (host plugin) |
+|---|---|---|
+| Current price, market cap | `get_ticker_info` | host quote/fundamentals tool |
+| Price history (momentum) | `get_price_history` | host K-line/history tool |
+| Financial statements (multi-year) | `get_ticker_info` → financials | host financial-statement tool |
+| US filings | `get_sec_filings` | host filings/EDGAR tool |
+| HK announcements | `get_hkex_disclosures` | host announcements tool |
+| Macro series (rates, CPI) | `get_macro_data` | host macro tool |
+| News + sentiment | `get_news_signals` | host news tool |
+| AH spread | `get_ah_spread` | compute from two host quotes (A-share vs H-share) |
+| Batch screening | `batch_ticker_info` (≤10) | host screener tool |
+| Fiscal calendar | `fiscal_calendar` | host calendar tool or manual |
+
+## Hosted-Mode Field Extraction Checklist
+
+When the host returns nested/dict data, extract these minimum fields before analysis:
+
+```
+price, market_cap, shares_outstanding,
+revenue[], operating_income[], net_income[], fcf[],   # 3-5 years + latest interim
+total_debt, cash, roe, roic, gross_margin,
+sector, currency, reporting_period (exact!)
+```
+
+## Rules
+
+1. **Latest period first** — most recently published reporting period; never training data. State the exact period in the Data & Sources header.
+2. **Cross-market tickers** — HK: `0700.HK`; A-share: `600519.SS` / `000858.SZ`; US: plain ticker.
+3. **Token discipline** — prefer batch over repeated single calls; prefer pre-aggregated ratios over raw statements; cap rows (price history ≤100, batch ≤10, SQL ≤20).
