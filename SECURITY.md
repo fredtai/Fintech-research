@@ -2,7 +2,7 @@
 
 ## Overview
 
-Fintech Research Toolkit is a 100% self-hosted, free equity research tool for Claude Code. This document describes the security posture of the project, network behavior, and how reported issues are handled.
+Fintech Research Toolkit is a 100% self-hosted, free equity research tool for MCP-capable AI agents. This document describes the security posture of the project, network behavior, and how reported issues are handled.
 
 ## Network Behavior
 
