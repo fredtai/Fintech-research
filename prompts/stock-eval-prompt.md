@@ -3,7 +3,7 @@
 **Use this prompt when:**
 - MCP server is unavailable
 - You want a quick qualitative analysis
-- You're using ChatGPT/Claude.ai (no local tools)
+- You're in a hosted AI chat with no local tools
 
 ---
 
