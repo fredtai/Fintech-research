@@ -171,8 +171,9 @@ python3 scripts/forensic.py --demo-manipulative # → D グレード 🚨
 
 ```
 ├── .mcp.json                     # ローカル MCP サーバー登録
-├── .claude/                      # コマンド + mode/style 設定
-├── community-skills/             # 24 スキル: probe(3) dive(5) track(3) landscape(3) + shared
+├── commands/                     # 5 command dispatchers
+├── config/                       # mode/style presets
+├── skills/                       # 24 スキル: probe(3) dive(5) track(3) landscape(3) + shared
 │   └── _shared/signal-block.md   # 出力標準（EN + 中文）
 ├── anthropic-equity-research-skills/  # 内蔵深掘りリファレンス（遅延ロード）
 ├── mcp-server/                   # FastMCP サーバー：SQLite キャッシュ + クライアント群
