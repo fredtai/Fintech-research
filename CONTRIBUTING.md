@@ -7,16 +7,18 @@ Skills are markdown files. Adding a new one means writing a short, opinionated e
 ## Where skills live
 
 ```
-community-skills/
+skills/
 ├── probe/         — Idea generation (thematic, supply-chain, alt-plays)
 ├── dive/          — Company deep analysis (business model, forensics, earnings)
 ├── track/         — Position tracking (watchlist, thesis check, event radar)
-└── landscape/     — Macro & economic research (yield curve, trade flows, labor)
+├── landscape/     — Macro & economic research (yield curve, trade flows, labor)
+├── engines/       — Scripted engines wired to scripts/ (e.g. forensic-check)
+└── _shared/       — data-access adapter · output-standards · signal-block
 ```
 
 Pick the folder that matches what your skill helps with. If none fit, propose a new folder in your PR description.
 
-Skills are intent-routed through the project's `CLAUDE.md` — there's no slash command or auto-discovery. When a user's request matches a skill, Claude reads the file and follows it. New skills become discoverable by adding a one-line entry to the capability map in `CLAUDE.md`.
+Routing is centralized: `SKILL.md` holds the **Master Intent Map** — the single routing authority for every agent (hosted agents read only SKILL.md; local agents may also use `commands/` dispatchers). When a user's request matches an intent row, the agent loads the referenced skill file and follows it. New skills become discoverable by adding one row to the Master Intent Map in `SKILL.md` **and** a menu line in the relevant command dispatcher under `commands/`. If your skill fetches data, follow the field mapping in `skills/_shared/data-access.md` so both MCP and hosted modes work.
 
 ---
 
