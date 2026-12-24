@@ -83,8 +83,8 @@ Claude: [fetches real data via local MCP → runs analysis → Signal Block]
 └──────────────────────────────┬─────────────────────────────────────┘
                                │
                     ┌──────────▼──────────┐
-                    │   Command Dispatch    │  .claude/commands/*.md
-                    │  + Skill Library      │  community-skills/ (24)
+                    │   Command Dispatch    │  commands/*.md
+                    │  + Skill Library      │  skills/ (24)
                     └──────────┬────────────┘
                                │
               ┌────────────────┼─────────────────────┐
@@ -219,8 +219,9 @@ Deep-dive skills adapt metrics by industry (`docs/industries/`):
 
 ```
 ├── .mcp.json                     # Local MCP server registration
-├── .claude/                      # Commands + mode/style config
-├── community-skills/             # 24 skills: probe(3) dive(5) track(3) landscape(3) + shared
+├── commands/                     # 5 command dispatchers
+├── config/                       # mode/style presets
+├── skills/                       # 24 skills: probe(3) dive(5) track(3) landscape(3) + shared
 │   └── _shared/signal-block.md   # Output standard (EN + 中文)
 ├── anthropic-equity-research-skills/  # Vendored deep-dive references (lazy-loaded)
 ├── mcp-server/                   # FastMCP server: SQLite cache + source clients
