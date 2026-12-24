@@ -8,7 +8,7 @@
 [![Version](https://img.shields.io/badge/version-3.0.0-blue.svg)](https://github.com/fredtai/fintech-equity-research/releases)
 [![100% Free](https://img.shields.io/badge/cost-%240-brightgreen.svg)](#-データソース--完全無料)
 [![Zero Dependency Core](https://img.shields.io/badge/dependencies-stdlib%20core-brightgreen.svg)](scripts/)
-[![Claude Code](https://img.shields.io/badge/Claude%20Code-native-blueviolet.svg)](#-クイックスタート)
+[![MCP-native](https://img.shields.io/badge/MCP-native-blueviolet.svg)](#-クイックスタート)
 [![License](https://img.shields.io/badge/license-MIT-yellow.svg)](#-ライセンス)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
@@ -19,7 +19,7 @@
 
 ## ✨ これは何？
 
-**CC Fintech Research Toolkits** は Claude Code を、米国株（AAPL、NVDA、TSLA）・香港株（0700.HK、9988.HK）・中国株を統一的にカバーするプロフェッショナルな株式リサーチエージェントに変えます。
+**CC Fintech Research Toolkits** は、MCP 対応の任意 AI エージェントを、米国株（AAPL、NVDA、TSLA）・香港株（0700.HK、9988.HK）・中国株を統一的にカバーするプロフェッショナルな株式リサーチエージェントに変身させる、プロフェッショナルな株式リサーチエージェントです。
 
 > 🎯 **データファースト・バリュエーション対応・誰にでもわかる。** 実際の市場データは無料のローカル MCP サーバー経由で自動流入。機関水準のバリュエーションエンジン（DCF、逆DCF、EPV、EVA、モンテカルロ）と財務品質スキャナー（Beneish M-Score、Altman Z-Score）が分析を実行し、すべての結論には非専門家向けの平易な解説が付きます。
 
@@ -45,10 +45,10 @@
 git clone https://github.com/fredtai/fintech-equity-research.git
 cd fintech-equity-research
 pip install -r requirements.txt
-claude
+claude  # or cursor / windsurf — any MCP-capable local agent
 ```
 
-Claude Code 内で `/mcp` を実行してローカルサーバー接続を確認し、`/probe AI us` から始めてください。
+MCP 対応ローカルエージェントで `/mcp` を実行してローカルサーバー接続を確認し、`/probe AI us` から始めてください。
 
 ### ClawHub からインストール
 
@@ -139,8 +139,8 @@ python3 scripts/forensic.py --demo-manipulative # → D グレード 🚨
 
 | モード | 用途 | 方法 |
 |--------|------|------|
-| **MCP モード**（デフォルト） | ローカルツール付き Claude Code | データ自動取得・キャッシュ・上限付き |
-| **純プロンプトモード** | ChatGPT / Claude.ai / 任意の LLM | `prompts/stock-eval-prompt.md` を使用——ローカル環境不要 |
+| **MCP モード**（デフォルト） | ローカルツール付きの任意エージェント | データ自動取得・キャッシュ・上限付き |
+| **純プロンプトモード** | 任意のクラウド AI | `prompts/stock-eval-prompt.md` を使用——ローカル環境不要 |
 | **スタンドアロンスクリプト** | CI・ノートブック・他エージェント | `python3 scripts/valuation.py --config x.json` |
 
 ## 🏭 セクター KPI パック
@@ -178,7 +178,7 @@ python3 scripts/forensic.py --demo-manipulative # → D グレード 🚨
 ├── anthropic-equity-research-skills/  # 内蔵深掘りリファレンス（遅延ロード）
 ├── mcp-server/                   # FastMCP サーバー：SQLite キャッシュ + クライアント群
 ├── scripts/                      # ⭐ valuation.py · forensic.py（標準ライブラリのみ）
-├── prompts/                      # Claude Code 以外のユーザー向け純プロンプトモード
+├── prompts/                      # クラウド/ウェブエージェント向け純プロンプトモード
 ├── docs/
 │   ├── data-sources.md           # EN · 中文简体 · 中文繁體
 │   ├── tools.md                  # MCP ツールリファレンス（EN · 中文 · 繁體）
