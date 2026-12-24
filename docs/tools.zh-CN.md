@@ -1,6 +1,6 @@
 # MCP 工具参考
 
-所有工具通过本地 MCP 服务器（`mcp-server/server.py`）暴露，由 Claude Code 通过 stdio 传输层调用。全部工具仅使用免费数据源。
+所有工具通过本地 MCP 服务器（`mcp-server/server.py`）暴露，由任意支持 MCP 的本地 Agent 通过 stdio 传输层调用。全部工具仅使用免费数据源。
 
 ## 工具清单
 
