@@ -8,7 +8,7 @@
 [![Version](https://img.shields.io/badge/version-3.0.0-blue.svg)](https://github.com/fredtai/fintech-equity-research/releases)
 [![100% Free](https://img.shields.io/badge/cost-%240-brightgreen.svg)](#-数据源--永远免费)
 [![Zero Dependency Core](https://img.shields.io/badge/dependencies-stdlib%20core-brightgreen.svg)](scripts/)
-[![Claude Code](https://img.shields.io/badge/Claude%20Code-native-blueviolet.svg)](#-快速开始)
+[![MCP-native](https://img.shields.io/badge/MCP-native-blueviolet.svg)](#-快速开始)
 [![License](https://img.shields.io/badge/license-MIT-yellow.svg)](#-许可证)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
@@ -19,7 +19,7 @@
 
 ## ✨ 这是什么？
 
-**CC Fintech Research Toolkits** 把 Claude Code 变成一位专业的股票研究 Agent，覆盖**全球市场**——美股（AAPL、NVDA、TSLA）、港股（0700.HK、9988.HK）与 A 股通——全部通过统一接口完成。
+**CC Fintech Research Toolkits** 把任意支持 MCP 的 AI Agent 变成一位专业的股票研究分析师，覆盖**全球市场**——美股（AAPL、NVDA、TSLA）、港股（0700.HK、9988.HK）与 A 股通——全部通过统一接口完成。
 
 > 🎯 **数据先行、估值就绪、通俗易懂。** 真实行情通过本地免费的 MCP 服务器自动流入；机构级估值引擎（DCF、反向 DCF、EPV、EVA、蒙特卡洛）与财报质量扫描器（Beneish M-Score、Altman Z-Score）完成分析——每个结论都附带面向非专业读者的通俗解读。
 
@@ -45,10 +45,10 @@
 git clone https://github.com/fredtai/fintech-equity-research.git
 cd fintech-equity-research
 pip install -r requirements.txt
-claude
+claude  # or cursor / windsurf — any MCP-capable local agent
 ```
 
-在 Claude Code 中运行 `/mcp` 确认本地服务器已连接，然后从 `/probe AI us` 开始。
+在支持 MCP 的本地 Agent 中运行 `/mcp` 确认本地服务器已连接，然后从 `/probe AI us` 开始。
 
 ### 从 ClawHub 安装
 
@@ -63,7 +63,7 @@ npx clawhub@latest install fredtai/fintech-equity-research
 ```
 你:     /dive 0700.HK
 
-Claude: [通过本地 MCP 获取真实数据 → 运行分析 → 输出信号块]
+Agent: [通过本地 MCP 获取真实数据 → 运行分析 → 输出信号块]
         ╔══════════════════════════════════════════╗
         ║  Signal: BULLISH · 评分 8.2/10 · 高置信 ║
         ╚══════════════════════════════════════════╝
@@ -78,7 +78,7 @@ Claude: [通过本地 MCP 获取真实数据 → 运行分析 → 输出信号�
 
 ```
 ┌────────────────────────────────────────────────────────────────────┐
-│                        你（Claude Code）                          │
+│                        你（任意 AI Agent）                          │
 │     /probe      /dive      /track      /landscape      /value      │
 └──────────────────────────────┬─────────────────────────────────────┘
                                │
@@ -187,8 +187,8 @@ python3 scripts/forensic.py --demo-manipulative # → D 级 🚨
 
 | 模式 | 适用场景 | 用法 |
 |------|----------|------|
-| **MCP 模式**（默认） | 带本地工具的 Claude Code | 数据自动获取、缓存、截断 |
-| **纯 Prompt 模式** | ChatGPT / Claude.ai / 任意 LLM | 使用 `prompts/stock-eval-prompt.md`——结构化框架，无需本地环境 |
+| **MCP 模式**（默认） | 带本地工具的任意 Agent（Claude Code、Cursor 等） | 数据自动获取、缓存、截断 |
+| **纯 Prompt 模式** | 任意云端 AI（网页版 Agent） | 使用 `prompts/stock-eval-prompt.md`——结构化框架，无需本地环境 |
 | **独立脚本** | CI、Notebook、其他 Agent | `python3 scripts/valuation.py --config x.json` |
 
 ## 🏭 行业 KPI 包
@@ -226,7 +226,7 @@ python3 scripts/forensic.py --demo-manipulative # → D 级 🚨
 ├── anthropic-equity-research-skills/  # 内置深度研究参考（懒加载）
 ├── mcp-server/                   # FastMCP 服务器：SQLite 缓存 + 各数据源客户端
 ├── scripts/                      # ⭐ valuation.py · forensic.py（纯标准库）
-├── prompts/                      # 面向非 Claude Code 用户的纯 LLM 模式
+├── prompts/                      # 面向云端/网页 Agent 的纯 Prompt 模式
 ├── docs/
 │   ├── data-sources.md           # EN · 中文简体 · 中文繁體
 │   ├── tools.md                  # MCP 工具参考（EN · 中文 · 繁體）
