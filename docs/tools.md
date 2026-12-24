@@ -2,7 +2,7 @@
 
 [English](tools.md) · [简体中文](tools.zh-CN.md) · [繁體中文](tools.zh-TW.md)
 
-All tools are exposed through the local MCP server (`mcp-server/server.py`) and are consumed by Claude Code via stdio transport. Every tool uses free data sources only.
+All tools are exposed through the local MCP server (`mcp-server/server.py`) and are consumed by any MCP-capable local agent via stdio transport. Every tool uses free data sources only.
 
 ## Tool Inventory
 
