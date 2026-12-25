@@ -20,3 +20,4 @@ venv/
 .ruff_cache/
 dist/
 mcp-server/cache.db-*
+mcp-server/statements.db*

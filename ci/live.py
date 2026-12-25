@@ -138,6 +138,8 @@ def auto_sample():
             "observed_at": datetime.now(timezone.utc).isoformat(),
             "commit": os.environ["GITHUB_SHA"],
             "metric": result["metric"],
+            "mae_pp": result["walk_forward"]["mae_pp"],
+            "baseline_mae_pp": result["walk_forward"]["baseline_mae_pp"],
             "source": result["source"],
             "scope": result["scope"],
             "sample": [r["ticker"] for r in result["universe"]["candidates"]],
@@ -152,6 +154,11 @@ def auto_sample():
         }
         with open("cohort-summary.json", "w") as f:
             json.dump(summary, f, indent=2)
+    if result.get("walk_forward", {}).get("mae_pp") is not None:
+        w = result["walk_forward"]
+        print(
+            f"::notice::Auto margin MAE {w['mae_pp']:.3f} pp vs persistence {w['baseline_mae_pp']:.3f} pp"
+        )
     return result
 
 
@@ -164,6 +171,12 @@ for symbol, provider, fy in [("AAPL", "apple", 2025), ("600519.SS", "eastmoney",
     probe(
         f"{symbol}-{provider}-{fy}",
         lambda: server.cross_check_financials(symbol, provider, fy),
+        lambda x: x["status"] == "matched",
+    )
+for fy in (2024, 2025):
+    probe(
+        f"MSFT-issuer-{fy}",
+        lambda: server.cross_check_financials("MSFT", "microsoft", fy),
         lambda x: x["status"] == "matched",
     )
 for row in reversed(rows):

@@ -76,6 +76,8 @@ class Transport(unittest.IsolatedAsyncioTestCase):
                         "industry_benchmark",
                         "peer_universe",
                         "benchmark_history",
+                        "statement_versions",
+                        "valuation_backtest",
                         "industry_valuation",
                         "plan_research",
                         "resolve_industry",
