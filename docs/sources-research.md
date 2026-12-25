@@ -21,3 +21,14 @@
 2. 推荐操作顺序是先检查直接来源，缺失后由宿主显式选择备用来源，避免同时重复请求。FRED 无密钥自动选 CSV。NewsAPI 无密钥使用通用 RSS，股票新闻可显式选 yahoo。
 3. [首次补充源测试](https://github.com/fredtai/fintech-equity-research/actions/runs/51713301684) 取得 FRED CSV、Yahoo 三张年表与个股 RSS。[第二次测试](https://github.com/fredtai/fintech-equity-research/actions/runs/51713888559) 另取得 Yahoo 披露链接。SEC 直接查询、XBRL 及 Submissions 未完成实时验证。历史样本核验与实时核验分列。NewsAPI 密钥路径有离线契约测试，未验证在线响应。
 4. 访问速度见 Actions 步骤摘要。结果受地点、供应商和当日可用性影响。未配置密钥的服务显示 no-key。状态告警不会替代具体数据核验。使用数据前请核对供应商的许可、再分发与商业使用条款。
+
+## v3.5 指定财年核验
+
+[真实样本检查](https://github.com/fredtai/fintech-equity-research/actions/runs/51720123975) 与 SEC 连通结果分别记录。参数明确指定备用来源。年度、币种、字段不全时返回 unavailable，任一字段相差超过 1 个报告货币单位返回 mismatch，暂停使用冲突数字。
+
+| 接口 | 对照来源 | 已测试范围 |
+|---|---|---|
+| `cross_check_financials("AAPL","apple",2025)` | [苹果 FY25 Q4 官网未审计报表](https://www.apple.com/newsroom/pdfs/fy2025-q4/FY25_Q4_Consolidated_Financial_Statements.pdf) 第 2 页与 Yahoo | 实测 FY2025 总资产、股东权益。支持同份 PDF 的 FY2024 比较列。百万美元换算为美元。仅此处允许 Yahoo 将 9 月最后一个周六标为月末 |
+| `cross_check_financials("600519.SS","eastmoney",2024)` | [东方财富资产负债表](https://data.eastmoney.com/bbsj/) 与 Yahoo，参考 [AKShare](https://github.com/akfamily/akshare/blob/main/akshare/stock/finance/stock_report_em.py) | 沪深人民币 A 股 12 月年报，已实测贵州茅台 2024。总资产、总负债、含少数股东权益的合并总权益。没有用归母权益代替总权益 |
+
+苹果报表属于公司发布的历史未经审计材料。东方财富和 Yahoo 属于两个供应商，其底层来源可能重叠。两者的匹配均不能替代监管机构原文、审计意见或最新一期核验。美国 Nasdaq 备选接口试连超时，未纳入正式工具。

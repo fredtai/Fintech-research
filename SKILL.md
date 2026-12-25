@@ -2,7 +2,7 @@
 name: fintech-equity-research
 description: Use when the user asks about stocks, equities, valuation, earnings, financial statements, or market analysis for US, HK, or CN markets. Handles single-stock deep dives, thematic sector screening, portfolio/thesis tracking, macro landscape analysis, valuation (DCF/EPV/EVA), and forensic earnings-quality checks (Beneish/Altman). Free, self-hosted, MCP or hosted mode. 当用户询问股票、估值、财报、财报质量、选股筛选、持仓跟踪或宏观市场分析（美股/港股/A股）时使用本技能。
 license: MIT
-version: 3.4.0
+version: 3.5.0
 displayName: Fintech Equity Research
 author: fredtai
 tags:
@@ -80,7 +80,7 @@ Hosted agents can apply the generated table below. Identify ALL requested goals.
 | value | 估值 · 合理价格 · valuation · fair value | `/value` | `commands/value.md` | screen, supply, alternatives, macro, labor, trade, business, preview, earnings, verify, cash, management, forensics, peers, events |
 | events | 事件 · 新闻 · catalyst · news | `/track` | `skills/track/event-radar.md` | earnings, verify |
 | thesis | 证伪 · 逻辑变化 · thesis · invalidation | `/track` | `skills/track/thesis-check.md` | events, value |
-| watch | 跟踪 · 追踪 · watchlist · monitor | `/track` | `skills/track/watchlist.md` | thesis, events, value |
+| watch | 跟踪 · 追踪 · watchlist · monitor | `/track` | `skills/track/watchlist.md` | screen, supply, alternatives, macro, labor, trade, business, preview, earnings, verify, cash, management, forensics, peers, value, events, thesis |
 <!-- /routes -->
 
 **Routing rules:**

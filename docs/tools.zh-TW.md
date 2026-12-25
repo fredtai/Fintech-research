@@ -9,6 +9,8 @@
 | `plan_research` | [Intent rules](../config/intents.json) | Local | ✓ | 3000 chars | — |
 | `get_annual_financials` | Yahoo Finance | Single source | ✓ | 5 FY | — |
 | `resolve_industry` | [Crosswalk](industries/catalog.md) | Local | ✓ | — | — |
+| `peer_universe` | [Issuer map](../config/securities.csv) | Local | ✓ | 24 listings | — |
+| `benchmark_history` | Yahoo Finance | Annual | US / CN auto | 5 FY | — |
 | `industry_benchmark` | [Peer inputs](industries/README.md) | Local | ✓ | 200 | — |
 | `industry_valuation` | [Models](industries/README.md) | Local | ✓ | — | — |
 | `run_sql` | yfinance + SQLite | 開源 | 是 | 不適用 | — |
@@ -20,7 +22,7 @@
 | `get_news_signals` | NewsAPI + RSS | 免費額度 | 是 | 100 次/天（NewsAPI） | — |
 | `fiscal_calendar` | 本地 JSON | 自行維護 | 是 | 不適用 | 靜態 |
 | `batch_ticker_info` | yfinance | 公開數據 | 是 | 每次最多 10 檔 | 24h |
-| `cross_check_financials` | SEC Company Facts + Yahoo | 10-K | — | — | — |
+| `cross_check_financials` | SEC / Apple / Eastmoney vs Yahoo | Annual | — | — | — |
 | `get_service_metrics` | MCP process | — | — | — | — |
 | `get_ah_spread` | yfinance | 公開數據 | 是 | 每次最多 10 檔 | 1h |
 
@@ -91,6 +93,8 @@
 核對已映射美股最新 10-K 總資產與股東權益，單位為美元。執行指標包括行程內快取命中率、資料來源耗時及累計錯誤數。
 
 - `cross_check_financials("AAPL")` → `matched`, `mismatch`, `unavailable`
+- `cross_check_financials("AAPL","apple",2025)` · Apple FY25 Q4 PDF, FY24/25
+- `cross_check_financials("600519.SS","eastmoney",2024)` · CN vendor comparison · [Scope](sources-research.md)
 - `get_service_metrics()` → `cache.<name>.hit_rate`, `api.<name>.mean_ms`, `api.<name>.p95_ms`, `api.<name>.errors_total`
 
 ## 規劃、三表與同業比較
@@ -98,6 +102,8 @@
 - `plan_research(query, context)` → [context, tasks, after, clarify](architecture.md)
 - `get_annual_financials("AAPL")` → currency, annual, verification=single_source
 - `resolve_industry("HK", "HSICS", "銀行")` → bank
+- `peer_universe("600036.SH", ["CN","HK","US"])` · A/H issuer deduplication
+- `benchmark_history("TSLA","operating_margin",[2023,2024,2025])` · retrospective US / CN auto groups
 - `industry_benchmark(target, peers, ["nim"])` → [inputs and output](industries/README.md)
 - `industry_valuation("bank", {"roe":0.14, "growth":0.02, "cost_of_equity":0.10, "book_per_share":10})` → 15
 - `get_sec_filings("AAPL", ["10-K"], source="yahoo")` · edgar / submissions / yahoo

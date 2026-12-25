@@ -129,37 +129,43 @@ probe(
 
 
 def auto_sample():
-    cohort = []
-    for symbol in ("TSLA", "F", "GM", "RIVN"):
-        payload = server.get_annual_financials(symbol)
-        if payload.get("currency") != "USD":
-            return {}
-        year = next(y for y in payload["annual"] if y["period_end"] == "2025-12-31")
-        cohort.append(
-            dict(
-                issuer=symbol,
-                ticker=symbol,
-                market="US",
-                standard="SIC",
-                code="3711",
-                industry="auto",
-                classification_source="SEC issuer profile",
-                source=payload["source"],
-                currency="USD",
-                basis="FY",
-                period_end=year["period_end"],
-                accounting="US GAAP",
-                values=year,
-            )
-        )
-    return server.industry_benchmark(cohort[0], cohort[1:], ["operating_margin"])
+    import json
+    from datetime import datetime, timezone
+
+    result = server.benchmark_history("TSLA", "operating_margin", [2023, 2024, 2025])
+    if result.get("series") and os.getenv("GITHUB_ACTIONS"):
+        summary = {
+            "observed_at": datetime.now(timezone.utc).isoformat(),
+            "commit": os.environ["GITHUB_SHA"],
+            "metric": result["metric"],
+            "source": result["source"],
+            "scope": result["scope"],
+            "sample": [r["ticker"] for r in result["universe"]["candidates"]],
+            "statistics": [
+                {
+                    k: row[k]
+                    for k in ("year", "n", "status", "median", "q1", "q3")
+                    if k in row
+                }
+                for row in result["series"]
+            ],
+        }
+        with open("cohort-summary.json", "w") as f:
+            json.dump(summary, f, indent=2)
+    return result
 
 
 probe(
-    "FY2025-auto-sample",
+    "FY2023-25-auto",
     auto_sample,
-    lambda x: x["metrics"]["operating_margin"]["status"] == "ok",
+    lambda x: len(x["series"]) == 3 and all(s["status"] == "ok" for s in x["series"]),
 )
+for symbol, provider, fy in [("AAPL", "apple", 2025), ("600519.SS", "eastmoney", 2024)]:
+    probe(
+        f"{symbol}-{provider}-{fy}",
+        lambda: server.cross_check_financials(symbol, provider, fy),
+        lambda x: x["status"] == "matched",
+    )
 for row in reversed(rows):
     level = (
         "notice"

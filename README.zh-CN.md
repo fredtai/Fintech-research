@@ -16,6 +16,10 @@
 
 **[Download ZIP](https://github.com/fredtai/fintech-equity-research/releases/latest)　 · 　[Research handbook](docs/README.md)　 · 　[MCP tools](docs/tools.zh-CN.md)**
 
+[下载交互演示](https://github.com/fredtai/fintech-equity-research/releases/latest/download/research-demo.html) · [查看路由评测](docs/evaluation.zh-CN.md)
+
+[![银行同业交互演示](assets/screenshots/peer-review.png)](https://github.com/fredtai/fintech-equity-research/releases/latest/download/research-demo.html)
+
 ## 净息差更高，银行就值得更高的市净率吗？
 
 > 比较 JPM、0939.HK 和 600036.SS 的净息差与不良率。先核对财报，再算合理市净率，最后跟踪可能推翻投资逻辑的变化。
@@ -52,7 +56,7 @@ python -m pip install -r requirements.txt
 
 ## 来源与范围
 
-17 个 MCP 工具涵盖研究规划、财报、公告、宏观、行业比较及监控。FRED CSV 和个股新闻支持免密钥访问。SEC 可能限制请求，备用索引不等于原文核验。行业归属与可比样本需要提供证据。数据供应商的使用许可与代码许可分别适用。
+19 个 MCP 工具涵盖研究规划、财报、公告、宏观、行业比较及监控。FRED CSV 和个股新闻支持免密钥访问。SEC 可能限制请求，备用索引不等于原文核验。行业归属与可比样本需要提供证据。数据供应商的使用许可与代码许可分别适用。
 
 [Data sources](docs/data-sources.zh-CN.md) · [Live checks](https://github.com/fredtai/fintech-equity-research/actions/workflows/live.yml) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 

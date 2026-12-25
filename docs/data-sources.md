@@ -14,3 +14,5 @@ Official filings take priority for reported facts. Provider data supplies prices
 Mainland issuer filings require a host provider or an issuer report. Other adapters have no persistent response cache.
 
 [Tools](tools.md) · [Sources & evidence](sources-research.md) · [Index](README.md)
+
+[Apple FY24/25 · Eastmoney A shares · Yahoo Finance](sources-research.md)

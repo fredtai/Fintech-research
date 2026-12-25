@@ -40,13 +40,13 @@ lines = [
     "",
     "由 config/industries.json 生成。映射是项目维护的候选集合。适用范围、来源和输入口径见[行业指南](README.md)。",
     "",
-    "|行业|ID|US SIC|HK HSICS labels|CN CSRC 2012|GICS|Model|Metrics|",
-    "|---|---|---|---|---|---|---|---|",
+    "|行业|ID|US SIC|HK HSICS labels|CN CSRC 2012|CN SW 2021|GICS|Model|Metrics|",
+    "|---|---|---|---|---|---|---|---|---|",
 ]
 for key, sector in catalog["industries"].items():
     codes = [
         ", ".join(sector["codes"][k]) or "—"
-        for k in ("SIC", "HSICS", "CSRC2012", "GICS")
+        for k in ("SIC", "HSICS", "CSRC2012", "SW2021", "GICS")
     ]
     lines.append(
         "| "

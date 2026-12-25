@@ -14,3 +14,5 @@
 A 股原始公告需通过宿主或发行人获取。其他适配器未配置持久化响应缓存。
 
 [Tools](tools.zh-CN.md) · [Sources & evidence](sources-research.md) · [Index](README.md)
+
+[Apple FY24/25 · Eastmoney A shares · Yahoo Finance](sources-research.md)

@@ -15,9 +15,11 @@ sys.path.insert(0, DIR)
 sys.path.insert(1, str(Path(DIR).parent))
 
 from scripts.planner import plan
+from scripts.universe import universe, history
 from scripts.industry import benchmark, sector_value, resolve
 
 import supplements
+import reported
 from metrics import measure, snapshot
 from statement_check import check_statement
 from data_cache import Cache
@@ -205,10 +207,14 @@ def get_service_metrics() -> dict:
 
 
 @mcp.tool()
-def cross_check_financials(ticker: str) -> dict:
-    """Compare latest SEC 10-K USD assets and equity with Yahoo for a mapped US issuer."""
+def cross_check_financials(ticker: str, source: str = 'sec', year: int | None = None) -> dict:
+    """Check Yahoo against latest SEC (no year), apple (AAPL FY2024/25) or eastmoney (CN FY, specify year)."""
     if not _valid_ticker(ticker):
         return {"error": "invalid ticker format"}
+    if source != "sec":
+        return measure("annual_control", reported.check, ticker.upper().replace(".SH", ".SS"), source, year)
+    if year is not None:
+        return {"status":"unavailable", "error":"SEC check covers latest filing only"}
     return measure("financials", check_statement, ticker.upper())
 
 
@@ -236,6 +242,24 @@ def resolve_industry(market: str, standard: str, code: str) -> dict:
         return resolve(market,standard,code)
     except ValueError as exc:
         return {"error":str(exc)}
+
+
+@mcp.tool()
+def peer_universe(ticker: str, markets: list[str] | None = None) -> dict:
+    """Find domestic or cross-market peer candidates, grouping A/H shares by issuer. Confirm segments."""
+    try:
+        return universe(ticker, markets)
+    except ValueError as exc:
+        return {"error": str(exc)}
+
+
+@mcp.tool()
+def benchmark_history(ticker: str, metric: str, years: list[int]) -> dict:
+    """Retrospective single-source FY metrics for the current US or CN auto sample, up to five years."""
+    try:
+        return measure("benchmark_history", history, ticker, metric, years, get_annual_financials)
+    except ValueError as exc:
+        return {"error": str(exc)}
 
 
 @mcp.tool()

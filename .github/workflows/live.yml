@@ -25,3 +25,10 @@ jobs:
         env:
           FRED_API_KEY: ${{ github.ref == 'refs/heads/main' && secrets.FRED_API_KEY || '' }}
           NEWS_API_KEY: ${{ github.ref == 'refs/heads/main' && secrets.NEWS_API_KEY || '' }}
+      - name: Archive aggregated peer history
+        if: always() && hashFiles('cohort-summary.json') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: peer-history-${{ github.run_id }}
+          path: cohort-summary.json
+          retention-days: 90

@@ -4,6 +4,7 @@
 |---|---|---|
 | 第一次使用 | [中文快速开始](../README.zh-CN.md) · [Quick start](../README.md) · [产品页](index.html) | 运行一个不需要密钥的多意图示例 |
 | 拆解问题、复用上文 | [规划器和执行顺序](architecture.md) · [托管模式](../SKILL.md) | 标的、期间、排除项和子任务依赖 |
+| 验证路由质量 | [评测数据和复算](evaluation.zh-CN.md) | 完整步骤匹配率、精确率、召回率、误差样本 |
 | 取数及验证 | [来源矩阵](data-sources.zh-CN.md) · [调研依据](sources-research.md) · [MCP 工具](tools.zh-CN.md) | 来源、时间、可用性和交叉核验状态 |
 | 对比跨市场公司 | [行业分类与样本选择](industries/README.md) · [分类和公式表](industries/catalog.md) | 发行人去重、分位数、缺失值和剔除理由 |
 | 选择估值和风险模型 | [估值](../commands/value.md) · [财务质量](../skills/engines/forensic-check.md) · [银行](industries/bank.md) · [科技](industries/tech.md) | 输入、适用范围和情景差异 |

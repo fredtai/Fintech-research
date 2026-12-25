@@ -16,6 +16,10 @@ python -m scripts.planner "跟踪 JPM、0939.HK 和 600036.SH，估值前比较�
 | 执行 | 目标和两家同业可列示各自比率。少于三家有效同业时不输出分位排名。估值如缺少资本成本，须列明缺口 |
 | 汇总 | 输出一份带来源、风险、敏感性和跟踪变量的报告。阻塞步骤须明确指出 |
 
+## 任务选择和回归
+
+单个发行人跨期对比走财务分析。显式提到同业或多个发行人时才把跨年对比交给同行分析。美股和沪深汽车样本可用 benchmark_history 计算历史利润率或资本开支占比。跟踪步骤放在本轮研究任务之后。词条按首字符分组，各组保留最长匹配优先顺序。详见[评测报告](evaluation.zh-CN.md)。
+
 ## Interface
 
 Call `plan_research(query, context)` via MCP. For a follow-up such as “再看它的现金流”, supply the previous response's `context` object. No conversation is stored. The result includes normalized tickers, periods, metric and model IDs, matched evidence, ordered tasks, conditional predecessors, tool names, exclusions and clarification flags. A host executes the plan. Independent tasks may run concurrently. Fetch each source once **per issuer, period and basis**. Distinct issuers still require distinct observations.

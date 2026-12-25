@@ -16,6 +16,8 @@ Compare US, Hong Kong and mainland Chinese companies with a clear record of the 
 
 **[Download ZIP](https://github.com/fredtai/fintech-equity-research/releases/latest)　 · 　[Research handbook](docs/README.md)　 · 　[MCP tools](docs/tools.md)**
 
+[Download interactive demo (Chinese)](https://github.com/fredtai/fintech-equity-research/releases/latest/download/research-demo.html) · [Routing evaluation](docs/evaluation.zh-CN.md)
+
 ## Can a higher net interest margin justify a premium to book value?
 
 > Compare JPM, 0939.HK and 600036.SS on NIM and NPL. Check the filings first, estimate justified P/B, then list what would invalidate the thesis.
@@ -52,7 +54,7 @@ python -m pip install -r requirements.txt
 
 ## Data and scope
 
-17 MCP tools cover research planning, financial statements, filings, macro series, peer analysis and diagnostics. FRED CSV and ticker news feeds work without API keys. SEC access varies. A secondary filing link does not prove that a report was verified. The tool requires issuer evidence and compatible peer inputs. Data licenses are separate from the source code license.
+19 MCP tools cover research planning, financial statements, filings, macro series, peer analysis and diagnostics. FRED CSV and ticker news feeds work without API keys. SEC access varies. A secondary filing link does not prove that a report was verified. The tool requires issuer evidence and compatible peer inputs. Data licenses are separate from the source code license.
 
 [Data sources](docs/data-sources.md) · [Live checks](https://github.com/fredtai/fintech-equity-research/actions/workflows/live.yml) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 

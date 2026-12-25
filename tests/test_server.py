@@ -74,6 +74,8 @@ class Transport(unittest.IsolatedAsyncioTestCase):
                         "get_service_metrics",
                         "get_annual_financials",
                         "industry_benchmark",
+                        "peer_universe",
+                        "benchmark_history",
                         "industry_valuation",
                         "plan_research",
                         "resolve_industry",
