@@ -16,7 +16,7 @@
   },
   "industries": {
     "bank": {
-      "name": "银行|銀行|banks|banking",
+      "name": "银行",
       "aliases": [
         "银行",
         "銀行",
@@ -52,7 +52,7 @@
       "model": "justified_pb"
     },
     "insurance": {
-      "name": "保险|保險|insurance",
+      "name": "保险",
       "aliases": [
         "保险",
         "保險",
@@ -85,7 +85,7 @@
       "model": "justified_pb"
     },
     "software": {
-      "name": "软件|軟件|SaaS|software",
+      "name": "软件",
       "aliases": [
         "软件",
         "軟件",
@@ -113,12 +113,13 @@
         "operating_margin",
         "fcf_margin",
         "rd_ratio",
-        "retention"
+        "retention",
+        "ev_ebitda"
       ],
       "model": "ev_ebitda"
     },
     "semis": {
-      "name": "半导体|半導體|芯片|semiconductors",
+      "name": "半导体",
       "aliases": [
         "半导体",
         "半導體",
@@ -145,12 +146,13 @@
         "rd_ratio",
         "capex_ratio",
         "inventory_days",
-        "fcf_margin"
+        "fcf_margin",
+        "ev_ebitda"
       ],
       "model": "ev_ebitda"
     },
     "auto": {
-      "name": "汽车|汽車|车企|automobiles",
+      "name": "汽车",
       "aliases": [
         "汽车",
         "汽車",
@@ -176,12 +178,13 @@
         "gross_margin",
         "inventory_days",
         "capex_ratio",
-        "operating_margin"
+        "operating_margin",
+        "ev_ebitda"
       ],
       "model": "ev_ebitda"
     },
     "pharma": {
-      "name": "制药|製藥|医药|pharma",
+      "name": "制药",
       "aliases": [
         "制药",
         "製藥",
@@ -207,12 +210,13 @@
         "rd_ratio",
         "gross_margin",
         "operating_margin",
-        "fcf_margin"
+        "fcf_margin",
+        "ev_ebitda"
       ],
       "model": "ev_ebitda"
     },
     "retail": {
-      "name": "零售|retail",
+      "name": "零售",
       "aliases": [
         "零售",
         "retail"
@@ -237,12 +241,13 @@
         "inventory_days",
         "gross_margin",
         "operating_margin",
-        "same_store"
+        "same_store",
+        "ev_ebitda"
       ],
       "model": "ev_ebitda"
     },
     "telecom": {
-      "name": "电信|電訊|telecom",
+      "name": "电信",
       "aliases": [
         "电信",
         "電訊",
@@ -267,12 +272,13 @@
         "capex_ratio",
         "ebitda_margin",
         "arpu_growth",
-        "leverage"
+        "leverage",
+        "ev_ebitda"
       ],
       "model": "ev_ebitda"
     },
     "utilities": {
-      "name": "电力|電力|utilities",
+      "name": "电力",
       "aliases": [
         "电力",
         "電力",
@@ -297,12 +303,13 @@
         "capex_ratio",
         "leverage",
         "interest_cover",
-        "roe"
+        "roe",
+        "ev_ebitda"
       ],
       "model": "ev_ebitda"
     },
     "reit": {
-      "name": "房地产信托|房地產基金|REIT|REITs",
+      "name": "房地产信托",
       "aliases": [
         "房地产信托",
         "房地產基金",
@@ -333,7 +340,7 @@
       "model": "p_affo"
     },
     "oil": {
-      "name": "油气|油氣|oil and gas",
+      "name": "油气",
       "aliases": [
         "油气",
         "油氣",
@@ -358,12 +365,13 @@
         "reserve_life",
         "capex_ratio",
         "operating_margin",
-        "leverage"
+        "leverage",
+        "ev_ebitda"
       ],
       "model": "ev_ebitda"
     },
     "industrial": {
-      "name": "机械|機械|machinery",
+      "name": "机械",
       "aliases": [
         "机械",
         "機械",
@@ -388,7 +396,8 @@
         "inventory_days",
         "operating_margin",
         "capex_ratio",
-        "roic"
+        "roic",
+        "ev_ebitda"
       ],
       "model": "ev_ebitda"
     }
@@ -653,6 +662,16 @@
       "denominator": "avg_invested_capital",
       "unit": "%",
       "direction": "higher"
+    },
+    "ev_ebitda": {
+      "terms": [
+        "企业价值倍数指标",
+        "EV multiple"
+      ],
+      "numerator": "enterprise_value",
+      "denominator": "ebitda",
+      "unit": "x",
+      "direction": "neutral"
     }
   }
 }

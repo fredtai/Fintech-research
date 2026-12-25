@@ -71,11 +71,14 @@
     "reverse_dcf": [
       "反向DCF",
       "reverse DCF",
-      "隐含增速"
+      "隐含增速",
+      "反向 DCF",
+      "reverse-dcf"
     ],
     "dcf": [
       "DCF",
-      "现金流折现"
+      "现金流折现",
+      "現金流折現"
     ],
     "epv": [
       "EPV",
@@ -91,7 +94,11 @@
     ],
     "justified_pb": [
       "合理市净率",
-      "justified P/B"
+      "justified P/B",
+      "合理 p/b",
+      "合理P/B",
+      "合理市淨率",
+      "合理股價淨值比"
     ],
     "pvgo": [
       "PVGO",
@@ -233,7 +240,9 @@
         "收入结构",
         "利润来源",
         "生意模式",
-        "竞争壁垒"
+        "竞争壁垒",
+        "商業模式",
+        "護城河"
       ],
       "after": [
         "screen"
@@ -274,7 +283,11 @@
         "earnings",
         "results",
         "10-K",
-        "10-Q"
+        "10-Q",
+        "季報",
+        "年報",
+        "業績",
+        "filings"
       ],
       "after": [
         "business"
@@ -300,7 +313,14 @@
         "校验",
         "核實",
         "cross-check",
-        "核查"
+        "核查",
+        "核對",
+        "查证",
+        "核實財務",
+        "check the filings",
+        "check filings",
+        "validate",
+        "audit the accounts"
       ],
       "after": [
         "earnings"
@@ -327,7 +347,9 @@
         "利润变现",
         "利润质量",
         "经营净现金",
-        "CFO/NI"
+        "CFO/NI",
+        "現金轉換",
+        "應收賬款"
       ],
       "after": [
         "earnings",
@@ -368,7 +390,10 @@
         "Beneish",
         "Altman",
         "forensics",
-        "manipulation"
+        "manipulation",
+        "排查风险",
+        "舞弊",
+        "盈餘品質"
       ],
       "after": [
         "earnings",
@@ -397,7 +422,12 @@
         "同业分位",
         "relative value",
         "comps",
-        "peer group"
+        "peer group",
+        "比較",
+        "對比",
+        "同業",
+        "可比企業",
+        "benchmarking"
       ],
       "after": [
         "business",
@@ -407,6 +437,7 @@
         "forensics"
       ],
       "tools": [
+        "resolve_industry",
         "get_annual_financials",
         "industry_benchmark"
       ]
@@ -436,7 +467,12 @@
         "便宜",
         "隐含预期",
         "intrinsic value",
-        "upside"
+        "upside",
+        "估價",
+        "目標價",
+        "值多少錢",
+        "高估",
+        "低估"
       ],
       "after": [
         "screen",
@@ -493,7 +529,10 @@
         "加仓",
         "减仓",
         "止损",
-        "重估逻辑"
+        "重估逻辑",
+        "推翻",
+        "投資假設",
+        "invalidate"
       ],
       "after": [
         "events",
@@ -519,7 +558,12 @@
         "/track",
         "盯住",
         "加入自选",
-        "催化跟踪"
+        "催化跟踪",
+        "追蹤",
+        "監控",
+        "持倉",
+        "加入观察",
+        "keep an eye on"
       ],
       "after": [
         "thesis",

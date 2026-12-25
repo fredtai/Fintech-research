@@ -47,6 +47,8 @@ class Transport(unittest.IsolatedAsyncioTestCase):
                 ignore=shutil.ignore_patterns("cache.db*", "__pycache__"),
             )
             shutil.copytree(ROOT / "docs", Path(tmp) / "docs")
+            for folder in ("config", "scripts"):
+                shutil.copytree(ROOT / folder, Path(tmp) / folder)
             config = json.loads((ROOT / ".mcp.json").read_text())["mcpServers"][
                 "fintech-equity-data"
             ]
@@ -71,11 +73,21 @@ class Transport(unittest.IsolatedAsyncioTestCase):
                         "get_ah_spread",
                         "get_service_metrics",
                         "get_annual_financials",
-                        "industry_benchmark","industry_valuation","plan_research",
+                        "industry_benchmark",
+                        "industry_valuation",
+                        "plan_research",
+                        "resolve_industry",
                         "cross_check_financials",
                     },
                 )
                 result = await session.call_tool("fiscal_calendar", {"action": "list"})
+                planned = await session.call_tool(
+                    "plan_research", {"query": "腾讯财报和估值"}
+                )
+                self.assertEqual(
+                    json.loads(planned.content[0].text)["context"]["intents"],
+                    ["earnings", "value"],
+                )
                 self.assertFalse(result.isError)
                 self.assertIn(
                     "9988.HK", json.loads(result.content[0].text)["fiscal_calendars"]
@@ -159,7 +171,7 @@ class Tools(unittest.TestCase):
             self.assertEqual(server.batch_ticker_info(["AAPL"] * 12)["count"], 10)
             lookup.assert_called_once_with("AAPL")
 
-    @patch.dict(os.environ,FRED_API_KEY="test")
+    @patch.dict(os.environ, FRED_API_KEY="test")
     def test_fred(self):
         body = '{"observations":[{"date":"2025-01-01","value":"."},{"date":"2025-01-02","value":"4.2"}]}'
         with patch.object(fred_client._session, "get", return_value=stream(body)):
@@ -595,3 +607,29 @@ class AdapterLimits(unittest.TestCase):
             self.assertIn("error", server.get_news_signals("AAPL"))
         with patch.object(news_client._session, "get", side_effect=requests.Timeout):
             self.assertIn("error", server.get_news_signals("AAPL", "rss"))
+
+    @patch.dict(os.environ, FRED_API_KEY="")
+    def test_fred_csv(self):
+        csv = "observation_date,DGS10\n2025-01-01,4.1\n2025-01-02,.\n2025-01-03,4.3\n2025-01-04,4.4"
+        with patch.object(fred_client._session, "get", return_value=stream(csv)) as get:
+            r = fred_client.get_series("DGS10", "2025-01-02", limit=1)
+            self.assertEqual(r["data"], [{"date": "2025-01-04", "value": "4.4"}])
+            self.assertNotIn("api_key", get.call_args.kwargs["params"])
+        with patch.object(
+            fred_client._session, "get", return_value=stream("date,OTHER")
+        ):
+            self.assertIn("error", server.get_macro_data("DGS10"))
+
+    def test_issuer_feed(self):
+        with patch.object(
+            news_client._session,
+            "get",
+            return_value=stream(
+                '<rss version="2.0"><channel><item><title>New product</title></item></channel></rss>'
+            ),
+        ):
+            self.assertIn("error", server.get_news_signals("invalid query", "yahoo"))
+            self.assertEqual(
+                server.get_news_signals("AAPL", "yahoo")["articles"][0]["source"],
+                "Yahoo Finance RSS",
+            )

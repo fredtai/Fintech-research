@@ -13,9 +13,9 @@ This project makes outbound HTTPS connections **only** to the following official
 | Yahoo Finance (via yfinance library) | Various Yahoo Finance domains | Stock quotes, fundamentals, historical prices | HTTPS (library-managed) | None |
 | SEC EDGAR | `www.sec.gov`, `data.sec.gov` | US company filings (10-K, 10-Q, 8-K) | HTTPS GET | None (public API) |
 | HKEX News | `www1.hkexnews.hk` | Hong Kong regulatory announcements | HTTPS GET | None (public access) |
-| FRED API | `api.stlouisfed.org` | US macroeconomic data (rates, CPI, employment) | HTTPS GET | Optional free API key |
+| FRED API | `api.stlouisfed.org`, `fred.stlouisfed.org` | US macroeconomic data (rates, CPI, employment) | HTTPS GET | Optional free API key |
 | NewsAPI | `newsapi.org` | Financial news headlines | HTTPS GET | Optional free API key (100 req/day) |
-| RSS Feeds | Reputable financial news domains | News aggregation | HTTPS GET | None |
+| RSS Feeds | Financial feeds including `feeds.finance.yahoo.com` | News aggregation | HTTPS GET | None |
 
 ### Key Security Features
 
@@ -23,7 +23,7 @@ This project makes outbound HTTPS connections **only** to the following official
 - **No shell command execution**: All network operations use Python's `requests` library
 - **SSL verification enabled**: All HTTPS requests use certificate verification (`verify=True`)
 - **Input validation**: All user-provided inputs (tickers, stock codes, queries) are validated against strict allowlists
-- **Response size limits**: Direct feed readers enforce 1–2 MiB limits. SEC Company Facts permits up to 16 MiB. yfinance manages its own responses.
+- **Response size limits**: Direct feed readers enforce 1–2 MiB limits. SEC Company Facts permits up to 16 MiB and the Submissions adapter up to 4 MiB. yfinance manages its own responses.
 - **Rate limiting**: Built-in delays between requests (2s for HKEX)
 - **No persistent credentials**: Optional API keys are read from environment variables only
 

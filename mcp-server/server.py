@@ -15,7 +15,7 @@ sys.path.insert(0, DIR)
 sys.path.insert(1, str(Path(DIR).parent))
 
 from scripts.planner import plan
-from scripts.industry import benchmark, sector_value
+from scripts.industry import benchmark, sector_value, resolve
 
 import supplements
 from metrics import measure, snapshot
@@ -227,6 +227,15 @@ def plan_research(query: str, context: dict = None) -> dict:
         return plan(query, context)
     except ValueError as exc:
         return {"error": str(exc)}
+
+
+@mcp.tool()
+def resolve_industry(market: str, standard: str, code: str) -> dict:
+    """Map a local classification to a candidate group, metric set and model. Confirm broad codes."""
+    try:
+        return resolve(market,standard,code)
+    except ValueError as exc:
+        return {"error":str(exc)}
 
 
 @mcp.tool()

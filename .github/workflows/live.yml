@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: '17 10 * * 2'
   push:
-    branches: [main, feat/research-planner]
+    branches: [main]
 
 permissions:
   contents: read

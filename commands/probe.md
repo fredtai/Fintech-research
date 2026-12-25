@@ -3,6 +3,8 @@ description: "Idea discovery — themes, supply chain, alt-plays, sector overvie
 argument-hint: "[optional: ticker, theme, sector, or skill name]"
 ---
 
+If this step came from a research plan, follow its assigned skill directly. Reuse previous evidence, skip the menu and let the parent combine the output.
+
 The user invoked `/probe`. This is the idea-discovery category.
 
 **Step 0 — Data layer.** Fetch data per `skills/_shared/data-access.md` (detect mode first). Note: "screen/筛选" in hosted mode → no local screen skill exists; use the host's screener tool with criteria from `themes.md`, or run `alt-plays`/`supply-chain` manually.

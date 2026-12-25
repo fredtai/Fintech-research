@@ -3,6 +3,8 @@ description: "Position tracking — watchlist, thesis check, event radar (HK-enh
 argument-hint: "[optional: ticker, watchlist, or skill name]"
 ---
 
+If this step came from a research plan, follow its assigned skill directly. Reuse previous evidence, skip the menu and let the parent combine the output.
+
 The user invoked `/track`. This is position-tracking category.
 
 **Step 0 — Data layer.** Fetch data per `skills/_shared/data-access.md` (detect mode first).

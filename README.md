@@ -1,252 +1,63 @@
 <div align="center">
 
-# 📈 CC Fintech Research Toolkits
+# Fintech Equity Research
 
-**The Free Equity Research Agent — Institutional-Grade Analysis for US · HK · CN Markets, Zero Subscription**
+**Cross-market equity research you can audit**
 
-[![GitHub Stars](https://img.shields.io/github/stars/fredtai/fintech-equity-research?style=social)](https://github.com/fredtai/fintech-equity-research/stargazers)
-[![Version](https://img.shields.io/github/v/release/fredtai/fintech-equity-research)](https://github.com/fredtai/fintech-equity-research/releases)
-[![100% Free](https://img.shields.io/badge/cost-%240-brightgreen.svg)](#data-sources--free-forever)
-[![Zero Dependency Core](https://img.shields.io/badge/dependencies-stdlib%20core-brightgreen.svg)](scripts/)
-[![MCP-native](https://img.shields.io/badge/MCP-native-blueviolet.svg)](#-quick-start)
-[![License](https://img.shields.io/badge/license-MIT-yellow.svg)](#-license)
+[![Release](https://img.shields.io/github/v/release/fredtai/fintech-equity-research)](https://github.com/fredtai/fintech-equity-research/releases/latest)
+[![Research checks](https://github.com/fredtai/fintech-equity-research/actions/workflows/ci.yml/badge.svg)](https://github.com/fredtai/fintech-equity-research/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-MIT-126754)](LICENSE)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
 
 </div>
 
----
+Compare US, Hong Kong and mainland Chinese companies with a clear record of the source, accounting basis and valuation assumptions behind each conclusion. Built for analysts, portfolio teams and developers working with MCP agents.
 
-## ✨ What Is This?
+**[Download ZIP](https://github.com/fredtai/fintech-equity-research/releases/latest)　 · 　[Research handbook](docs/README.md)　 · 　[MCP tools](docs/tools.md)**
 
-**CC Fintech Research Toolkits** turns any MCP-capable AI agent into a professional equity research analyst covering **global markets** — US equities (AAPL, NVDA, TSLA), Hong Kong equities (0700.HK, 9988.HK), and A-share Connect — through one unified interface.
+## Can a higher net interest margin justify a premium to book value?
 
-> 🎯 **Data-first, valuation-ready, human-readable.** Real market data flows in automatically through a free local MCP server; institutional-grade valuation engines (DCF, Reverse DCF, EPV, EVA, Monte Carlo) and forensic accounting scanners (Beneish M-Score, Altman Z-Score) analyze it — and every conclusion arrives with a plain-language summary for non-professional readers.
+> Compare JPM, 0939.HK and 600036.SS on NIM and NPL. Check the filings first, estimate justified P/B, then list what would invalidate the thesis.
 
-### Why This Exists
+The planner orders the work, flags missing inputs and reuses evidence across tasks. With only two peers it shows individual ratios and withholds a percentile. The analyst can see exactly what more is needed.
 
-Most equity research tools force a trade-off:
+## What you can do
 
-| Typical Tool | The Problem |
-|--------------|-------------|
-| Paid terminals (Bloomberg, FactSet) | Expensive, enterprise-only, steep learning curve |
-| Pure-prompt skill packs | No real data — the AI either hallucinates numbers or asks you to paste them |
-| Web dashboards | No workflow integration, no thesis tracking, no reproducibility |
+| | |
+|---|---|
+| **Plan compound questions** | Carry tickers and periods into follow-ups, separate excluded tasks and order 18 research intents. [Planner](docs/architecture.md) |
+| **Build a defensible peer set** | Map local classifications into 12 research groups. Compare 26 sector KPIs with sample counts, exclusions and quartiles. [KPI](docs/industries/catalog.md) |
+| **Test the price** | Compare DCF and reverse DCF, model earnings power, run simulations or use justified P/B, EV/EBITDA and P/AFFO. [Models](docs/industries/README.md) |
 
-This project removes the trade-off: **real data + institutional methods + zero cost**, all self-hosted.
+## Quick start
 
----
-
-## 🚀 Quick Start
-
-### Install from GitHub
+Run locally with Python 3.11 or 3.12. The planner and calculation demos need only the standard library.
 
 ```bash
 git clone https://github.com/fredtai/fintech-equity-research.git
 cd fintech-equity-research
-pip install -r requirements.txt
-claude  # or cursor / windsurf — any MCP-capable local agent
+python -m scripts.planner "Compare JPM, 0939.HK and 600036.SS on NIM and NPL. Check the filings first, estimate justified P/B, then list what would invalidate the thesis."
+python scripts/valuation.py --demo
+python scripts/forensic.py --demo-healthy
 ```
 
-In your MCP-capable local agent, run `/mcp` to confirm the local server connects, and start with `/probe AI us`.
-
-### Install from ClawHub
+Connect a local MCP host using the included .mcp.json and the same Python environment. For hosted agents, load SKILL.md and supply a financial data provider. Open docs/index.html locally for an interactive illustration.
 
 ```bash
-clawhub install fredtai/fintech-equity-research
-# or
-npx clawhub@latest install fredtai/fintech-equity-research
+python -m pip install -r requirements.txt
 ```
 
-### 30-Second Demo
+[/probe](commands/probe.md) · [/dive](commands/dive.md) · [/value](commands/value.md) · [/track](commands/track.md) · [/landscape](commands/landscape.md) · [SKILL.md](SKILL.md)
 
-```
-You:    /dive 0700.HK
+## Data and scope
 
-Agent: [fetches real data via local MCP → runs analysis → Signal Block]
-        ╔══════════════════════════════════════════╗
-        ║  Signal: BULLISH · Score 8.2/10 · HIGH   ║
-        ╚══════════════════════════════════════════╝
-        ## 普通投资者解读
-        Simply put: you're paying 12x earnings for a company
-        growing 15%/yr — like buying quality at half price...
-```
+17 MCP tools cover research planning, financial statements, filings, macro series, peer analysis and diagnostics. FRED CSV and ticker news feeds work without API keys. SEC access varies. A secondary filing link does not prove that a report was verified. The tool requires issuer evidence and compatible peer inputs. Data licenses are separate from the source code license.
 
----
+[Data sources](docs/data-sources.md) · [Live checks](https://github.com/fredtai/fintech-equity-research/actions/workflows/live.yml) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-## 🏗️ Architecture
+## Credits
 
-```
-┌────────────────────────────────────────────────────────────────────┐
-│                        YOU (your AI agent)                          │
-│     /probe      /dive      /track      /landscape      /value      │
-└──────────────────────────────┬─────────────────────────────────────┘
-                               │
-                    ┌──────────▼──────────┐
-                    │   Command Dispatch    │  commands/*.md
-                    │  + Skill Library      │  skills/ (24)
-                    └──────────┬────────────┘
-                               │
-              ┌────────────────┼─────────────────────┐
-              │                │                     │
-     ┌────────▼───────┐ ┌──────▼────────┐  ┌─────────▼────────┐
-     │  Local MCP       │ │  Valuation  │  │  Forensic        │
-     │  Data Server     │ │  Engine     │  │  Scanner         │
-     │  (free sources)  │ │  (stdlib)   │  │  (stdlib)        │
-     └────────┬───────────┘ └─────────────┘  └──────────────────┘
-              │
-     ┌────────┴──────────────────────────────────────────┐
-     │  yfinance │ SEC EDGAR │ HKEX │ FRED │ NewsAPI/RSS   │  100% free
-     └───────────────────────────────────────────────────────┘
-                               │
-                    ┌───────────▼────────────┐
-                    │  SQLite Cache (TTL)    │  1h price / 4h fundamentals
-                    └────────────────────────┘
-```
+[Valuation methodology](https://github.com/rollingSirius/equity-research-skill) · [Signal format inspiration](https://github.com/yennanliu/InvestSkill) · [Anthropic skill library](anthropic-equity-research-skills/NOTICE.md) · [License and attribution](NOTICE.md)
 
-**Design principles:** thin MCP layer (fetch → cap rows → cache), heavy analysis in zero-dependency stdlib scripts, every output capped and pre-aggregated for token discipline.
-
----
-
-## 📋 Command Reference
-
-| Command | Purpose | Example |
-|---------|---------|---------|
-| `/probe` | Thematic discovery, screening, idea generation | `/probe AI us`, `/probe EV hk` |
-| `/dive` | Deep fundamental analysis on a single ticker | `/dive AAPL`, `/dive 0700.HK` |
-| `/track` | Portfolio monitoring, thesis check, watchlist | `/track NVDA`, `/track` (watchlist) |
-| `/landscape` | Macro analysis across CN–HK–US | `/landscape global` |
-| `/value` | Institutional-grade valuation engine | `/value dcf 0700.HK`, `/value reverse AAPL` |
-
-Every command supports `--depth quick|balanced|deep` (token control) and works with **US tickers**, **`.HK` tickers**, and **AH pairs**.
-
----
-
-## 🧮 Valuation Engine (`scripts/valuation.py`)
-
-Zero-dependency Python (stdlib only). Run standalone or via `/value`:
-
-| Method | What It Answers |
-|--------|-----------------|
-| **3-Scenario DCF** | Probability-weighted fair value (Bull 25% / Base 50% / Bear 25%) with fade and dilution |
-| **Reverse DCF** ⭐ | *What growth rate is the current price already assuming?* — the single most useful institutional habit |
-| **EPV** | Greenwald earnings-power value — if the company stopped growing today, what is it worth? (moat test) |
-| **EVA** | Is ROIC > WACC? Does growth create or destroy value? |
-| **Monte Carlo** | P10–P90 fair-value distribution when uncertainty is high |
-| **PVGO** | How much of the price pays for growth vs. the existing business |
-| **Kelly-lite** | Position-sizing reference from upside/downside asymmetry |
-
-```bash
-python3 scripts/valuation.py --demo   # full worked example with plain-language summary
-```
-
-## 🔍 Forensic Accounting (`scripts/forensic.py`)
-
-Detect earnings manipulation and distress **before** you invest:
-
-| Check | Detector |
-|-------|----------|
-| **Beneish M-Score** | 8-variable statistical model for profit manipulation (M > −1.78 = warning) |
-| **Altman Z-Score** | 5-variable bankruptcy predictor (Z < 1.81 = distress zone) |
-| **Earnings Quality** | CFO vs Net Income — real cash or accounting accruals? |
-| **Red Flags** | Receivables outpacing sales, margin erosion, soft-asset inflation |
-
-Output: an **A/B/C/D credibility grade** plus a plain-language explanation.
-
-```bash
-python3 scripts/forensic.py --demo-healthy        # → Grade A
-python3 scripts/forensic.py --demo-manipulative   # → Grade D 🚨
-```
-
----
-
-## 📡 Standardized Output: Signal Block
-
-All 24 skills share one output contract — machine-readable **and** human-readable:
-
-```
-╔══════════════════════════════════════════════════════════╗
-║                 INVESTMENT SIGNAL                        ║
-╠══════════════════════════════════════════════════════════╣
-║  Signal:      BULLISH   │  Score:      8.5 / 10         ║
-║  Confidence:  HIGH      │  Horizon:    LONG-TERM        ║
-╠══════════════════════════════════════════════════════════╣
-║  Action:      BUY       │  Conviction: STRONG           ║
-╚══════════════════════════════════════════════════════════╝
-```
-
-Every analysis closes with **three mandatory parts**:
-
-1. **Data & Sources header** — as-of date, source, retrieval mode, confidence
-2. **JSON footer** — `{signal, score, confidence, ...}` for downstream automation
-3. **普通投资者解读 (Plain-Language Summary)** — what it means, key drivers, biggest risk, who it suits, next steps — **zero jargon**, with a glossary when technical terms appear
-
----
-
-## 🌍 Three Ways to Run
-
-| Mode | When | How |
-|------|------|-----|
-| **MCP mode** (default) | Any local agent with MCP tools (Claude Code, Cursor, …) | Data auto-fetched, cached, capped |
-| **Pure-prompt mode** | Any hosted AI chat (web agents) | Use `prompts/stock-eval-prompt.md` — structured framework, no local setup |
-| **Standalone scripts** | CI, notebooks, other agents | `python3 scripts/valuation.py --config x.json` |
-
-## 🏭 Sector KPI Packs
-
-Deep-dive skills adapt metrics by industry (`docs/industries/`):
-
-| Pack | Industry-Specific Metrics |
-|------|---------------------------|
-| `tech.md` | ARR, NRR, Rule of 40, Magic Number, LTV/CAC |
-| `bank.md` | CET1, NIM, Efficiency Ratio, NPL, P/B logic, AH bank notes |
-
----
-
-## 🔌 Data Sources — Free Forever
-
-| Priority | Source | Coverage | Auth |
-|----------|--------|----------|------|
-| P0 | **yfinance** | Global quotes, fundamentals, history (US/HK/CN) | None |
-| P0 | **HKEX News** | HK disclosures | None |
-| P1 | **SEC EDGAR** | US filings (10-K/10-Q/8-K) | None |
-| P1 | **FRED** | US & global macro series | None |
-| P2 | **NewsAPI + RSS** | News signals (free tier + feeds) | Free key |
-| P3 | East Money / Sina | CN A-share fallback (documented) | None |
-
-> Zero subscriptions. Zero paid APIs. The only optional key is a free NewsAPI tier; everything else works with no credentials.
-
-## 🗂️ Repository Structure
-
-```
-├── .mcp.json                     # Local MCP server registration
-├── commands/                     # 5 command dispatchers
-├── config/                       # mode/style presets
-├── skills/                       # 24 skills: probe(3) dive(5) track(3) landscape(3) + shared
-│   └── _shared/signal-block.md   # Output standard (EN + 中文)
-├── anthropic-equity-research-skills/  # Vendored deep-dive references (lazy-loaded)
-├── mcp-server/                   # FastMCP server: SQLite cache + source clients
-├── scripts/                      # ⭐ valuation.py · forensic.py (stdlib only)
-├── prompts/                      # Pure-prompt mode for hosted/web agents
-├── docs/
-│   ├── data-sources.md           # EN · 中文简体 · 中文繁體
-│   ├── tools.md                  # MCP tool reference (EN · 中文 · 繁體)
-│   └── industries/               # Sector KPI packs
-└── SKILL.md                      # Skill manifest for registries
-```
-
-## 🧠 Token Discipline
-
-- Skills ≤300 lines, loaded on demand; vendored deep-dive references lazy-loaded only on explicit selection
-- All MCP outputs capped: price history ≤100 rows · batch ≤10 tickers · SQL ≤20 rows
-- Prefer `batch_ticker_info` over repeated single calls; pre-aggregated ratios over raw statements
-- `--depth quick|balanced|deep` scales evidence volume to the question
-
-## 🤝 Credits
-
-- Valuation methodology adapted from [rollingSirius/equity-research-skill](https://github.com/rollingSirius/equity-research-skill) (MIT) — rewritten as zero-dependency stdlib
-- Signal Block format and thesis-invalidation patterns inspired by [yennanliu/InvestSkill](https://github.com/yennanliu/InvestSkill)
-- Vendored deep-dive skills adapted from Anthropic's equity-research skill collection
-
-## 📄 License
-
-MIT — see [LICENSE](LICENSE).
+For research use. Examples use illustrative assumptions and do not constitute investment advice.

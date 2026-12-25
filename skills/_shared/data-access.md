@@ -13,12 +13,12 @@ Every skill fetches the **same fields** through whichever data layer the host pr
 |---|---|---|
 | Current price, market cap | `get_ticker_info` | host quote/fundamentals tool |
 | Price history (momentum) | `get_price_history` | host K-line/history tool |
-| Financial statements (multi-year) | Extract from issuer filings via SEC/HKEX links. `get_ticker_info` provides a snapshot only. | host financial-statement tool |
+| Financial statements (multi-year) | Use `get_annual_financials` for a single-source snapshot and verify against issuer filings. `get_ticker_info` provides a snapshot only. | host financial-statement tool |
 | US annual balance sheet control | `cross_check_financials(ticker)` compares USD assets and equity for mapped 10-K issuers. Report both dates and accession. Only `matched` passes. Investigate `mismatch` before using either figure. Label `unavailable` explicitly. | compare issuer filing and independent feed |
-| US filings | `get_sec_filings` | host filings/EDGAR tool |
+| US filings | `get_sec_filings` with edgar, submissions or yahoo. On failure retain the reason and try the next index. Inspect the linked filing before citing. | host filings/EDGAR tool |
 | HK announcements | `get_hkex_disclosures` | host announcements tool |
-| Macro series (rates, CPI) | `get_macro_data` | host macro tool |
-| News + sentiment | `get_news_signals` | host news tool |
+| Macro series (rates, CPI) | `get_macro_data` via FRED API or keyless CSV | host macro tool |
+| News + sentiment | `get_news_signals` via newsapi, rss or yahoo (ticker) | host news tool |
 | AH spread | `get_ah_spread` | compute from two host quotes (A-share vs H-share) |
 | Batch screening | `batch_ticker_info` (≤10) | host screener tool |
 | Fiscal calendar | `fiscal_calendar` | host calendar tool or manual |
