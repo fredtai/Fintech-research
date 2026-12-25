@@ -1,29 +1,20 @@
-"""Inspect structure of public financial tables before choosing field mappings."""
+"""Check for issuer-supplied statements and reporting units."""
+from bs4 import BeautifulSoup
 import requests
-
-for name, url, params in [
-    ("Nasdaq", "https://api.nasdaq.com/api/company/AAPL/financials", {"frequency": 1}),
-    ("Eastmoney", "https://datacenter-web.eastmoney.com/api/data/v1/get", dict(
-        reportName="RPT_DMSK_FN_BALANCE", columns="ALL",
-        filter="""(SECURITY_CODE="600519")(REPORT_DATE='2024-12-31')""", pageSize=1)),
-    ("Apple", "https://www.apple.com/newsroom/2025/10/apple-reports-fourth-quarter-results/", {}),
-]:
+import yfinance as yf
+for year in [2025,2024]:
     try:
-        r = requests.get(url, params=params, timeout=12)
-        print(f"::notice::{name} {r.status_code}")
+        url = f"https://www.apple.com/newsroom/{year}/10/apple-reports-fourth-quarter-results/"
+        r = requests.get(url,timeout=12)
         r.raise_for_status()
-        if name == "Nasdaq":
-            data = r.json()["data"]["balanceSheetTable"]
-            print("::notice::" + str(data["headers"])[:220])
-            for item in data["rows"]:
-                key = (item.get('value1') or '').lower()
-                if 'total assets' in key or 'equity' in key:
-                    print("::notice::" + str(item)[:230])
-        if name == "Eastmoney":
-            row = r.json()["result"]["data"][0]
-            print("::notice::" + str({k:v for k,v in row.items() if k.startswith(('SECURITY','REPORT_DATE','TOTAL_','EQUITY','PARENT','CURRENCY'))})[:800])
-        if name == "Apple":
-            import re
-            print("::notice::" + str(re.findall('https://www.apple.com/[^" ]+?pdf',r.text))[:200])
-    except Exception as e:
-        print(f"::warning::{name} {type(e).__name__}")
+        links = [str(a.get("href")) for a in BeautifulSoup(r.content,"html.parser").select('a[href]') if any(k in a['href'].lower() for k in ['pdf','investor','cdn','financial','q4'])]
+        print(f"::notice::Apple {year} {links[:5]}")
+    except Exception as exc:
+        print(f"::warning::Apple {type(exc).__name__}")
+try:
+    y=yf.Ticker("600519.SS")
+    print("::notice::"+str(y.info.get("financialCurrency")))
+    for k in ["Total Assets","Total Equity Gross Minority Interest","Total Liabilities Net Minority Interest"]:
+        print("::notice::"+k+" "+str(y.balance_sheet.loc[k].dropna().to_list())[:180])
+except Exception as exc:
+    print(f"::warning::Yahoo {type(exc).__name__}")
