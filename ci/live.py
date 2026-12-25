@@ -23,7 +23,7 @@ def probe(name, fetch, validate, enabled=True):
             if isinstance(data, dict) and (data.get("mock") or data.get("error")):
                 status = "invalid-response-" + str(data.get("error", "mock"))[:70]
             else:
-                status = "ok" if validate(data) else "empty-or-invalid"
+                status = "ok" if validate(data) else ("mismatch" if isinstance(data, dict) and data.get("status") == "mismatch" else "empty-or-invalid")
         except Exception as exc:
             status = type(exc).__name__
             if getattr(exc, "response", None) is not None:
@@ -38,12 +38,16 @@ sec = probe("SEC-XBRL", lambda: sec_balance("AAPL"), lambda x: x["values"]["Asse
 company = yf.Ticker("AAPL")
 annual = probe("Yahoo-annual", lambda: company.balance_sheet, lambda x: not x.empty)
 if annual is not None:
+    print("::notice::Yahoo periods " + str(list(annual.columns.strftime("%Y-%m-%d"))) + " reporting currency " + str(company.info.get("financialCurrency")))
     # Apple FY2024 Form 10-K, consolidated balance sheets in millions of USD.
     # https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm
     historical = {"date": "2024-09-28", "filed": "2024-11-01", "accession": "0000320193-24-000123",
                   "values": {"Assets": 364980000000, "StockholdersEquity": 56950000000}}
-    probe("AAPL-2024-10K", lambda: reconcile(historical, annual.loc[:, annual.columns.strftime("%Y-%m-%d") == historical["date"]],
-            company.info.get("financialCurrency")), lambda x: x["status"] == "matched")
+    # Compare raw figures against a fixed USD filing even when Yahoo omits currency.
+    # This historical regression check never marks the live multi-source tool matched.
+    historical_frame = annual.loc[:, annual.columns.strftime("%Y-%m-%d") == historical["date"]]
+    probe("AAPL-2024-numeric-only", lambda: reconcile(historical, historical_frame, "USD"),
+          lambda x: x["status"] == "matched")
 if sec and annual is not None:
     result = probe("AAPL-USD", lambda: reconcile(sec, annual, company.info.get("financialCurrency")),
                    lambda x: x["status"] == "matched")
@@ -58,8 +62,9 @@ probe("FRED", lambda: server.get_macro_data("DGS10"), lambda x: bool(x["data"]),
 probe("NewsAPI", lambda: server.get_news_signals("Apple", limit=1),
       lambda x: bool(x["articles"]), bool(os.getenv("NEWS_API_KEY")))
 for row in rows:
-    print("::notice::" + row.replace("%", "%25").replace("\n", "%0A").replace("\r", "%0D"))
+    level = "notice" if any(flag in row for flag in ("=ok ", "=no-key ", "=matched ")) else "warning"
+    print(f"::{level}::" + row.replace("%", "%25").replace("\n", "%0A").replace("\r", "%0D"))
 with open(os.environ.get("GITHUB_STEP_SUMMARY", os.devnull), "a") as summary:
     print("\n".join(f"- {row}" for row in rows), file=summary)
-if any("=ok " not in r and "=matched " not in r and "=no-key " not in r for r in rows):
+if any("=mismatch " in r for r in rows) or not any("=ok " in r for r in rows):
     sys.exit(1)

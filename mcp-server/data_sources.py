@@ -87,8 +87,8 @@ class UnifiedDataSource:
             }
             self.cache.set(cache_key, result, ttl_seconds=3600)
             return result
-        except Exception:
-            return {"ticker": ticker, "data": [], "error": "History unavailable"}
+        except Exception as exc:
+            return {"ticker": ticker, "data": [], "error": f"History unavailable ({type(exc).__name__})"}
 
     def get_ah_spread(self, h_ticker):
         """Compare daily closes on the most recent common trading date in CNY."""
