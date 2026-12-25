@@ -114,14 +114,20 @@ def backtest(industry, rows):
             raise ValueError("Repeated or invalid forecast")
         seen.add((row["ticker"], start))
         predicted = sector_value(industry, row["inputs"])
+        if results and predicted["model"] != results[0]["model"]:
+            raise ValueError("Do not pool different models")
+        error = 100 * (predicted["per_share"] / actual - 1)
+        if not number(error):
+            raise ValueError("Nonfinite forecast error")
         results.append(
             dict(
                 ticker=row["ticker"],
+                model=predicted["model"],
                 as_of=start.isoformat(),
                 horizon_days=(end - start).days,
                 forecast=predicted["per_share"],
                 actual=actual,
-                error_pct=100 * (predicted["per_share"] / actual - 1),
+                error_pct=error,
             )
         )
     return dict(

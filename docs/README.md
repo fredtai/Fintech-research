@@ -9,6 +9,7 @@
 | 对比跨市场公司 | [行业分类与样本选择](industries/README.md) · [分类和公式表](industries/catalog.md) | 发行人去重、分位数、缺失值和剔除理由 |
 | 选择估值和风险模型 | [估值](../commands/value.md) · [财务质量](../skills/engines/forensic-check.md) · [银行](industries/bank.md) · [科技](industries/tech.md) | 输入、适用范围和情景差异 |
 | 写研究报告 | [输出规范](../skills/_shared/output-standards.md) · [信号格式](../skills/_shared/signal-block.md) | 数据来源、结论与证伪条件 |
+| 追踪修订及回测 | [版本记录与误差分析](history.md) | 财报差异、股利折现假设和历史误差 |
 | 维护与发布 | [贡献流程](../CONTRIBUTING.md) · [安全说明](../SECURITY.md) · [版本记录](https://github.com/fredtai/fintech-equity-research/releases) | 测试、打包、发布和摘要校验 |
 
 ## Historical measurements · 历史记录

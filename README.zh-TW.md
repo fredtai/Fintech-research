@@ -16,7 +16,7 @@
 
 **[Download ZIP](https://github.com/fredtai/fintech-equity-research/releases/latest)　 · 　[Research handbook](docs/README.md)　 · 　[MCP tools](docs/tools.zh-TW.md)**
 
-[下載互動示範（簡體中文）](https://github.com/fredtai/fintech-equity-research/releases/latest/download/research-demo.html) · [路由評測](docs/evaluation.zh-CN.md)
+[下載互動示範（簡體中文）](https://github.com/fredtai/fintech-equity-research/releases/latest/download/research-demo.html) · [路由評測](docs/evaluation.zh-CN.md) · [v3.6 · DDM / MAE / SQLite](docs/history.md)
 
 ## 淨息差較高，銀行就值得更高的股價淨值比嗎？
 
@@ -54,7 +54,7 @@ python -m pip install -r requirements.txt
 
 ## 資料與限制
 
-19 個 MCP 工具涵蓋研究規劃、財報、公告、總體經濟、同業與監控。FRED CSV 與個股新聞可免金鑰使用。SEC 可能限制請求，備用索引無法證實原文。產業與同業歸屬需提供證據，供應商的資料授權與程式碼授權分別適用。
+21 個 MCP 工具涵蓋研究規劃、財報、公告、總體經濟、同業與監控。FRED CSV 與個股新聞可免金鑰使用。SEC 可能限制請求，備用索引無法證實原文。產業與同業歸屬需提供證據，供應商的資料授權與程式碼授權分別適用。
 
 [Data sources](docs/data-sources.zh-TW.md) · [Live checks](https://github.com/fredtai/fintech-equity-research/actions/workflows/live.yml) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 

@@ -191,16 +191,18 @@ def sector_value(industry, inputs):
             raise ValueError("Invalid " + key)
         return value
 
-    if inputs.get("model")=="ddm":
-        if industry not in ("bank","insurance"):
+    if inputs.get("model", model) not in (model, "ddm"):
+        raise ValueError("Model unavailable for this sector")
+    if inputs.get("model") == "ddm":
+        if industry not in ("bank", "insurance"):
             raise ValueError("DDM requires bank or insurance")
-        growth=require("growth",False)
-        rate=require("cost_of_equity")
-        if not -1<growth<rate:
+        growth = require("growth", False)
+        rate = require("cost_of_equity")
+        if not -1 < growth < rate:
             raise ValueError("Invalid perpetual growth")
-        model="ddm"
-        multiple=(1+growth)/(rate-growth)
-        value=multiple*require("dividend_per_share")
+        model = "ddm"
+        multiple = (1 + growth) / (rate - growth)
+        value = multiple * require("dividend_per_share")
     elif model == "justified_pb":
         roe, coe, g = (
             require("roe"),

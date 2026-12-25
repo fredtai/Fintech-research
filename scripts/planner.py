@@ -153,12 +153,6 @@ def plan(query, context=None):
 
     # Keep mentions in source order even when names and symbols are mixed.
     entities = sorted(positions, key=positions.get)
-    if (
-        not entities
-        and previous.get("tickers")
-        and re.search(r"^(再|继续|也|并|接着|还要|只看|再算|那|接下來)", text)
-    ):
-        entities = previous["tickers"]
     periods = re.findall(
         r"FY\s*\d{2}(?!\d)|(?:FY\s*)?20\d\d(?:年|\s*Q[1-4])?|TTM|最近[一二三四五六七八九十0-9]+年|去年|今年|上季度",
         text,
@@ -171,17 +165,46 @@ def plan(query, context=None):
             re.I,
         )
     )
-    if follow and not entities:
-        entities = previous.get("tickers", [])
-    if (
+    prior = previous.get("tickers", [])
+    referent = re.search(
+        r"前者|后者|第一家|第二家|最后一家|\b(?:former|latter)\b", text, re.I
+    )
+    ambiguous = False
+    if referent and not entities:
+        term = referent.group().casefold()
+        if (
+            term in {"前者", "后者", "former", "latter"}
+            and len(prior) != 2
+            or len(prior) < (2 if term == "第二家" else 1)
+        ):
+            ambiguous = True
+        else:
+            index = (
+                0
+                if term in {"前者", "第一家", "former"}
+                else 1
+                if term == "第二家"
+                else -1
+            )
+            entities = [prior[index]]
+        follow = True
+    add = re.search(r"再加上|加入对比|也加进来|一起比|\badd\b", text, re.I)
+    edit_period = bool(
+        periods and re.search(r"改为|改成|换到|那.*呢|instead|what about", text, re.I)
+    )
+    if add and prior:
+        entities = list(dict.fromkeys(prior + entities))
+    repeat = bool(add or edit_period or re.search(r"同样|same|换成", text, re.I))
+    follow = (
         follow
-        and not periods
-        and (
-            not entities
-            or entities == previous.get("tickers")
-            or re.search("同样|same", text, re.I)
-        )
-    ):
+        or repeat
+        or bool(re.search(r"^(再|接着|继续|只看|还要|也|并|那|接下來)", text))
+    )
+    if ambiguous:
+        entities = []
+    if follow and not entities and not ambiguous:
+        entities = prior
+    if follow and not periods and (entities == prior or repeat or referent):
         periods = previous.get("periods", [])
     requested = ordered("intent")
     if (
@@ -206,9 +229,9 @@ def plan(query, context=None):
         ]
         if len(inferred) == 1:
             industries = inferred
-    if follow and not metrics and re.search("同样|同一|same|换成", text, re.I):
+    if follow and not metrics and (repeat or "同一" in text):
         metrics = [k for k in previous.get("metrics", []) if k not in excluded]
-    if not requested and follow and re.search("同样|same|换成", text, re.I):
+    if not requested and repeat:
         requested = [
             k for k in previous.get("intents", []) if k in RULES and k not in excluded
         ]
@@ -238,7 +261,8 @@ def plan(query, context=None):
     if (
         not models
         and follow
-        and re.search("同样|same|换成", text, re.I)
+        and repeat
+        and "value" in requested
         and "value" not in excluded
     ):
         models = [k for k in previous.get("models", []) if k not in excluded]
@@ -311,6 +335,14 @@ def plan(query, context=None):
                 and set(industries) & {"bank", "insurance", "reit"}
             ):
                 tools = ["industry_valuation"]
+            if key == "verify" and re.search(
+                "修订|版本|重述|revisions|restatement", text, re.I
+            ):
+                tools.append("statement_versions")
+            if key == "value" and "ddm" in models:
+                tools = ["industry_valuation"]
+            if key == "value" and re.search("回测|backtest", text, re.I):
+                tools.append("valuation_backtest")
             dependencies = [k for k in spec["after"] if k in selected]
             evidence = [word for _, _, word in found["intent"].get(key, [])]
             implied = (
@@ -334,7 +366,7 @@ def plan(query, context=None):
                 }
             )
             requested.remove(key)
-    missing = []
+    missing = ["which_issuer"] if ambiguous else []
     if (
         ("verify" in selected or "events" in selected)
         and not entities
@@ -366,6 +398,9 @@ def plan(query, context=None):
         and not ("peers" in selected and industries)
     ):
         missing.append("ticker")
+    stages = {}
+    for task in tasks:
+        stages[task["id"]] = 1 + max((stages[d] for d in task["after"]), default=0)
     slots = {
         "tickers": entities,
         "periods": periods,
@@ -378,6 +413,10 @@ def plan(query, context=None):
         "version": CONFIG["version"],
         "context": slots,
         "tasks": tasks,
+        "stages": [
+            [k for k, v in stages.items() if v == stage]
+            for stage in sorted(set(stages.values()))
+        ],
         "excluded": sorted(excluded),
         "clarify": list(dict.fromkeys(missing)),
         "tools": list(dict.fromkeys(t for task in tasks for t in task["tools"])),

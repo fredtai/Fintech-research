@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "entities": {
     "AAPL": [
       "苹果",
@@ -178,6 +178,12 @@
     "ev_ebitda": [
       "EV/EBITDA",
       "企业价值倍数"
+    ],
+    "ddm": [
+      "DDM",
+      "股利折现",
+      "股息折现",
+      "dividend discount model"
     ]
   },
   "intents": {
@@ -316,7 +322,10 @@
         "主要客户",
         "customers",
         "customer segments",
-        "revenue mix"
+        "revenue mix",
+        "靠什么盈利",
+        "客户会不会流失",
+        "资本密集型"
       ],
       "after": [
         "screen"
@@ -449,7 +458,12 @@
         "check the filings",
         "check filings",
         "validate",
-        "audit the accounts"
+        "audit the accounts",
+        "财报修订",
+        "数据修订",
+        "历次修订",
+        "历史版本",
+        "revisions"
       ],
       "after": [
         "earnings"
@@ -487,7 +501,9 @@
         "cash flows",
         "statement of cash flows",
         "capex",
-        "经营现金净额"
+        "经营现金净额",
+        "回款跟得上吗",
+        "利润有现金支撑吗"
       ],
       "after": [
         "earnings",
@@ -629,7 +645,11 @@
         "目標價",
         "值多少錢",
         "高估",
-        "低估"
+        "低估",
+        "估值回测",
+        "valuation backtest",
+        "安全边际",
+        "市场定价隐含"
       ],
       "after": [
         "screen",
