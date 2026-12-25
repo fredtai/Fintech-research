@@ -66,9 +66,10 @@ class UnifiedDataSource:
             data = []
             MAX_ROWS = 100  # token bound: cap price history output
             precision = 6 if ticker.endswith("=X") else 2
-            for row in hist.tail(MAX_ROWS).itertuples():
+            recent = hist.tail(MAX_ROWS)
+            for row in recent.itertuples():
                 if not all(math.isfinite(v) for v in (row.Open, row.High, row.Low, row.Close)):
-                    raise ValueError("Non-finite quote")
+                    continue
                 data.append(
                     {
                         "date": row.Index.strftime("%Y-%m-%d"),
@@ -76,11 +77,14 @@ class UnifiedDataSource:
                         "high": round(float(row.High), precision),
                         "low": round(float(row.Low), precision),
                         "close": round(float(row.Close), precision),
-                        "volume": int(row.Volume),
+                        "volume": int(row.Volume) if math.isfinite(row.Volume) else None,
                     }
                 )
+            if not data:
+                return {"ticker": ticker, "data": [], "error": "No complete prices"}
             result = {
                 "ticker": ticker,
+                "dropped_rows": len(recent) - len(data),
                 "period": period,
                 "interval": interval,
                 "data": data,

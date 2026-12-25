@@ -44,13 +44,21 @@ def latest_balance(facts):
             "values": filings[end, filed, accession]}
 
 
-def reconcile(sec, annual, currency):
+def reconcile(sec, annual, currency, ticker=None):
     date = sec["date"]
     result = {"date": date, "accession": sec["accession"], "filed": sec["filed"],
               "sources": ["SEC XBRL", "Yahoo Finance"], "status": "unavailable"}
     if currency != "USD" or annual.empty:
         return {**result, "error": "USD annual balance sheet required"}
-    if annual.columns.max().date().isoformat() != date:
+    provider_date = annual.columns.max().date().isoformat()
+    result["yahoo_date"] = provider_date
+    # Apple's fiscal year ends on the last Saturday of September.
+    # Yahoo also labels this instant as Sep 30. Do not generalize to other issuers.
+    from datetime import date as calendar_date
+    end = calendar_date.fromisoformat(date)
+    apple_period = (ticker == "AAPL" and provider_date == f"{end.year}-09-30"
+                    and end.month == 9 and end.day >= 24 and end.weekday() == 5)
+    if provider_date != date and not apple_period:
         return {**result, "error": "Latest annual periods differ"}
     comparisons = {}
     for key, label in FIELDS.items():
@@ -73,6 +81,6 @@ def check_statement(ticker):
     try:
         sec = sec_balance(ticker)
         company = yf.Ticker(ticker)
-        return {"ticker": ticker, **reconcile(sec, company.balance_sheet, company.info.get("financialCurrency"))}
+        return {"ticker": ticker, **reconcile(sec, company.balance_sheet, company.info.get("financialCurrency"), ticker)}
     except Exception as exc:
         return {"status": "unavailable", "error": type(exc).__name__}

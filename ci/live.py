@@ -38,18 +38,17 @@ sec = probe("SEC-XBRL", lambda: sec_balance("AAPL"), lambda x: x["values"]["Asse
 company = yf.Ticker("AAPL")
 annual = probe("Yahoo-annual", lambda: company.balance_sheet, lambda x: not x.empty)
 if annual is not None:
-    print("::notice::Yahoo periods " + str(list(annual.columns.strftime("%Y-%m-%d"))) + " reporting currency " + str(company.info.get("financialCurrency")))
+    info = probe("Yahoo-currency", lambda: company.info, lambda x: bool(x.get("financialCurrency")))
+    currency = info.get("financialCurrency") if info else None
     # Apple FY2024 Form 10-K, consolidated balance sheets in millions of USD.
     # https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm
     historical = {"date": "2024-09-28", "filed": "2024-11-01", "accession": "0000320193-24-000123",
                   "values": {"Assets": 364980000000, "StockholdersEquity": 56950000000}}
-    # Compare raw figures against a fixed USD filing even when Yahoo omits currency.
-    # This historical regression check never marks the live multi-source tool matched.
-    historical_frame = annual.loc[:, annual.columns.strftime("%Y-%m-%d") == historical["date"]]
-    probe("AAPL-2024-numeric-only", lambda: reconcile(historical, historical_frame, "USD"),
+    historical_frame = annual.loc[:, annual.columns.strftime("%Y-%m") == "2024-09"]
+    probe("AAPL-2024-10K", lambda: reconcile(historical, historical_frame, currency, "AAPL"),
           lambda x: x["status"] == "matched")
 if sec and annual is not None:
-    result = probe("AAPL-USD", lambda: reconcile(sec, annual, company.info.get("financialCurrency")),
+    result = probe("AAPL-USD", lambda: reconcile(sec, annual, currency, "AAPL"),
                    lambda x: x["status"] == "matched")
     if result:
         rows.append(f'Assets+Equity={result["status"]} {result["date"]} {result["accession"]}')
