@@ -6,11 +6,13 @@ Fintech Research Toolkit is a 100% self-hosted, free equity research tool for MC
 
 ## Network Behavior
 
-This project makes outbound HTTPS connections **only** to the following official, free, public financial data APIs:
+This project makes outbound HTTPS connections to the following financial data services:
 
 | Destination | Domain | Purpose | Protocol | Authentication |
 |-------------|--------|---------|----------|----------------|
 | Yahoo Finance (via yfinance library) | Various Yahoo Finance domains | Stock quotes, fundamentals, historical prices | HTTPS (library-managed) | None |
+| Apple Newsroom | `www.apple.com` | Fixed FY25 quarterly release PDF, 24 MiB limit | HTTPS GET | None |
+| Eastmoney | `datacenter-web.eastmoney.com` | Annual consolidated balances, 3 MiB limit | HTTPS GET | None |
 | SEC EDGAR | `www.sec.gov`, `data.sec.gov` | US company filings (10-K, 10-Q, 8-K) | HTTPS GET | None (public API) |
 | HKEX News | `www1.hkexnews.hk` | Hong Kong regulatory announcements | HTTPS GET | None (public access) |
 | FRED API | `api.stlouisfed.org`, `fred.stlouisfed.org` | US macroeconomic data (rates, CPI, employment) | HTTPS GET | Optional free API key |

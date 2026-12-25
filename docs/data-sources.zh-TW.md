@@ -14,3 +14,5 @@
 A 股原始公告需透過宿主或發行人取得。其他介面未配置持久回應快取。
 
 [Tools](tools.zh-TW.md) · [Sources & evidence](sources-research.md) · [Index](README.md)
+
+[Apple FY24/25 · Eastmoney A shares · Yahoo Finance](sources-research.md)

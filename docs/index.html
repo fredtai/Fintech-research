@@ -5,6 +5,7 @@
 <title>Fintech Equity Research · 跨市场股票研究</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#112e30;font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}a{color:inherit;text-underline-offset:5px}header,main,footer{width:min(1210px,90%);margin:auto}header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:22px}header{padding:23px 0;border-bottom:1px solid #c6d0c9}header a{text-decoration:none;font-size:14px}header b{letter-spacing:-.5px;font-size:18px}svg{vertical-align:middle;margin-right:9px}nav{display:flex;gap:24px}.hero{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:78px 0 66px}small,.tag,.mono{font:12px/1.5 ui-monospace,monospace;letter-spacing:.08em}.tag{color:#116857;display:flex;align-items:center;gap:10px}.tag:before{content:"";background:#0b8268;width:22px;height:2px}h1,h2,h3,p{margin:0}h1{font-size:clamp(38px,4.65vw,70px);line-height:1.19;letter-spacing:-.04em;margin:25px 0}h1 span{color:#077663}p{color:#445f5b;max-width:32em}.buttons{display:flex;gap:14px;flex-wrap:wrap;margin:34px 0 16px}.buttons a{padding:11px 19px;text-decoration:none;font-weight:600;border-radius:5px;border:1px solid #274c46}.buttons a:first-child{background:#113b36;color:white}.buttons a:hover,button:hover{filter:brightness(1.22);text-decoration:underline}small{color:#55716b}.report{padding:30px 32px 24px;border-radius:10px;color:#edf6eb;background:#0d3536;box-shadow:0 20px 40px -25px #122c2a66}.report small{color:#a6c8bd}.report h2{font-size:22px;margin:15px 0}.report .row{gap:8px}.pill{border-radius:20px;background:#24504c;color:#cef0bc;padding:3px 12px;font-size:12px}.tabs{display:flex;border-bottom:1px solid #38605b;gap:24px}button{padding:7px 0 10px;color:#b0c7c0;border:0;background:none;cursor:pointer;font-size:15px}button[aria-pressed=true]{color:#d1f9ae;border-bottom:3px solid #c6f8a4}#chart{margin:24px 0 16px;display:grid;gap:15px}.bar{display:grid;grid-template-columns:60px 1fr 66px;align-items:center;gap:14px;font-size:14px}.bar b{text-align:right;font-variant-numeric:tabular-nums}.track{height:13px;background:#244b49}.fill{height:100%;background:#68ad9d}.bar:first-child .fill{background:#c8f69f}.bar:first-child{color:#c8f69f}.report p{font-size:14px;color:#d7e9df;padding:16px 0;border-top:1px solid #3a605c}.steps{border-top:1px solid #bfcfc6;display:grid;grid-template-columns:repeat(3,1fr);gap:5%;padding:38px 0 48px}.steps h3{font-size:21px;margin:12px 0 8px}.steps p{font-size:15px}.steps small{color:#00745c}footer{border-top:1px solid #c6d0c9;padding:17px 0 32px;color:#55716b;font-size:13px}footer a{white-space:nowrap}@media(max-width:860px){.hero{grid-template-columns:1fr;gap:36px;padding:38px 0}.steps{grid-template-columns:1fr;gap:28px}header b{font-size:15px}header nav a:first-child{display:none}header nav{gap:10px}.report{padding:20px}footer{display:block}.tabs{gap:17px}.report h2{font-size:19px}}@media(max-width:460px){header nav a:nth-child(2){display:none}.bar{grid-template-columns:48px 1fr 58px;gap:9px}h1{font-size:clamp(30px,9vw,36px)}.buttons a{font-size:14px;padding:10px 14px}}
+.report select{font:inherit;background:#153f3c;color:#e2f7ec;border:1px solid #629188;border-radius:4px;padding:4px 6px;cursor:pointer}.choice{display:flex;align-items:center;gap:6px;font-size:13px;color:#cee2db;cursor:pointer}.choice input{accent-color:#c8f69f;margin:0}.report .foot{flex-wrap:wrap;border-top:1px solid #3a605c;padding-top:15px}.hero{padding-block:54px}.report p{min-height:78px}.report h2{letter-spacing:.02em}.tabs{flex-wrap:wrap;row-gap:2px}.bar{transition:opacity .2s}.off{opacity:.52}.off b{font-size:12px}.report small{letter-spacing:.04em}@media(max-width:460px){.report .row small{font-size:11px}.pill{padding:4px 7px}.report h2{font-size:18px}.tabs{column-gap:10px}.tabs button{font-size:14px}.hero{padding-block:30px}}
 </style>
 <header>
 <b><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#103d39"/><path fill="#c5f4a5" d="M6 18h5v8H6zm8-6h5v14h-5zm8-6h5v20h-5z"/></svg>Fintech Equity Research</b>
@@ -20,14 +21,14 @@
 <small>MIT 核心代码 &nbsp; / &nbsp; 本地部署 &nbsp; / &nbsp; MCP</small>
 </section>
 <section class="report" aria-label="同行比较示例">
-<div class="row"><small>PEER REVIEW &nbsp; / &nbsp; FY 2025</small><span class="pill">演示数据</span></div>
+<div class="row"><small>PEER REVIEW &nbsp; <select id="year" aria-label="选择财年"><option>FY 2025</option><option>FY 2024</option><option>FY 2023</option></select></small><span class="pill">演示数据</span></div>
 <h2>银行业对比 · 三项经营指标</h2>
 <div class="tabs" aria-label="银行指标"><button aria-pressed="true">净息差</button><button aria-pressed="false">不良贷款率</button><button aria-pressed="false">成本收入比</button></div>
 <div aria-live="polite">
 <div id="chart"></div>
 <p id="detail"></p>
 </div>
-<small>3 家同业 · 示例假设已统一口径 · 非市场报价</small>
+<div class="row foot"><small id="sample"></small><label class="choice"><input type="checkbox" id="exclude">假设同业 C 口径不同并剔除</label></div>
 </section>
 </div>
 <section class="steps" id="method">
@@ -39,17 +40,30 @@
 <footer><span>仅供研究。外部数据的访问、授权与再分发条件由各供应商规定。</span><a href="https://github.com/fredtai/fintech-equity-research/blob/main/docs/industries/README.md">查看计算方法 ↗</a></footer>
 <script>
 const cases=[
- [[2.5,1,2,3],"净利息收入 ÷ 平均生息资产","检查资金成本和资产结构。"],
- [[1.4,0.8,1,1.2],"不良贷款 ÷ 贷款总额","核对逾期认定与核销政策。"],
- [[42,40,48,55],"非利息费用 ÷ 拨备前营业收入","核对一次性费用与收入确认。"]
+ [[[2.5,1,2,3],[2.2,1.7,2.3,2.1],[2.1,2.3,1.8,2.5]],"净利息收入 ÷ 平均生息资产","检查资金成本和资产结构。"],
+ [[[1.4,0.8,1,1.2],[1.1,1.3,1,1.2],[1.2,1.1,1.3,1.2]],"不良贷款 ÷ 贷款总额","核对逾期认定与核销政策。"],
+ [[[42,40,48,55],[44,51,49,42],[48,52,47,45]],"非利息费用 ÷ 拨备前营业收入","核对一次性费用与收入确认。"]
 ];
 const buttons=[...document.querySelectorAll("button")];
+const year=document.getElementById("year"), exclude=document.getElementById("exclude");
+let active=0;
 function show(i){
- const [v,formula,note]=cases[i], median=v[2], diff=v[0]-median;
+ active=i;
+ const [history,formula,note]=cases[i], v=history[year.selectedIndex];
+ const peers=v.slice(1,exclude.checked?3:4).sort((a,b)=>a-b);
+ document.getElementById("sample").textContent=peers.length+" 家有效同业 · 模拟数据";
  buttons.forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
- document.getElementById("chart").innerHTML=v.map((x,k)=>'<div class="bar"><span>'+["目标行","同业 A","同业 B","同业 C"][k]+'</span><div class="track"><div class="fill" style="width:'+100*x/Math.max(...v)+'%"></div></div><b>'+x.toFixed(2)+'%</b></div>').join("");
- document.getElementById("detail").textContent=formula+"。目标行比同业中位数"+(diff>0?"高":"低")+Math.abs(diff).toFixed(2)+" 个百分点。"+note;
+ document.getElementById("chart").innerHTML=v.map((x,k)=>'<div class="bar'+(exclude.checked&&k===3?' off':'')+'"><span>'+["目标行","同业 A","同业 B","同业 C"][k]+'</span><div class="track"><div class="fill" style="width:'+100*x/Math.max(...v)+'%"></div></div><b>'+(exclude.checked&&k===3?'已剔除':x.toFixed(2)+'%')+'</b></div>').join("");
+ const detail=document.getElementById("detail");
+ if (peers.length<3) {
+   detail.textContent=formula+"。只有两家可比同业，可逐项对照。至少需要三家才展示中位数、四分位数和排名。";
+   return;
+ }
+ const mid=peers[1], diff=v[0]-mid;
+ const delta=diff===0?"与同业中位数相同":"比同业中位数"+(diff>0?"高":"低")+Math.abs(diff).toFixed(2)+" 个百分点";
+ detail.textContent=formula+"。目标行"+delta+"。"+note;
 }
+year.onchange=exclude.onchange=()=>show(active);
 buttons.forEach((b,i)=>b.onclick=()=>show(i));
 show(0);
 </script>

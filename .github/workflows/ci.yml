@@ -62,6 +62,8 @@ jobs:
           unzip -q research.zip
           cd fintech-equity-research
           test -s .mcp.json
+          test -s docs/index.html
+          python3 -c 'from scripts.universe import universe; assert len(universe("TSLA")["candidates"])==3'
           test -s anthropic-equity-research-skills/LICENSE
           python3 -m scripts.planner "AAPL earnings and valuation" > /dev/null
           python3 scripts/valuation.py --demo > /dev/null

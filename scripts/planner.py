@@ -42,9 +42,39 @@ def pattern(term):
 
 
 TAGS = {term: (kind, key) for kind, key, term in INDEX}
-MATCH = re.compile("|".join(pattern(term) for term in TAGS))
+
+
+def compile_terms():
+    # Avoid testing every alias at every offset. Preserve longest-first order in each bucket.
+    groups = {}
+    for term in TAGS:
+        groups.setdefault(term[0], []).append(pattern(term))
+    return {key: re.compile("|".join(terms)) for key, terms in groups.items()}
+
+
+BY_INITIAL = compile_terms()
+
+
+def matches_in(clause):
+    pos = 0
+    while pos < len(clause):
+        matcher = BY_INITIAL.get(clause[pos])
+        hit = matcher.match(clause, pos) if matcher else None
+        if hit:
+            yield hit
+            pos = hit.end()
+        else:
+            pos += 1
+
+
 NEGATION = re.compile(
     r"(?:不必|不用|不要|别做|別做|无需|不做|不看|排除|跳过|不需要|別算|不必做|别算|不算|暂不|不(?=估值|跟踪|比较)|\b(?:without|exclude|skip|no|not)\b)"
+)
+
+
+STOP = {word.upper() for _, _, word in INDEX}
+STOP.update(
+    "DPO COGS AR I A WE ON VS UK THE THIS THAT WITH AT WHY NOT LOOK USE HOW BUY YOU ME IT FIND SHOW FROM THEN BUT JUST LET DO WHAT NOW AI CEO EU SEC GAAP IFRS EPS PE P B AH HKEX H SH SZ BJ HKD CN US HK CN USD HKD CNY FY TTM YOY QOQ AND OR THE FOR IS TO IN ETF EPS EBIT EBITDA ESG CEO IPO".split()
 )
 
 
@@ -68,17 +98,13 @@ def tickers(text):
         text,
         flags=re.I,
     )
-    stop = {word.upper() for _, _, word in INDEX}
-    stop.update(
-        "DPO COGS AR I A WE ON VS UK THE THIS THAT WITH AT WHY NOT LOOK USE HOW BUY YOU ME IT FIND SHOW FROM THEN BUT JUST LET DO WHAT NOW AI CEO EU SEC GAAP IFRS EPS PE P B AH HKEX H SH SZ BJ HKD CN US HK CN USD HKD CNY FY TTM YOY QOQ AND OR THE FOR IS TO IN ETF EPS EBIT EBITDA ESG CEO IPO".split()
-    )
     matches = re.finditer(
         r"(?<![A-Za-z0-9])(?:\d{4,5}\.HK|\d{6}\.(?:SS|SH|SZ|BJ)|[A-Z]{1,5}(?:\.[A-Z])?)(?![A-Za-z0-9])",
         text,
     )
     positions = {}
     for m in matches:
-        if m.group() not in stop:
+        if m.group() not in STOP:
             positions.setdefault(m.group().replace(".SH", ".SS"), m.start())
     return positions
 
@@ -101,9 +127,13 @@ def plan(query, context=None):
     )
     found = {name: {} for name in ("intent", "metric", "industry", "model", "entity")}
     excluded = set()
+    positions = tickers(text)
+    offset = 0
     for order, part in enumerate(clauses):
+        start = text.index(part, offset)
+        offset = start + len(part)
         clause = part.casefold()
-        for hit in MATCH.finditer(clause):
+        for hit in matches_in(clause):
             term = hit.group()
             kind, key = TAGS[term]
             prefix = clause[: hit.start()]
@@ -113,17 +143,15 @@ def plan(query, context=None):
             ) and "只看" not in prefix[-4:]:
                 excluded.add(key)
                 continue
+            if kind == "entity":
+                pos = start + hit.start()
+                positions[key] = min(positions.get(key, pos), pos)
             found[kind].setdefault(key, []).append((order, hit.start(), term))
 
     def ordered(slot):
         return sorted(found[slot], key=lambda key: min(found[slot][key]))
 
     # Keep mentions in source order even when names and symbols are mixed.
-    positions = tickers(text)
-    for hit in MATCH.finditer(text.casefold()):
-        kind, symbol = TAGS[hit.group()]
-        if kind == "entity" and symbol in found[kind]:
-            positions[symbol] = min(positions.get(symbol, hit.start()), hit.start())
     entities = sorted(positions, key=positions.get)
     if (
         not entities
@@ -256,6 +284,25 @@ def plan(query, context=None):
                 ]
                 if any(t.endswith((".SS", ".SZ")) for t in entities):
                     tools.append("cross_check_financials")
+            if (
+                key == "peers"
+                and time_series
+                and set(metrics) & {"gross_margin", "operating_margin", "capex_ratio"}
+            ):
+                from scripts.universe import SECURITIES
+
+                if (
+                    len(entities) == 1
+                    and set(metrics)
+                    <= {"gross_margin", "operating_margin", "capex_ratio"}
+                    and any(
+                        row["ticker"] == entities[0]
+                        and row["industry"] == "auto"
+                        and row["market"] in ("CN", "US")
+                        for row in SECURITIES
+                    )
+                ):
+                    tools = ["peer_universe", "benchmark_history"]
             if key == "value" and set(models) & {"justified_pb", "ev_ebitda", "p_affo"}:
                 tools = ["industry_valuation"]
             if (

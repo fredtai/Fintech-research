@@ -42,3 +42,5 @@ sector, currency, reporting_period (exact!)
 1. **Latest period first** — most recently published reporting period; never training data. State the exact period in the Data & Sources header.
 2. **Cross-market tickers** — HK: `0700.HK`; A-share: `600519.SS` / `000858.SZ`; US: plain ticker.
 3. **Token discipline** — prefer batch over repeated single calls; prefer pre-aggregated ratios over raw statements; cap rows (price history ≤100, batch ≤10, SQL ≤20).
+
+For explicit annual checks, use `cross_check_financials("AAPL","apple",2025)` for the unaudited FY25 issuer statement (also FY24 comparative column), or `cross_check_financials("600519.SS","eastmoney",2024)` for a mainland consolidated vendor comparison. Keep both separate from SEC verification. See [source boundaries](../../docs/sources-research.md).
