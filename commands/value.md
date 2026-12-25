@@ -30,6 +30,8 @@ description: |
 - **MCP 模式**：`get_ticker_info(ticker)` + `get_price_history(ticker, period='1y')`
 - **Hosted 模式**：用宿主行情/财报插件取同一组字段（checklist 见 data-access.md），注明来源与报告期
 
+配置中填写 `industry`。银行、保险公司使用 `bank`、`insurance`，采用股权口径盈利能力模型，避免套用企业自由现金流模型。负现金流可出现在预测前期，永续期要求可持续的正现金流。无法满足时应说明局限，不能把负值替换成假设的正值。
+
 ## Step 3: 构建假设 (Assumptions)
 
 根据 `skills/dive/` 中相关 lens 的分析结果（建议先跑 `business-model` + `forensic-check`），构建：

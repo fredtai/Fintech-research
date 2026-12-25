@@ -99,9 +99,9 @@ def get_news(query, source="newsapi", limit=5):
         elif source == "rss":
             return _rss_feeds(query, limit)
         else:
-            return _mock_news(query, limit)
+            return {"articles": [], "count": 0, "error": "news_client unavailable"}
     except Exception:
-        return _mock_news(query, limit)
+        return {"articles": [], "count": 0, "error": "news_client unavailable"}
 
 
 def _newsapi(query, limit):
@@ -157,7 +157,7 @@ def _newsapi(query, limit):
 def _rss_feeds(query, limit):
     """Fetch from predefined RSS feeds."""
     if not HAS_FEEDPARSER:
-        return _mock_news(query, limit)
+        return {"articles": [], "count": 0, "error": "news_client unavailable"}
 
     articles = []
     seen_titles = set()
@@ -199,7 +199,7 @@ def _rss_feeds(query, limit):
             continue
 
     if not articles:
-        return _mock_news(query, limit)
+        return {"articles": [], "count": 0, "error": "news_client unavailable"}
 
     return {"articles": articles, "source": "RSS feeds", "count": len(articles)}
 
@@ -221,22 +221,3 @@ def _sentiment(text):
     neg = sum(1 for w in negative if w in text_lower)
     total = pos + neg
     return round((pos - neg) / total, 2) if total > 0 else 0.0
-
-
-def _mock_news(query, limit):
-    """Return mock news data for offline testing."""
-    return {
-        "articles": [
-            {
-                "title": f"Mock financial news for: {query}",
-                "source": "Mock",
-                "published_at": "2025-05-01T00:00:00Z",
-                "url": "",
-                "sentiment_score": 0.0,
-                "mock": True,
-            }
-        ],
-        "count": 1,
-        "source": "mock",
-        "mock": True,
-    }

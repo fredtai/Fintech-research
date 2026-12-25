@@ -10,7 +10,7 @@ Network behavior:
   - Response size capped at 1MB
   - SSL certificate verification enabled
   - Optional API key read from FRED_API_KEY env var (free registration)
-  - No API key works with mock data fallback
+  - Unavailable data yields an explicit error
 
 Free API key registration: https://fred.stlouisfed.org/docs/api/api_key.html
 """
@@ -162,12 +162,12 @@ def get_series(series_id, start_date=None, end_date=None, limit=100):
             "free_basis": "Free official API (api.stlouisfed.org)",
         }
 
-    except requests.exceptions.SSLError as e:
-        return {"series_id": cleaned_id, "error": f"SSL verification failed: {e}"}
+    except requests.exceptions.SSLError:
+        return {"series_id": cleaned_id, "error": "SSL verification failed"}
     except requests.exceptions.Timeout:
         return {"series_id": cleaned_id, "error": "Request timed out (30s)"}
     except Exception:
-        return _mock_series(cleaned_id)
+        return {"data": [], "count": 0, "error": "fred_client unavailable"}
 
 
 def _series_name(sid):
@@ -199,32 +199,3 @@ def _series_freq(sid):
     if sid in ("FEDFUNDS", "EFFR"):
         return "daily"
     return "monthly"
-
-
-def _mock_series(series_id):
-    """Return mock FRED data for offline testing."""
-    import random
-    from datetime import date, timedelta
-
-    today = date.today()
-    data = []
-    base = {
-        "DGS10": 4.3, "DGS2": 4.0, "DGS30": 4.5, "DGS5": 4.1,
-        "FEDFUNDS": 5.25, "UNRATE": 4.1, "CPIAUCSL": 310.0,
-        "USDCNH": 7.25, "VIXCLS": 15.0, "DEXUSEU": 1.08,
-    }.get(series_id, 100.0)
-
-    for i in range(30):
-        d = today - timedelta(days=i * 7)
-        val = base + random.uniform(-0.2, 0.2)
-        data.append({"date": d.strftime("%Y-%m-%d"), "value": f"{val:.2f}"})
-
-    return {
-        "series_id": series_id,
-        "series_name": _series_name(series_id),
-        "units": _series_units(series_id),
-        "frequency": _series_freq(series_id),
-        "data": data,
-        "mock": True,
-        "source": "FRED (mock offline data)",
-    }

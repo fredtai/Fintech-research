@@ -11,6 +11,7 @@ Implements:
 
 Zero external dependencies. Pure Python stdlib.
 """
+import math
 import json, sys, argparse
 
 def beneish_m_score(d):
@@ -130,8 +131,8 @@ def earnings_quality(cfo, net_income):
         - 0.8-1.2: Normal
         - < 0.8: Low quality (accrual-heavy earnings)
     """
-    if net_income == 0:
-        return None, 'Cannot calculate (Net Income = 0)'
+    if net_income <= 0:
+        return None, 'Cannot interpret cash conversion with non-positive net income'
     
     ratio = cfo / net_income
     
@@ -207,6 +208,16 @@ def generate_report(d, company_name='Company'):
     print(f"  FORENSIC ACCOUNTING REPORT - {company_name}")
     print("=" * 70)
     
+    if d.get("mock"):
+        raise ValueError("Synthetic input is not eligible for a grade")
+    industry = str(d.get("industry", "manufacturing")).strip().casefold()
+    if industry not in ("manufacturing", "manufacturer", "industrial"):
+        print("Original Altman model outside manufacturing scope. Sector-specific review required.")
+        return {"grade": None, "signal": "REVIEW", "reason": "industry"}
+    for key in ("dsri", "gmi", "aqi", "sgi", "depi", "sgai", "tata", "lvgi",
+                "x1", "x2", "x3", "x4", "x5", "net_income", "cfo"):
+        if type(d.get(key)) not in (float, int) or not math.isfinite(d[key]):
+            raise ValueError(f"Missing or invalid financial field: {key}")
     # 1. Beneish M-Score
     print("\n📊 BENEISH M-SCORE (Earnings Manipulation Detector)")
     print("-" * 70)
@@ -232,10 +243,14 @@ def generate_report(d, company_name='Company'):
     cfo = d.get('cfo', 0)
     ni = d.get('net_income', 0)
     ratio, eq_interp = earnings_quality(cfo, ni)
-    if ratio is not None:
-        print(f"  CFO / Net Income: {ratio:.2f}x")
-        print(f"  {eq_interp['emoji']} QUALITY: {eq_interp['quality']}")
-        print(f"\n  Plain Language: {eq_interp['plain']}")
+    if ratio is None:
+        print(eq_interp)
+        print("Review losses and cash burn separately. Combined grade withheld.")
+        return {"m_score": m, "z_score": z, "grade": None, "signal": "REVIEW",
+                "reason": "non_positive_income"}
+    print(f"  CFO / Net Income: {ratio:.2f}x")
+    print(f"  {eq_interp['emoji']} QUALITY: {eq_interp['quality']}")
+    print(f"\n  Plain Language: {eq_interp['plain']}")
     
     # 4. Red Flags
     print("\n📊 RED FLAGS DETECTED")
@@ -257,8 +272,8 @@ def generate_report(d, company_name='Company'):
     if m > -1.78: risk_score += 2
     elif m > -2.22: risk_score += 1
     
-    if z < 1.81: risk_score += 2
-    elif z < 2.99: risk_score += 1
+    if z <= 1.81: risk_score += 2
+    elif z <= 2.99: risk_score += 1
     
     if ratio is not None and ratio < 0.8: risk_score += 1
     
@@ -309,7 +324,7 @@ def generate_report(d, company_name='Company'):
 
 **关键发现是什么？**
 - **操纵风险**: {'有操纵利润的嫌疑' if m > -1.78 else '看起来正常'}
-- **破产风险**: {'高风险，可能撑不过2年' if z < 1.81 else '有些风险，需要关注' if z < 2.99 else '财务稳健，破产风险低'}
+- **破产风险**: {'高风险，可能撑不过2年' if z <= 1.81 else '有些风险，需要关注' if z <= 2.99 else '财务稳健，破产风险低'}
 - **盈利质量**: {'利润是真金白银' if ratio and ratio > 1 else '利润可能只是账面数字'}
 
 **最大的红旗是什么？**

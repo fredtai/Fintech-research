@@ -6,12 +6,15 @@ Data: yfinance (HK+US), HKEX, FRED, NewsAPI, RSS, SEC EDGAR.
 """
 import os
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from pathlib import Path
 
 DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, DIR)
 
+from metrics import measure, snapshot
+from statement_check import check_statement
 from data_cache import Cache
 from data_sources import UnifiedDataSource
 from hkex_scraper import search_disclosures
@@ -29,6 +32,7 @@ except ImportError:
 mcp = FastMCP("fintech-equity-data")
 cache = Cache(db_path=os.path.join(DIR, "cache.db"))
 ds = UnifiedDataSource(cache)
+_batch_pool = ThreadPoolExecutor(max_workers=4, thread_name_prefix="quote")
 
 # ---------------------------------------------------------------------------
 # Input validation (zero-trust: never trust caller-supplied params)
@@ -85,7 +89,7 @@ def run_sql(query: str, params: list = None) -> dict:
             rows = [dict(row) for row in cursor.fetchmany(20)]
             return {"columns": columns, "rows": rows, "row_count": len(rows)}
     except Exception as e:
-        return {"error": str(e), "mock": True, "rows": [], "row_count": 0}
+        return {"error": str(e), "rows": [], "row_count": 0}
 
 
 @mcp.tool()
@@ -113,7 +117,7 @@ def get_sec_filings(ticker: str, form_types: list = None, limit: int = 5) -> dic
     """Search SEC EDGAR filings. US equities only."""
     if not _valid_ticker(ticker):
         return {"error": "invalid ticker format"}
-    return search_filings(ticker, form_types, _clamp_limit(limit))
+    return measure("search_filings", search_filings, ticker, form_types, _clamp_limit(limit))
 
 
 @mcp.tool()
@@ -123,7 +127,7 @@ def get_hkex_disclosures(
     """Search HKEX disclosure announcements. Free public access."""
     if not _valid_stock_code(stock_code):
         return {"error": "stock_code must be 1-6 digits, e.g. '0700'"}
-    return search_disclosures(stock_code, category, since, _clamp_limit(limit))
+    return measure("search_disclosures", search_disclosures, stock_code, category, since, _clamp_limit(limit))
 
 
 @mcp.tool()
@@ -131,7 +135,7 @@ def get_macro_data(series_id: str, start_date: str = None) -> dict:
     """Get FRED macroeconomic data. Free official API."""
     if not isinstance(series_id, str) or not re.match(r"^[A-Z0-9_]{2,30}$", series_id):
         return {"error": "invalid FRED series id format"}
-    return fred_get_series(series_id, start_date)
+    return measure("fred_get_series", fred_get_series, series_id, start_date)
 
 
 @mcp.tool()
@@ -141,7 +145,7 @@ def get_news_signals(query: str, source: str = "newsapi", limit: int = 5) -> dic
         return {"error": "query must be a string of 1-200 chars"}
     if source not in _ALLOWED_SOURCES:
         return {"error": f"source must be one of {sorted(_ALLOWED_SOURCES)}"}
-    return get_news(query, source, _clamp_limit(limit))
+    return measure("get_news", get_news, query, source, _clamp_limit(limit))
 
 
 @mcp.tool()
@@ -166,7 +170,13 @@ def batch_ticker_info(tickers: list) -> dict:
     clean = [t for t in tickers[:10] if _valid_ticker(t)]
     if not clean:
         return {"error": "no valid tickers provided"}
-    by_ticker = {t: ds.get_ticker_info(t) for t in dict.fromkeys(clean)}
+    futures = {t: _batch_pool.submit(ds.get_ticker_info, t) for t in dict.fromkeys(clean)}
+    by_ticker = {}
+    for ticker, future in futures.items():
+        try:
+            by_ticker[ticker] = future.result()
+        except Exception:
+            by_ticker[ticker] = {"ticker": ticker, "error": "Quote unavailable"}
     results = [by_ticker[t] for t in clean]
     return {"results": results, "count": len(results)}
 
@@ -177,6 +187,20 @@ def get_ah_spread(h_ticker: str) -> dict:
     if not _valid_ticker(h_ticker):
         return {"error": "invalid ticker format"}
     return ds.get_ah_spread(h_ticker)
+
+
+@mcp.tool()
+def get_service_metrics() -> dict:
+    """Process cache hit rates, cumulative errors and latest 256 adapter latencies in ms."""
+    return snapshot()
+
+
+@mcp.tool()
+def cross_check_financials(ticker: str) -> dict:
+    """Compare latest SEC 10-K USD assets and equity with Yahoo for a mapped US issuer."""
+    if not _valid_ticker(ticker):
+        return {"error": "invalid ticker format"}
+    return measure("financials", check_statement, ticker.upper())
 
 
 if __name__ == "__main__":

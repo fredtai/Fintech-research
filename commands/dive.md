@@ -35,7 +35,7 @@ Earnings disambiguation: pre-print vs post-print unknown → ask ONE question be
 - 3 → `skills/dive/earnings-scorecard.md`
 - 4 → `skills/dive/reporting-quality.md`
 - 5 → `skills/dive/management.md`
-- 6 → `skills/engines/forensic-check.md` → `python3 scripts/forensic.py --ticker <TICKER>` (hosted mode: manual inputs per the engine file)
+- 6 → `skills/engines/forensic-check.md` → `python3 scripts/forensic.py --config financials.json --company <TICKER>` (hosted mode: manual inputs per the engine file)
 - 7-10 → respective Anthropic skills in `anthropic-equity-research-skills/`
 
 If no ticker provided, ask for one first.

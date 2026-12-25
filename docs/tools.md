@@ -17,6 +17,8 @@ All tools are exposed through the local MCP server (`mcp-server/server.py`) and 
 | `get_news_signals` | NewsAPI + RSS | Free tier | Yes | 100/day (NewsAPI) | — |
 | `fiscal_calendar` | Local JSON | Self-maintained | Yes | N/A | Static |
 | `batch_ticker_info` | yfinance | Public data | Yes | Max 10/tick | 24h |
+| `cross_check_financials` | SEC Company Facts + Yahoo | 10-K | — | — | — |
+| `get_service_metrics` | MCP process | — | — | — | — |
 | `get_ah_spread` | yfinance | Public data | Yes | Max 10/tick | 1h |
 
 ## Tool Details
@@ -80,3 +82,10 @@ Calculate A-share vs H-share premium/discount spread for dual-listed companies.
 - `h_ticker="2318.HK"`
 - Latest common daily closes, CNY per HKD and date. `spread_pct = (a_price_cny / (h_price * cny_per_hkd) - 1) * 100`
 - **HK Support**: Yes — core HK feature for connect-flow analysis
+
+### cross_check_financials / get_service_metrics
+
+Latest mapped US 10-K assets and equity in USD against Yahoo. Process-local cache hit rates, provider timing and cumulative errors.
+
+- `cross_check_financials("AAPL")` → `matched`, `mismatch`, `unavailable`
+- `get_service_metrics()` → `cache.hit_rate`, `api.mean_ms`, `api.p95_ms`, `api.errors_total`
