@@ -80,7 +80,7 @@ Hosted agents can apply the generated table below. Identify ALL requested goals.
 | value | 估值 · 合理价格 · valuation · fair value | `/value` | `commands/value.md` | screen, supply, alternatives, macro, labor, trade, business, preview, earnings, verify, cash, management, forensics, peers, events |
 | events | 事件 · 新闻 · catalyst · news | `/track` | `skills/track/event-radar.md` | earnings, verify |
 | thesis | 证伪 · 逻辑变化 · thesis · invalidation | `/track` | `skills/track/thesis-check.md` | events, value |
-| watch | 跟踪 · 追踪 · watchlist · monitor | `/track` | `skills/track/watchlist.md` | thesis, events, value |
+| watch | 跟踪 · 追踪 · watchlist · monitor | `/track` | `skills/track/watchlist.md` | screen, supply, alternatives, macro, labor, trade, business, preview, earnings, verify, cash, management, forensics, peers, value, events, thesis |
 <!-- /routes -->
 
 **Routing rules:**

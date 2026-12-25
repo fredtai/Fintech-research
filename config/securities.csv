@@ -1,0 +1,25 @@
+ticker,issuer,name,market,standard,code,industry,classification_source
+TSLA,tesla,Tesla,US,SIC,3711,auto,https://www.sec.gov/edgar/browse/?CIK=1318605
+F,ford,Ford Motor,US,SIC,3711,auto,https://www.sec.gov/edgar/browse/?CIK=37996
+GM,gm,General Motors,US,SIC,3711,auto,https://www.sec.gov/edgar/browse/?CIK=1467858
+RIVN,rivian,Rivian,US,SIC,3711,auto,https://www.sec.gov/edgar/browse/?CIK=1874178
+JPM,jpm,JPMorgan Chase,US,SIC,6021,bank,https://www.sec.gov/edgar/browse/?CIK=19617
+BAC,bac,Bank of America,US,SIC,6021,bank,https://www.sec.gov/edgar/browse/?CIK=70858
+WFC,wfc,Wells Fargo,US,SIC,6021,bank,https://www.sec.gov/edgar/browse/?CIK=72971
+C,citi,Citigroup,US,SIC,6021,bank,https://www.sec.gov/edgar/browse/?CIK=831001
+002594.SZ,byd,比亚迪,CN,SW2021,801880,auto,https://www.cninfo.com.cn/new/disclosure/stock?stockCode=002594
+600104.SS,saic,上汽集团,CN,SW2021,801880,auto,https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=600104
+601633.SS,gwm,长城汽车,CN,SW2021,801880,auto,https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=601633
+601238.SS,gac,广汽集团,CN,SW2021,801880,auto,https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=601238
+600036.SS,cmb,招商银行,CN,SW2021,801780,bank,https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=600036
+601939.SS,ccb,建设银行,CN,SW2021,801780,bank,https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=601939
+601398.SS,icbc,工商银行,CN,SW2021,801780,bank,https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=601398
+601988.SS,boc,中国银行,CN,SW2021,801780,bank,https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=601988
+1211.HK,byd,比亚迪,HK,HSICS,汽車,auto,https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=1211
+2333.HK,gwm,长城汽车,HK,HSICS,汽車,auto,https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=2333
+2238.HK,gac,广汽集团,HK,HSICS,汽車,auto,https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=2238
+0175.HK,geely,吉利汽车,HK,HSICS,汽車,auto,https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=175
+3968.HK,cmb,招商银行,HK,HSICS,銀行,bank,https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=3968
+0939.HK,ccb,建设银行,HK,HSICS,銀行,bank,https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=939
+1398.HK,icbc,工商银行,HK,HSICS,銀行,bank,https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=1398
+3988.HK,boc,中国银行,HK,HSICS,銀行,bank,https://www.hkex.com.hk/Market-Data/Securities-Prices/Equities/Equities-Quote?sym=3988

@@ -44,15 +44,15 @@ def pattern(term):
 TAGS = {term: (kind, key) for kind, key, term in INDEX}
 MATCH = re.compile("|".join(pattern(term) for term in TAGS))
 NEGATION = re.compile(
-    r"(?:不必|不用|不要|无需|不做|不看|排除|跳过|不需要|別算|不必做|别算|不算|暂不|不(?=估值|跟踪|比较)|\b(?:without|exclude|skip|no|not)\b)"
+    r"(?:不必|不用|不要|别做|別做|无需|不做|不看|排除|跳过|不需要|別算|不必做|别算|不算|暂不|不(?=估值|跟踪|比较)|\b(?:without|exclude|skip|no|not)\b)"
 )
 
 
 def tickers(text):
     # Keep filing suffixes and accounting abbreviations out of the issuer list.
     text = re.sub(
-        r"(?<![a-z0-9])(?:10-[kq]|8-k|20-f|6-k|p/affo|ev/ebitda|cfo/ni|r&d)(?![a-z0-9])",
-        " ",
+        r"(?<![a-z0-9])(?:10-[kq]|8-k|20-f|6-k|p/affo|ev/ebitda|cfo/ni|r&d|p&l)(?![a-z0-9])",
+        lambda m: " " * len(m.group()),
         text,
         flags=re.I,
     )
@@ -70,13 +70,17 @@ def tickers(text):
     )
     stop = {word.upper() for _, _, word in INDEX}
     stop.update(
-        "I A WE ON VS UK THE THIS THAT WITH AT WHY NOT LOOK USE HOW BUY YOU ME IT FIND SHOW FROM THEN BUT JUST LET DO WHAT NOW AI CEO EU SEC GAAP IFRS EPS PE P B AH HKEX H SH SZ BJ HKD CN US HK CN USD HKD CNY FY TTM YOY QOQ AND OR THE FOR IS TO IN ETF EPS EBIT EBITDA ESG CEO IPO".split()
+        "DPO COGS AR I A WE ON VS UK THE THIS THAT WITH AT WHY NOT LOOK USE HOW BUY YOU ME IT FIND SHOW FROM THEN BUT JUST LET DO WHAT NOW AI CEO EU SEC GAAP IFRS EPS PE P B AH HKEX H SH SZ BJ HKD CN US HK CN USD HKD CNY FY TTM YOY QOQ AND OR THE FOR IS TO IN ETF EPS EBIT EBITDA ESG CEO IPO".split()
     )
     matches = re.finditer(
         r"(?<![A-Za-z0-9])(?:\d{4,5}\.HK|\d{6}\.(?:SS|SH|SZ|BJ)|[A-Z]{1,5}(?:\.[A-Z])?)(?![A-Za-z0-9])",
         text,
     )
-    return [m.group().replace(".SH", ".SS") for m in matches if m.group() not in stop]
+    positions = {}
+    for m in matches:
+        if m.group() not in stop:
+            positions.setdefault(m.group().replace(".SH", ".SS"), m.start())
+    return positions
 
 
 def plan(query, context=None):
@@ -114,7 +118,13 @@ def plan(query, context=None):
     def ordered(slot):
         return sorted(found[slot], key=lambda key: min(found[slot][key]))
 
-    entities = list(dict.fromkeys(tickers(text) + ordered("entity")))
+    # Keep mentions in source order even when names and symbols are mixed.
+    positions = tickers(text)
+    for hit in MATCH.finditer(text.casefold()):
+        kind, symbol = TAGS[hit.group()]
+        if kind == "entity" and symbol in found[kind]:
+            positions[symbol] = min(positions.get(symbol, hit.start()), hit.start())
+    entities = sorted(positions, key=positions.get)
     if (
         not entities
         and previous.get("tickers")
@@ -122,7 +132,7 @@ def plan(query, context=None):
     ):
         entities = previous["tickers"]
     periods = re.findall(
-        r"(?:FY\s*)?20\d\d(?:年|\s*Q[1-4])?|TTM|最近[一二三四五六七八九十0-9]+年|去年|今年|上季度",
+        r"FY\s*\d{2}(?!\d)|(?:FY\s*)?20\d\d(?:年|\s*Q[1-4])?|TTM|最近[一二三四五六七八九十0-9]+年|去年|今年|上季度",
         text,
         re.I,
     )
@@ -174,8 +184,27 @@ def plan(query, context=None):
         requested = [
             k for k in previous.get("intents", []) if k in RULES and k not in excluded
         ]
+    # A historical comparison of one company is a financial question.
+    peer_hits = found["intent"].get("peers", [])
+    generic = {"对比", "比较", "比較", "對比", "compare", "vs"}
+    time_series = len(set(periods)) > 1 or re.search(
+        r"同比|环比|历年|历史|趋势|year.over.year|trend", text, re.I
+    )
+    if (
+        len(entities) == 1
+        and time_series
+        and peer_hits
+        and all(t in generic for _, _, t in peer_hits)
+    ):
+        requested.remove("peers")
+        if "earnings" not in requested and "earnings" not in excluded and not models:
+            requested.append("earnings")
     if metrics and "peers" not in requested and "peers" not in excluded:
-        requested.append("peers")
+        slot = (
+            "earnings" if len(entities) == 1 and (periods or time_series) else "peers"
+        )
+        if slot not in requested and slot not in excluded:
+            requested.append(slot)
     if models and "value" not in requested and "value" not in excluded:
         requested.append("value")
     if (
@@ -225,6 +254,8 @@ def plan(query, context=None):
                     else "cross_check_financials"
                     for t in entities
                 ]
+                if any(t.endswith((".SS", ".SZ")) for t in entities):
+                    tools.append("cross_check_financials")
             if key == "value" and set(models) & {"justified_pb", "ev_ebitda", "p_affo"}:
                 tools = ["industry_valuation"]
             if (
@@ -237,7 +268,7 @@ def plan(query, context=None):
             evidence = [word for _, _, word in found["intent"].get(key, [])]
             implied = (
                 found["metric"]
-                if key == "peers"
+                if key == "peers" or (key == "earnings" and "peers" not in selected)
                 else found["model"]
                 if key == "value"
                 else {}

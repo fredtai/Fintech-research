@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "entities": {
     "AAPL": [
       "苹果",
@@ -65,6 +65,74 @@
     ],
     "2318.HK": [
       "中国平安港股"
+    ],
+    "F": [
+      "福特",
+      "Ford"
+    ],
+    "GM": [
+      "通用汽车",
+      "General Motors"
+    ],
+    "RIVN": [
+      "Rivian"
+    ],
+    "AMD": [
+      "超微半导体"
+    ],
+    "MMM": [
+      "3M"
+    ],
+    "ADBE": [
+      "Adobe"
+    ],
+    "AMCR": [
+      "Amcor"
+    ],
+    "AXP": [
+      "American Express"
+    ],
+    "BBY": [
+      "Best Buy"
+    ],
+    "BA": [
+      "Boeing"
+    ],
+    "GLW": [
+      "Corning"
+    ],
+    "CVS": [
+      "CVS Health"
+    ],
+    "MGM": [
+      "MGM Resorts"
+    ],
+    "PEP": [
+      "PepsiCo"
+    ],
+    "ULTA": [
+      "Ulta Beauty"
+    ],
+    "WMT": [
+      "Walmart"
+    ],
+    "LMT": [
+      "Lockheed Martin"
+    ],
+    "NKE": [
+      "Nike"
+    ],
+    "VZ": [
+      "Verizon"
+    ],
+    "AWK": [
+      "American Water Works"
+    ],
+    "JNJ": [
+      "Johnson & Johnson"
+    ],
+    "AES": [
+      "AES Corporation"
     ]
   },
   "models": {
@@ -242,7 +310,13 @@
         "生意模式",
         "竞争壁垒",
         "商業模式",
-        "護城河"
+        "護城河",
+        "收入构成",
+        "客户结构",
+        "主要客户",
+        "customers",
+        "customer segments",
+        "revenue mix"
       ],
       "after": [
         "screen"
@@ -261,7 +335,14 @@
         "财报预期",
         "业绩前瞻",
         "earnings preview",
-        "pre-earnings"
+        "pre-earnings",
+        "业绩发布前",
+        "财报发布前",
+        "业绩展望",
+        "results preview",
+        "full year guidance",
+        "earnings guidance",
+        "业绩指引"
       ],
       "after": [
         "business"
@@ -287,7 +368,55 @@
         "季報",
         "年報",
         "業績",
-        "filings"
+        "filings",
+        "资产负债表",
+        "資產負債表",
+        "总资产",
+        "交付量",
+        "利润表",
+        "营收增速",
+        "损益表",
+        "balance sheet",
+        "income statement",
+        "statement of income",
+        "statement of financial position",
+        "working capital",
+        "effective tax rate",
+        "adjusted EBITDA",
+        "non GAAP EBITDA",
+        "total assets",
+        "days payable outstanding",
+        "revenues",
+        "revenue",
+        "inventories",
+        "net income",
+        "inventory management",
+        "quick ratio",
+        "liquidity",
+        "current ratio",
+        "debt securities",
+        "income statements",
+        "restructuring costs",
+        "retirement benefits",
+        "retirees",
+        "topline",
+        "profit margin",
+        "return on assets",
+        "gross profit",
+        "total debt",
+        "net sales",
+        "net profit",
+        "operating income",
+        "assets",
+        "流动比率",
+        "速动比率",
+        "存货周转",
+        "总负债",
+        "营运资本",
+        "营业收入",
+        "税率",
+        "净利润",
+        "每股收益"
       ],
       "after": [
         "business"
@@ -349,7 +478,16 @@
         "经营净现金",
         "CFO/NI",
         "現金轉換",
-        "應收賬款"
+        "應收賬款",
+        "资本开支",
+        "资本支出",
+        "capital expenditure",
+        "capital expenditures",
+        "cashflow",
+        "cash flows",
+        "statement of cash flows",
+        "capex",
+        "经营现金净额"
       ],
       "after": [
         "earnings",
@@ -369,7 +507,25 @@
         "回购",
         "governance",
         "management",
-        "buybacks"
+        "buybacks",
+        "分红",
+        "派息",
+        "dividend",
+        "dividends",
+        "share buyback",
+        "share repurchases",
+        "stock repurchases",
+        "capital allocation",
+        "并购",
+        "收购",
+        "董事会",
+        "acquisition",
+        "acquisitions",
+        "merger",
+        "board member",
+        "board of directors",
+        "executive compensation",
+        "shareholder vote"
       ],
       "after": [
         "business"
@@ -437,6 +593,7 @@
         "forensics"
       ],
       "tools": [
+        "peer_universe",
         "resolve_industry",
         "get_annual_financials",
         "industry_benchmark"
@@ -506,7 +663,12 @@
         "催化劑",
         "catalyst",
         "news",
-        "events"
+        "events",
+        "诉讼",
+        "监管处罚",
+        "litigation",
+        "lawsuit",
+        "legal battles"
       ],
       "after": [
         "earnings",
@@ -563,12 +725,30 @@
         "監控",
         "持倉",
         "加入观察",
-        "keep an eye on"
+        "keep an eye on",
+        "设置提醒",
+        "关注",
+        "watch",
+        "alert me"
       ],
       "after": [
-        "thesis",
+        "screen",
+        "supply",
+        "alternatives",
+        "macro",
+        "labor",
+        "trade",
+        "business",
+        "preview",
+        "earnings",
+        "verify",
+        "cash",
+        "management",
+        "forensics",
+        "peers",
+        "value",
         "events",
-        "value"
+        "thesis"
       ],
       "tools": []
     }

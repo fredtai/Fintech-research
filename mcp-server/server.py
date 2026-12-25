@@ -15,6 +15,7 @@ sys.path.insert(0, DIR)
 sys.path.insert(1, str(Path(DIR).parent))
 
 from scripts.planner import plan
+from scripts.universe import universe, history
 from scripts.industry import benchmark, sector_value, resolve
 
 import supplements
@@ -241,6 +242,24 @@ def resolve_industry(market: str, standard: str, code: str) -> dict:
         return resolve(market,standard,code)
     except ValueError as exc:
         return {"error":str(exc)}
+
+
+@mcp.tool()
+def peer_universe(ticker: str, markets: list[str] | None = None) -> dict:
+    """Find domestic or cross-market peer candidates, grouping A/H shares by issuer. Confirm segments."""
+    try:
+        return universe(ticker, markets)
+    except ValueError as exc:
+        return {"error": str(exc)}
+
+
+@mcp.tool()
+def benchmark_history(ticker: str, metric: str, years: list[int]) -> dict:
+    """Retrospective single-source FY metrics for the current US or CN auto sample, up to five years."""
+    try:
+        return measure("benchmark_history", history, ticker, metric, years, get_annual_financials)
+    except ValueError as exc:
+        return {"error": str(exc)}
 
 
 @mcp.tool()

@@ -1,0 +1,41 @@
+# quote or follow-up (|)	expected ordered tasks	tickers
+跟踪 JPM、0939.HK 和 600036.SH，估值前比较净息差与不良率，先核对财报	earnings verify peers value watch	JPM 0939.HK 600036.SS
+比较 JPM、建设银行和招商银行的净息差，先核对财报	earnings verify peers	JPM 0939.HK 600036.SS
+比较苹果和微软的毛利率	peers	AAPL MSFT
+英伟达怎么赚钱，护城河会变窄吗	business	NVDA
+拆解特斯拉最新一季交付量和收入构成	business earnings	TSLA
+先做苹果财报前瞻，不要估值	preview	AAPL
+比亚迪A股年报需要交叉验证	earnings verify	002594.SZ
+腾讯2025Q1财报前瞻|再看它的现金流，做反向DCF	cash value	0700.HK
+核对腾讯的财报和估值|换成微软做同样的	earnings verify value	MSFT
+跟踪贵州茅台公告，不必再算合理价格	events watch	600519.SS
+AAPL valuation without DCF	value	AAPL
+Monitor cash flow and earnings for Apple then calculate fair value	earnings cash value watch	AAPL
+苹果现金流和盈利质量如何，别做估值	cash forensics	AAPL
+腾讯的投资逻辑何时失效，设置提醒	thesis watch	0700.HK
+微软的分红和股票回购	management	MSFT
+估一估特斯拉现在值多少钱	value	TSLA
+美联储降息怎样改变银行估值	macro value	-
+非农和失业率变化	labor	-
+出口关税影响哪些供应商	trade supply	-
+筛选芯片产业链的间接受益股	screen supply alternatives	-
+苹果的新闻和电话会要点	earnings events	AAPL
+腾讯业绩预告出来了吗	preview	0700.HK
+Verify AAPL 10-K and check for manipulation	earnings verify forensics	AAPL
+比较 TSLA 与 GM，暂不估值	peers	TSLA GM
+核對騰訊財報並追蹤催化劑	earnings verify events watch	0700.HK
+富途的商业模式	business	-
+关注 NVDA 的业绩发布前市场预期	preview watch	NVDA
+今天的天气如何	-	-
+苹果2024年的资本开支是多少	cash	AAPL
+看一下招行资产负债表里的总资产	earnings	600036.SS
+微软回购是否会推翻原投资逻辑	management thesis	MSFT
+Compare Ford and General Motors operating margins	peers	F GM
+What is the fair value of Tesla after earnings?	earnings value	TSLA
+只看腾讯的现金流，不看估值也不跟踪	cash	0700.HK
+先核查苹果年报，再跟踪公告并算目标价	earnings verify events value watch	AAPL
+AAPL FY2024 operating cash flow|同样的问题换成 MSFT	cash	MSFT
+先不要估值，只对比银行净息差	peers	-
+Watch MSFT news and thesis invalidation	events thesis watch	MSFT
+苹果的资产负债表和现金流量表	earnings cash	AAPL
+招商银行的市净率和同业相比如何	peers	600036.SS

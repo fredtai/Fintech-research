@@ -13,7 +13,7 @@ CN_URL = "https://datacenter-web.eastmoney.com/api/data/v1/get"
 APPLE = {2024: "2024-09-28", 2025: "2025-09-27"}
 
 
-def download(url, params=None):
+def download(url, params=None, limit=3 * 1024**2):
     with requests.get(
         url, params=params, timeout=15, stream=True, allow_redirects=False
     ) as r:
@@ -22,7 +22,7 @@ def download(url, params=None):
         data = bytearray()
         for block in r.iter_content(65536):
             data.extend(block)
-            if len(data) > 3 * 1024**2:
+            if len(data) > limit:
                 raise ValueError("Statement too large")
         return bytes(data)
 
@@ -110,7 +110,7 @@ def check(ticker, source, year):
 def apple(year):
     """Use the two columns of one fixed, unaudited FY25 issuer release."""
     url = "https://www.apple.com/newsroom/pdfs/fy2025-q4/FY25_Q4_Consolidated_Financial_Statements.pdf"
-    pdf = PdfReader(BytesIO(download(url)))
+    pdf = PdfReader(BytesIO(download(url, limit=24 * 1024**2)))
     text = " ".join(pdf.pages[1].extract_text().split())
     header = "Apple Inc. CONDENSED CONSOLIDATED BALANCE SHEETS (Unaudited) (In millions, except number of shares, which are reflected in thousands, and par value) September 27, 2025 September 28, 2024 ASSETS:"
     if not text.startswith(header):

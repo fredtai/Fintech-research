@@ -2,20 +2,20 @@
 
 由 config/industries.json 生成。映射是项目维护的候选集合。适用范围、来源和输入口径见[行业指南](README.md)。
 
-|行业|ID|US SIC|HK HSICS labels|CN CSRC 2012|GICS|Model|Metrics|
-|---|---|---|---|---|---|---|---|
-| 银行 | bank | 6021, 6022, 6029 | 銀行, Banks | J66 | 40101010, 40101015 | justified_pb | nim, npl, cet1, roe, cost_income, pb |
-| 保险 | insurance | 6311, 6331 | 保險, Insurance | J68 | 40301020, 40301030, 40301040 | justified_pb | loss_ratio, combined, roe, pb |
-| 软件 | software | 7372 | 軟件, Software | I65 | 45103010, 45103020 | ev_ebitda | gross_margin, operating_margin, fcf_margin, rd_ratio, retention, ev_ebitda |
-| 半导体 | semis | 3674 | 半導體, Semiconductors | C39 | 45301020 | ev_ebitda | gross_margin, rd_ratio, capex_ratio, inventory_days, fcf_margin, ev_ebitda |
-| 汽车 | auto | 3711 | 汽車, Automobiles | C36 | 25102010 | ev_ebitda | gross_margin, inventory_days, capex_ratio, operating_margin, ev_ebitda |
-| 制药 | pharma | 2834 | 藥品, Pharmaceuticals | C27 | 35202010 | ev_ebitda | rd_ratio, gross_margin, operating_margin, fcf_margin, ev_ebitda |
-| 零售 | retail | 5311, 5411 | 零售商, Retailers | F52 | 30101030 | ev_ebitda | inventory_days, gross_margin, operating_margin, same_store, ev_ebitda |
-| 电信 | telecom | 4813 | 電訊服務, Telecommunications | I63 | 50101020 | ev_ebitda | capex_ratio, ebitda_margin, arpu_growth, leverage, ev_ebitda |
-| 电力 | utilities | 4911 | 電力, Electricity | D44 | 55101010 | ev_ebitda | capex_ratio, leverage, interest_cover, roe, ev_ebitda |
-| 房地产信托 | reit | 6798 | 房地產投資信託, REITs | — | 60102510, 60103010, 60104010 | p_affo | occupancy, affo_payout, leverage, p_affo |
-| 油气 | oil | 1311 | 石油及燃氣, Oil & Gas | B07 | 10102020 | ev_ebitda | reserve_life, capex_ratio, operating_margin, leverage, ev_ebitda |
-| 机械 | industrial | 3569 | 機械, Machinery | C34 | 20106020 | ev_ebitda | inventory_days, operating_margin, capex_ratio, roic, ev_ebitda |
+|行业|ID|US SIC|HK HSICS labels|CN CSRC 2012|CN SW 2021|GICS|Model|Metrics|
+|---|---|---|---|---|---|---|---|---|
+| 银行 | bank | 6021, 6022, 6029 | 銀行, Banks | J66 | 801780 | 40101010, 40101015 | justified_pb | nim, npl, cet1, roe, cost_income, pb |
+| 保险 | insurance | 6311, 6331 | 保險, Insurance | J68 | — | 40301020, 40301030, 40301040 | justified_pb | loss_ratio, combined, roe, pb |
+| 软件 | software | 7372 | 軟件, Software | I65 | — | 45103010, 45103020 | ev_ebitda | gross_margin, operating_margin, fcf_margin, rd_ratio, retention, ev_ebitda |
+| 半导体 | semis | 3674 | 半導體, Semiconductors | C39 | 801081 | 45301020 | ev_ebitda | gross_margin, rd_ratio, capex_ratio, inventory_days, fcf_margin, ev_ebitda |
+| 汽车 | auto | 3711 | 汽車, Automobiles | C36 | 801880 | 25102010 | ev_ebitda | gross_margin, inventory_days, capex_ratio, operating_margin, ev_ebitda |
+| 制药 | pharma | 2834 | 藥品, Pharmaceuticals | C27 | 801101 | 35202010 | ev_ebitda | rd_ratio, gross_margin, operating_margin, fcf_margin, ev_ebitda |
+| 零售 | retail | 5311, 5411 | 零售商, Retailers | F52 | — | 30101030 | ev_ebitda | inventory_days, gross_margin, operating_margin, same_store, ev_ebitda |
+| 电信 | telecom | 4813 | 電訊服務, Telecommunications | I63 | — | 50101020 | ev_ebitda | capex_ratio, ebitda_margin, arpu_growth, leverage, ev_ebitda |
+| 电力 | utilities | 4911 | 電力, Electricity | D44 | — | 55101010 | ev_ebitda | capex_ratio, leverage, interest_cover, roe, ev_ebitda |
+| 房地产信托 | reit | 6798 | 房地產投資信託, REITs | — | — | 60102510, 60103010, 60104010 | p_affo | occupancy, affo_payout, leverage, p_affo |
+| 油气 | oil | 1311 | 石油及燃氣, Oil & Gas | B07 | — | 10102020 | ev_ebitda | reserve_life, capex_ratio, operating_margin, leverage, ev_ebitda |
+| 机械 | industrial | 3569 | 機械, Machinery | C34 | 801890 | 20106020 | ev_ebitda | inventory_days, operating_margin, capex_ratio, roic, ev_ebitda |
 
 ## 指标字典 · Metrics
 
