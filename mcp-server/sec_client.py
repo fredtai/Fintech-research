@@ -24,7 +24,7 @@ _SEC_DOMAIN = "www.sec.gov"
 SEC_BASE = f"https://{_SEC_DOMAIN}/cgi-bin/browse-edgar"
 
 # Local CIK mapping cache
-CIK_PATH = os.path.join(os.path.dirname(__file__), "mock_data", "us_tickers.json")
+CIK_PATH = os.path.join(os.path.dirname(__file__), "us_tickers.json")
 
 # Security: Response size cap
 _MAX_RESPONSE_SIZE = 1024 * 1024
@@ -119,7 +119,7 @@ def search_filings(ticker, form_types=None, limit=5):
         tickers = get_company_tickers()
         cik = tickers.get(ticker_upper, {}).get("cik")
         if not cik:
-            return _mock_filings(ticker_upper, limit)
+            return {"filings": [], "count": 0, "error": "sec_client unavailable"}
 
         results = []
         for ft in form_types:
@@ -148,6 +148,8 @@ def search_filings(ticker, form_types=None, limit=5):
                 if len(content) > _MAX_RESPONSE_SIZE:
                     break
 
+            if resp.status_code != 200:
+                return {"filings": [], "count": 0, "error": f"SEC HTTP {resp.status_code}"}
             if resp.status_code == 200:
                 import xml.etree.ElementTree as ET
 
@@ -177,27 +179,9 @@ def search_filings(ticker, form_types=None, limit=5):
         results.sort(key=lambda item: item["filing_date"], reverse=True)
         return {"filings": results[:limit], "count": len(results[:limit])}
 
-    except requests.exceptions.SSLError as e:
-        return {"filings": [], "count": 0, "error": f"SSL verification failed: {e}"}
+    except requests.exceptions.SSLError:
+        return {"filings": [], "count": 0, "error": "SSL verification failed"}
     except requests.exceptions.Timeout:
         return {"filings": [], "count": 0, "error": "Request timed out (30s)"}
     except Exception:
-        return _mock_filings(ticker_upper, limit)
-
-
-def _mock_filings(ticker, limit):
-    """Return mock filing data for offline testing."""
-    return {
-        "filings": [
-            {
-                "accession_number": "mock-001",
-                "form_type": "10-K",
-                "filing_date": "2025-02-15",
-                "description": f"Annual report for {ticker}",
-                "url": "",
-                "mock": True,
-            }
-        ],
-        "count": 1,
-        "mock": True,
-    }
+        return {"filings": [], "count": 0, "error": "sec_client unavailable"}

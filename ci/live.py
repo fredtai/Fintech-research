@@ -21,7 +21,7 @@ def probe(name, fetch, validate, enabled=True):
         try:
             data = fetch()
             if isinstance(data, dict) and (data.get("mock") or data.get("error")):
-                status = "invalid-response"
+                status = "invalid-response-" + str(data.get("error", "mock"))[:70]
             else:
                 status = "ok" if validate(data) else "empty-or-invalid"
         except Exception as exc:
@@ -32,20 +32,27 @@ def probe(name, fetch, validate, enabled=True):
     return data if status == "ok" else None
 
 
-probe("Yahoo-OHLC", lambda: server.get_price_history("AAPL", "5d"),
+probe("Yahoo-OHLC", lambda: server.get_price_history("AAPL", "1mo"),
       lambda x: bool(x["data"]) and 0 < x["data"][-1]["close"] < math.inf)
 sec = probe("SEC-XBRL", lambda: sec_balance("AAPL"), lambda x: x["values"]["Assets"] > 0)
 company = yf.Ticker("AAPL")
 annual = probe("Yahoo-annual", lambda: company.balance_sheet, lambda x: not x.empty)
+if annual is not None:
+    # Apple FY2024 Form 10-K, consolidated balance sheets in millions of USD.
+    # https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm
+    historical = {"date": "2024-09-28", "filed": "2024-11-01", "accession": "0000320193-24-000123",
+                  "values": {"Assets": 364980000000, "StockholdersEquity": 56950000000}}
+    probe("AAPL-2024-10K", lambda: reconcile(historical, annual.loc[:, annual.columns.strftime("%Y-%m-%d") == historical["date"]],
+            company.info.get("financialCurrency")), lambda x: x["status"] == "matched")
 if sec and annual is not None:
     result = probe("AAPL-USD", lambda: reconcile(sec, annual, company.info.get("financialCurrency")),
                    lambda x: x["status"] == "matched")
     if result:
         rows.append(f'Assets+Equity={result["status"]} {result["date"]} {result["accession"]}')
 probe("SEC-filings", lambda: server.get_sec_filings("AAPL", ["10-K"], 1),
-      lambda x: bool(x["filings"][0]["url"]))
+      lambda x: bool(x["filings"] and x["filings"][0]["url"]))
 probe("HKEX", lambda: server.get_hkex_disclosures("0700", limit=1),
-      lambda x: bool(x["announcements"][0]["title"]))
+      lambda x: bool(x["announcements"] and x["announcements"][0]["title"]))
 probe("RSS", lambda: server.get_news_signals("the", "rss", 1), lambda x: bool(x["articles"]))
 probe("FRED", lambda: server.get_macro_data("DGS10"), lambda x: bool(x["data"]), bool(os.getenv("FRED_API_KEY")))
 probe("NewsAPI", lambda: server.get_news_signals("Apple", limit=1),

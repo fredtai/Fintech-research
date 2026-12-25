@@ -67,6 +67,8 @@ class Transport(unittest.IsolatedAsyncioTestCase):
                         "fiscal_calendar",
                         "batch_ticker_info",
                         "get_ah_spread",
+                        "get_service_metrics",
+                        "cross_check_financials",
                     },
                 )
                 result = await session.call_tool("fiscal_calendar", {"action": "list"})
@@ -211,12 +213,12 @@ class Tools(unittest.TestCase):
 
     def test_fallback_and_size_limit(self):
         with patch.object(fred_client._session, "get", return_value=stream("bad json")):
-            self.assertTrue(server.get_macro_data("DGS10")["mock"])
+            self.assertTrue(server.get_macro_data("DGS10")["error"])
         with patch.object(
             fred_client._session, "get", return_value=stream("x" * (1024**2 + 1))
         ):
             self.assertIn("error", server.get_macro_data("DGS10"))
-        self.assertTrue(server.get_sec_filings("ZZZZZ")["mock"])
+        self.assertTrue(server.get_sec_filings("ZZZZZ")["error"])
 
     def test_ah_aligns_dates_and_preserves_parity(self):
         def quotes(date, close):
@@ -239,10 +241,10 @@ class Tools(unittest.TestCase):
         ):
             self.assertIn("error", server.get_ah_spread("1211.HK"))
 
-    def test_mock_is_explicit(self):
+    def test_provider_failures_are_errors(self):
         with patch.object(data_sources.yf, "Ticker", side_effect=OSError):
-            self.assertTrue(server.get_price_history("MSFT")["mock"])
-            self.assertTrue(server.get_ticker_info("MSFT")["mock"])
+            self.assertTrue(server.get_price_history("MSFT")["error"])
+            self.assertTrue(server.get_ticker_info("MSFT")["error"])
 
     @patch.object(
         data_sources.yf,
