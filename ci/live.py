@@ -184,3 +184,12 @@ required = {"Yahoo-OHLC", "Yahoo-annual", "AAPL-2024-10K", "HKEX", "RSS"}
 passed = {r.split("=")[0] for r in rows if "=ok " in r}
 if any("=mismatch " in r for r in rows) or not required.issubset(passed):
     sys.exit(1)
+
+if any("AAPL-apple-2025=invalid" in r for r in rows):
+    import reported
+    try:
+        a = reported.apple(2025)
+        print("::notice::Apple issuer table read")
+        reported.compare(a, company)
+    except Exception as exc:
+        print("::warning::Apple " + type(exc).__name__+" "+str(exc)[:90].replace("\n"," "))
