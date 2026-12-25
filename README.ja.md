@@ -14,6 +14,8 @@
 
 米国株、香港株、中国本土の A 株を調査するアナリスト、運用チーム、金融アプリ開発者向けのツールです。数値の出典、会計基準、評価の前提を記録できます。
 
+**[多言語ワークベンチ](https://github.com/fredtai/fintech-equity-research/releases/latest/download/global-workbench.html) · [チーム向け試行](docs/pilot.md)**
+
 **[Download ZIP](https://github.com/fredtai/fintech-equity-research/releases/latest)　 · 　[Research handbook](docs/README.md)　 · 　[MCP tools](docs/tools.md)**
 
 [デモをダウンロード（中国語）](https://github.com/fredtai/fintech-equity-research/releases/latest/download/research-demo.html) · [ルーティング評価](docs/evaluation.zh-CN.md) · [v3.6 · DDM / MAE / SQLite](docs/history.md)

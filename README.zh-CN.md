@@ -14,6 +14,8 @@
 
 为股票分析师、投资组合团队和金融应用开发者设计。把美股、港股与 A 股放在同一套研究流程里，逐项说明数据来源、会计口径和估值假设。
 
+**[下载多语言工作台](https://github.com/fredtai/fintech-equity-research/releases/latest/download/global-workbench.html) · [团队试点](docs/pilot.md)**
+
 **[Download ZIP](https://github.com/fredtai/fintech-equity-research/releases/latest)　 · 　[Research handbook](docs/README.md)　 · 　[MCP tools](docs/tools.zh-CN.md)**
 
 [下载交互演示](https://github.com/fredtai/fintech-equity-research/releases/latest/download/research-demo.html) · [查看路由评测](docs/evaluation.zh-CN.md) · [v3.6 · DDM / MAE / SQLite](docs/history.md)

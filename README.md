@@ -14,9 +14,13 @@
 
 Compare US, Hong Kong and mainland Chinese companies with a clear record of the source, accounting basis and valuation assumptions behind each conclusion. Built for analysts, portfolio teams and developers working with MCP agents.
 
+**[Try the global workbench](https://github.com/fredtai/fintech-equity-research/releases/latest/download/global-workbench.html) · [Team pilots](docs/pilot.md)**
+
 **[Download ZIP](https://github.com/fredtai/fintech-equity-research/releases/latest)　 · 　[Research handbook](docs/README.md)　 · 　[MCP tools](docs/tools.md)**
 
 [Download interactive demo (Chinese)](https://github.com/fredtai/fintech-equity-research/releases/latest/download/research-demo.html) · [Routing evaluation](docs/evaluation.zh-CN.md) · [v3.6 · DDM / MAE / SQLite](docs/history.md)
+
+[![Global research workbench](assets/screenshots/global.png)](docs/pilot.md)
 
 ## Can a higher net interest margin justify a premium to book value?
 

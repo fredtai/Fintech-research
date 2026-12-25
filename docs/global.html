@@ -20,7 +20,7 @@ select,input,textarea,button{font:inherit}select,textarea{padding:8px;color:inhe
 <div class="row" style="margin-top:18px"><button id="save"></button><a href="https://github.com/fredtai/fintech-equity-research/blob/main/docs/history.md">DDM</a></div>
 </div></section>
 <section class="brief" id="brief"><div><small>01 / MCP　 +　 02 / DATA　 +　 03 / QA</small><h2 id="offer"></h2><p id="scope"></p><p id="terms"></p></div>
-<div><label for="needs" id="label"></label><textarea rows="4" maxlength="800" id="needs"></textarea><div class="row"><button id="download"></button><a id="contact" hidden></a></div><p id="note"></p></div></section></main>
+<div><label for="needs" id="label"></label><textarea rows="4" maxlength="800" id="needs"></textarea><div class="row"><button id="download"></button><a id="contact" href="https://github.com/fredtai/fintech-equity-research/pull/6"></a></div><p id="note"></p></div></section></main>
 <footer><span id="risk"></span><a href="https://github.com/fredtai/fintech-equity-research">GitHub</a></footer>
 <script>
 const locales={
@@ -33,6 +33,17 @@ fr:"Français|Vérifiez les hypothèses de valorisation.|Analysez les actions am
 de:"Deutsch|Prüfen Sie die Annahmen Ihrer Bewertung.|Analysieren Sie Aktien aus den USA, Hongkong und Festlandchina mit lizenzierten Daten in Ihrer eigenen Umgebung.|Kostenpflichtigen Pilot planen|Kostenloses Paket|Bankdividenden · Beispiel in USD je Aktie|Letzte Dividende|Eigenkapitalkosten|Langfristiges Wachstum|Das Wachstum muss unter den Eigenkapitalkosten liegen.|Bericht exportieren|Ein Team, ein messbarer Prozess|Planen Sie eine private MCP-Installation, eine lizenzierte Datenquelle und Abnahmetests für reproduzierbare Berichte.|Preis auf Anfrage. Ohne Datenlizenzen oder Anlageberatung.|Markt, Teamgröße, Datenquelle und Ziele|Anforderungen speichern|Nur lokal. Kein Versand, keine Zahlung. Keine vertraulichen Angaben.|Beispiel für Forschungszwecke.",
 pt:"Português|Teste as premissas de cada avaliação.|Analise ações dos EUA, de Hong Kong e da China continental na sua infraestrutura com dados licenciados.|Planejar piloto pago|Kit gratuito|Dividendos bancários · exemplo em USD por ação|Último dividendo|Custo do capital próprio|Crescimento de longo prazo|O crescimento deve ser inferior ao custo do capital.|Exportar relatório|Uma equipe e um processo mensurável|Planeje uma instalação privada de MCP, uma fonte autorizada e testes de aceitação para um relatório reproduzível.|Sob consulta. Sem licenças de dados ou consultoria de investimentos.|Mercado, equipe, dados e metas|Baixar requisitos|Somente no dispositivo. Sem envio ou cobrança. Não inclua dados confidenciais.|Exemplo para pesquisa.",
 ar:"العربية|اختبر فرضيات التقييم.|حلّل أسهم الولايات المتحدة وهونغ كونغ والصين القارية على بنيتك الخاصة باستخدام بيانات مرخّصة.|تخطيط تجربة مدفوعة|الأدوات المجانية|نموذج توزيعات البنوك · مثال بالدولار للسهم|آخر توزيعات|تكلفة حقوق الملكية|معدل النمو طويل الأجل|يجب أن يقل النمو عن تكلفة حقوق الملكية.|تصدير التقرير|فريق واحد وعملية قابلة للقياس|خطط لنشر MCP خاص وربط مصدر بيانات مرخص وتحديد معايير قبول تقرير قابل لإعادة الإنتاج.|السعر حسب النطاق ولا يشمل تراخيص البيانات أو المشورة الاستثمارية.|السوق وحجم الفريق ومصدر البيانات والأهداف|تنزيل المتطلبات|حفظ محلي فقط دون إرسال أو دفع. تجنب المعلومات السرية.|مثال للأبحاث فقط."
+};
+const contacts={
+ en:"Public GitHub comment · write “Pilot” only",
+ "zh-CN":"GitHub 公开留言 · 仅填写 Pilot",
+ "zh-TW":"GitHub 公開留言 · 僅填寫 Pilot",
+ ja:"GitHub の公開コメントに「Pilot」のみ記入",
+ es:"Comentario público en GitHub · escribe solo Pilot",
+ fr:"Commentaire public GitHub · écrivez seulement Pilot",
+ de:"Öffentlich auf GitHub nur „Pilot“ schreiben",
+ pt:"Comentário público no GitHub · escreva apenas Pilot",
+ ar:"تعليق عام على GitHub · اكتب Pilot فقط"
 };
 const el=id=>document.getElementById(id),lang=el("lang");
 const keys="title intro pilot free model divlabel costlabel growthlabel warning save offer scope terms label download note risk".split(" ");
@@ -49,6 +60,7 @@ function calc(){
 }
 function translate(){
  document.documentElement.lang=lang.value;document.documentElement.dir=lang.value==="ar"?"rtl":"ltr";
+ el("contact").textContent=contacts[lang.value];
  const words=locales[lang.value].split("|").slice(1);
  keys.forEach((k,i)=>{if(k==="warning")warning=words[i];else el(k).textContent=words[i]});calc();
 }
