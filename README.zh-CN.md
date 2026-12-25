@@ -6,7 +6,7 @@
 
 [![Release](https://img.shields.io/github/v/release/fredtai/fintech-equity-research)](https://github.com/fredtai/fintech-equity-research/releases/latest)
 [![Research checks](https://github.com/fredtai/fintech-equity-research/actions/workflows/ci.yml/badge.svg)](https://github.com/fredtai/fintech-equity-research/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-MIT-126754)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache%202.0-126754)](LICENSE)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
 
@@ -56,7 +56,7 @@ python -m pip install -r requirements.txt
 
 ## 来源与范围
 
-21 个 MCP 工具涵盖研究规划、财报、公告、宏观、行业比较及监控。FRED CSV 和个股新闻支持免密钥访问。SEC 可能限制请求，备用索引不等于原文核验。行业归属与可比样本需要提供证据。数据供应商的使用许可与代码许可分别适用。
+23 个 MCP 工具涵盖研究规划、财报、公告、宏观、行业比较及监控。FRED CSV 和个股新闻支持免密钥访问。SEC 可能限制请求，备用索引不等于原文核验。行业归属与可比样本需要提供证据。数据供应商的使用许可与代码许可分别适用。
 
 [Data sources](docs/data-sources.zh-CN.md) · [Live checks](https://github.com/fredtai/fintech-equity-research/actions/workflows/live.yml) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 

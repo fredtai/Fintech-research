@@ -23,10 +23,14 @@ demo="research-demo.html"
 unzip -p "$asset" fintech-equity-research/docs/index.html > "$demo"
 cmp "$demo" ../docs/index.html
 sha256sum "$demo" > "$demo.sha256"
+global="global-workbench.html"
+unzip -p "$asset" fintech-equity-research/docs/global.html > "$global"
+cmp "$global" ../docs/global.html
+sha256sum "$global" > "$global.sha256"
 gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$tag — Fintech Equity Research" \
-  --generate-notes --notes-start-tag "$latest" "$asset" "$asset.sha256" "$demo" "$demo.sha256"
+  --generate-notes --notes-start-tag "$latest" "$asset" "$asset.sha256" "$demo" "$demo.sha256" "$global" "$global.sha256"
 test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$tag" --jq .sha)" = "$GITHUB_SHA"
-for file in "$asset" "$asset.sha256" "$demo" "$demo.sha256"; do
+for file in "$asset" "$asset.sha256" "$demo" "$demo.sha256" "$global" "$global.sha256"; do
   digest=$(sha256sum "$file" | cut -d ' ' -f1)
   remote=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq ".assets[] | select(.name == \"$file\") | .digest")
   test "$remote" = "sha256:$digest"

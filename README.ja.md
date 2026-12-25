@@ -6,7 +6,7 @@
 
 [![Release](https://img.shields.io/github/v/release/fredtai/fintech-equity-research)](https://github.com/fredtai/fintech-equity-research/releases/latest)
 [![Research checks](https://github.com/fredtai/fintech-equity-research/actions/workflows/ci.yml/badge.svg)](https://github.com/fredtai/fintech-equity-research/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-MIT-126754)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache%202.0-126754)](LICENSE)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
 
@@ -54,7 +54,7 @@ python -m pip install -r requirements.txt
 
 ## データと制約
 
-21 個の MCP ツールが調査計画、財務、開示、マクロ、同業比較、監視を支援します。FRED CSV と銘柄別ニュースはキーなしで利用できます。SEC はアクセスを制限することがあります。代替索引だけで原文の確認はできません。業種判定には出典が必要です。データの利用条件はコードのライセンスとは別です。
+23 個の MCP ツールが調査計画、財務、開示、マクロ、同業比較、監視を支援します。FRED CSV と銘柄別ニュースはキーなしで利用できます。SEC はアクセスを制限することがあります。代替索引だけで原文の確認はできません。業種判定には出典が必要です。データの利用条件はコードのライセンスとは別です。
 
 [Data sources](docs/data-sources.md) · [Live checks](https://github.com/fredtai/fintech-equity-research/actions/workflows/live.yml) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 

@@ -6,7 +6,7 @@
 
 [![Release](https://img.shields.io/github/v/release/fredtai/fintech-equity-research)](https://github.com/fredtai/fintech-equity-research/releases/latest)
 [![Research checks](https://github.com/fredtai/fintech-equity-research/actions/workflows/ci.yml/badge.svg)](https://github.com/fredtai/fintech-equity-research/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-MIT-126754)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache%202.0-126754)](LICENSE)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
 
@@ -54,7 +54,7 @@ python -m pip install -r requirements.txt
 
 ## Data and scope
 
-21 MCP tools cover research planning, financial statements, filings, macro series, peer analysis and diagnostics. FRED CSV and ticker news feeds work without API keys. SEC access varies. A secondary filing link does not prove that a report was verified. The tool requires issuer evidence and compatible peer inputs. Data licenses are separate from the source code license.
+23 MCP tools cover research planning, financial statements, filings, macro series, peer analysis and diagnostics. FRED CSV and ticker news feeds work without API keys. SEC access varies. A secondary filing link does not prove that a report was verified. The tool requires issuer evidence and compatible peer inputs. Data licenses are separate from the source code license.
 
 [Data sources](docs/data-sources.md) · [Live checks](https://github.com/fredtai/fintech-equity-research/actions/workflows/live.yml) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 

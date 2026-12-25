@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fintech Equity Research · Private research workflows</title>
+<meta name="description" content="Compare equity research assumptions offline. Explore private deployment and licensed data integrations for research teams.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#103a3b;background:#f6f6f1;font:16px/1.55 system-ui,sans-serif}main,header,footer{width:min(1150px,90%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #b9cec5}header b{letter-spacing:-.5px}header b:before{content:"▥";padding:3px 7px;margin-inline-end:10px;background:#103c3a;color:#c7f6a8;border-radius:5px}
+select,input,textarea,button{font:inherit}select,textarea{padding:8px;color:inherit;background:transparent;border:1px solid #88aaa0;border-radius:5px;max-width:100%}button,a{color:inherit;cursor:pointer;text-underline-offset:4px}.cta,button{border:0;background:#103a39;color:white;text-decoration:none;display:inline-block;padding:12px 18px;border-radius:5px;font-weight:600}a:hover,button:hover{opacity:.8}
+.hero,.brief{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:62px 0;align-items:center}h1{letter-spacing:-.045em;font-size:clamp(32px,4.2vw,62px);line-height:1.12;margin:20px 0}p{color:#45645f}small{font:13px/1.6 ui-monospace,monospace;color:#197055}.panel{background:#0d3536;color:white;border-radius:12px;padding:32px;box-shadow:0 24px 30px -25px #19393970}.panel small,.panel a{color:#c2ded2}.panel label{display:flex;justify-content:space-between;margin-top:14px;gap:10px}.panel input{width:100%;accent-color:#b6ef98}.panel strong{display:block;font-size:40px;color:#c4ffad;font-variant-numeric:tabular-nums}.panel button{color:#123;background:#c4ffad}.brief,footer{border-top:1px solid #b9cec5}textarea{width:100%;margin:12px 0;resize:vertical}.brief label{display:block}h2{line-height:1.22;margin:12px 0;font-size:29px}footer{padding:20px 0 36px;font-size:14px}#note{font-size:14px}.hero .row{justify-content:flex-start;margin-top:28px}#formula{display:block;min-height:47px}#result{overflow-wrap:anywhere}
+@media(max-width:820px){.hero,.brief{grid-template-columns:minmax(0,1fr);gap:28px;padding:34px 0}.panel{padding:22px}.panel strong{font-size:32px}}@media print{header select,button,.cta,.brief,footer a{display:none}.hero{display:block}.panel,.panel small,.panel strong{color:black;background:white;box-shadow:none}}
+</style>
+<header><b>Fintech Equity Research</b><select id="lang" aria-label="Language"></select></header>
+<main>
+<section class="hero">
+<div><small>US · HK · CN　/　MCP　/　APACHE 2.0</small><h1 id="title"></h1><p id="intro"></p><div class="row"><a class="cta" id="pilot" href="#brief"></a><a id="free" href="https://github.com/fredtai/fintech-equity-research/releases/latest"></a></div></div>
+<div class="panel">
+<small id="model"></small><strong id="result" aria-live="polite"></strong><small id="formula"></small>
+<label for="div"><span id="divlabel"></span><output id="d"></output></label><input id="div" type="range" min=".1" max="5" step=".1" value="1">
+<label for="cost"><span id="costlabel"></span><output id="r"></output></label><input id="cost" type="range" min="5" max="18" step=".5" value="10">
+<label for="growth"><span id="growthlabel"></span><output id="g"></output></label><input id="growth" type="range" min="-2" max="8" step=".5" value="2">
+<div class="row" style="margin-top:18px"><button id="save"></button><a href="https://github.com/fredtai/fintech-equity-research/blob/main/docs/history.md">DDM</a></div>
+</div></section>
+<section class="brief" id="brief"><div><small>01 / MCP　 +　 02 / DATA　 +　 03 / QA</small><h2 id="offer"></h2><p id="scope"></p><p id="terms"></p></div>
+<div><label for="needs" id="label"></label><textarea rows="4" maxlength="800" id="needs"></textarea><div class="row"><button id="download"></button><a id="contact" hidden></a></div><p id="note"></p></div></section></main>
+<footer><span id="risk"></span><a href="https://github.com/fredtai/fintech-equity-research">GitHub</a></footer>
+<script>
+const locales={
+en:"English|Check the assumptions behind every valuation.|Run equity research on your own infrastructure. Compare US, Hong Kong and mainland China workflows with data your team is licensed to use.|Plan a paid pilot|Free toolkit|Bank dividend model · example USD per share|Last dividend|Cost of equity|Long-term growth|Growth must be below the cost of equity.|Export report|One team. One workflow. A measurable pilot.|Scope a private MCP deployment, connect one licensed dataset and agree on acceptance tests for a reproducible research report.|Custom quote. Data rights and investment advice are excluded.|Market, team size, data source and success criteria|Download pilot brief|Saved locally only. Nothing is sent or charged. Omit confidential information.|Illustrative inputs. For research only.",
+"zh-CN":"简体中文|估值背后的假设，逐项看清。|把研究流程部署在自己的环境，用团队有权使用的数据比较美股、港股与 A 股。|规划付费试点|免费工具包|银行股利模型 · 示例美元每股|上一期股利|股权成本|长期增长率|增长率须低于股权成本。|导出报告|从一个团队的一条研究流程开始|规划私有 MCP 部署，接入一个已授权的数据源，为一份可复算的研究报告约定验收标准。|按范围报价，不含数据授权或投资咨询。|市场、团队规模、数据源及验收目标|下载试点需求单|仅在本地保存，不会发送或扣款。请勿填写机密信息。|模拟参数，仅供研究。",
+"zh-TW":"繁體中文|逐項檢視估值假設。|在自有環境部署研究流程，使用團隊已獲授權的資料比較美股、港股和 A 股。|規劃付費試點|免費工具包|銀行股利模型 · 範例美元每股|上期股利|股權成本|長期成長率|成長率須低於股權成本。|匯出報告|從一個團隊的研究流程開始|規劃私有 MCP 部署，串接一個已授權的資料源，訂定研究報告的驗收條件。|依需求報價，不含資料授權或投資建議。|市場、團隊規模、資料源及目標|下載需求單|只會儲存至本機，不傳送或收費。請勿填寫機密資訊。|模擬參數，僅供研究。",
+ja:"日本語|企業価値を左右する前提を検証。|自社環境で、利用許諾を得たデータを用いて米国・香港・中国本土の株式を分析。|有償試行を計画|無料ツール|銀行の配当割引モデル・例示 USD／株|直近配当|株主資本コスト|長期成長率|成長率を資本コスト未満にしてください。|レポートを保存|一つの調査工程から始める|自社環境への MCP 導入、許諾済みデータの接続、再現可能なレポートの検収条件を設計します。|個別見積もり。データ利用権や投資助言は含みません。|市場、人数、データ、検収条件|要件書を保存|端末内に保存。送信や課金はありません。機密情報は入力しないでください。|研究用の仮定例です。",
+es:"Español|Comprueba los supuestos de cada valoración.|Analiza acciones de EE. UU., Hong Kong y China continental en tu infraestructura con datos autorizados.|Planificar un piloto de pago|Kit gratuito|Dividendos bancarios · ejemplo en USD por acción|Último dividendo|Coste del capital propio|Crecimiento a largo plazo|El crecimiento debe ser inferior al coste del capital.|Exportar informe|Un equipo y un proceso medible|Planifica una instalación privada de MCP, una fuente con licencia y pruebas de aceptación para un informe reproducible.|Presupuesto a medida. Sin licencias de datos ni asesoramiento financiero.|Mercado, equipo, fuente de datos y objetivos|Descargar requisitos|Solo se guarda en tu equipo. Sin envío ni cobro. Omite datos confidenciales.|Ejemplo para investigación.",
+fr:"Français|Vérifiez les hypothèses de valorisation.|Analysez les actions américaines, hongkongaises et chinoises sur votre infrastructure avec vos données sous licence.|Préparer un pilote payant|Outils gratuits|Dividendes bancaires · exemple en USD par action|Dernier dividende|Coût des fonds propres|Croissance à long terme|La croissance doit être inférieure au coût des fonds propres.|Exporter le rapport|Une équipe, un processus mesurable|Cadrez un déploiement MCP privé, une source autorisée et les tests de validation d’un rapport reproductible.|Sur devis, hors licences de données et conseil financier.|Marché, équipe, données et critères de réussite|Télécharger le cahier des charges|Enregistrement local sans envoi ni paiement. Évitez les données confidentielles.|Exemple réservé à la recherche.",
+de:"Deutsch|Prüfen Sie die Annahmen Ihrer Bewertung.|Analysieren Sie Aktien aus den USA, Hongkong und Festlandchina mit lizenzierten Daten in Ihrer eigenen Umgebung.|Kostenpflichtigen Pilot planen|Kostenloses Paket|Bankdividenden · Beispiel in USD je Aktie|Letzte Dividende|Eigenkapitalkosten|Langfristiges Wachstum|Das Wachstum muss unter den Eigenkapitalkosten liegen.|Bericht exportieren|Ein Team, ein messbarer Prozess|Planen Sie eine private MCP-Installation, eine lizenzierte Datenquelle und Abnahmetests für reproduzierbare Berichte.|Preis auf Anfrage. Ohne Datenlizenzen oder Anlageberatung.|Markt, Teamgröße, Datenquelle und Ziele|Anforderungen speichern|Nur lokal. Kein Versand, keine Zahlung. Keine vertraulichen Angaben.|Beispiel für Forschungszwecke.",
+pt:"Português|Teste as premissas de cada avaliação.|Analise ações dos EUA, de Hong Kong e da China continental na sua infraestrutura com dados licenciados.|Planejar piloto pago|Kit gratuito|Dividendos bancários · exemplo em USD por ação|Último dividendo|Custo do capital próprio|Crescimento de longo prazo|O crescimento deve ser inferior ao custo do capital.|Exportar relatório|Uma equipe e um processo mensurável|Planeje uma instalação privada de MCP, uma fonte autorizada e testes de aceitação para um relatório reproduzível.|Sob consulta. Sem licenças de dados ou consultoria de investimentos.|Mercado, equipe, dados e metas|Baixar requisitos|Somente no dispositivo. Sem envio ou cobrança. Não inclua dados confidenciais.|Exemplo para pesquisa.",
+ar:"العربية|اختبر فرضيات التقييم.|حلّل أسهم الولايات المتحدة وهونغ كونغ والصين القارية على بنيتك الخاصة باستخدام بيانات مرخّصة.|تخطيط تجربة مدفوعة|الأدوات المجانية|نموذج توزيعات البنوك · مثال بالدولار للسهم|آخر توزيعات|تكلفة حقوق الملكية|معدل النمو طويل الأجل|يجب أن يقل النمو عن تكلفة حقوق الملكية.|تصدير التقرير|فريق واحد وعملية قابلة للقياس|خطط لنشر MCP خاص وربط مصدر بيانات مرخص وتحديد معايير قبول تقرير قابل لإعادة الإنتاج.|السعر حسب النطاق ولا يشمل تراخيص البيانات أو المشورة الاستثمارية.|السوق وحجم الفريق ومصدر البيانات والأهداف|تنزيل المتطلبات|حفظ محلي فقط دون إرسال أو دفع. تجنب المعلومات السرية.|مثال للأبحاث فقط."
+};
+const el=id=>document.getElementById(id),lang=el("lang");
+const keys="title intro pilot free model divlabel costlabel growthlabel warning save offer scope terms label download note risk".split(" ");
+for(const [key,line] of Object.entries(locales))lang.add(new Option(line.split("|")[0],key));
+const params=new URLSearchParams(location.search),desired=params.get("lang")||navigator.language;
+lang.value=Object.hasOwn(locales,desired)?desired:desired.startsWith("zh")?(/TW|HK|Hant/i.test(desired)?"zh-TW":"zh-CN"):Object.hasOwn(locales,desired.split("-")[0])?desired.split("-")[0]:"en";
+let warning;
+function calc(){
+ const [d,r,g]=["div","cost","growth"].map(k=>Number(el(k).value));
+ const fmt=x=>x.toLocaleString(lang.value,{minimumFractionDigits:2,maximumFractionDigits:2});
+ el("d").textContent=fmt(d); el("r").textContent=fmt(r)+"%";el("g").textContent=fmt(g)+"%";
+ el("result").textContent=r>g?"USD "+fmt(d*(100+g)/(r-g)):"—";
+ el("formula").textContent=r>g?"D₀ × (1 + g) / (r − g)":warning;
+}
+function translate(){
+ document.documentElement.lang=lang.value;document.documentElement.dir=lang.value==="ar"?"rtl":"ltr";
+ const words=locales[lang.value].split("|").slice(1);
+ keys.forEach((k,i)=>{if(k==="warning")warning=words[i];else el(k).textContent=words[i]});calc();
+}
+function download(name,lines){
+ const a=document.createElement("a");document.body.append(a);a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/plain;charset=utf-8"}));a.download=name+".txt";a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+el("save").onclick=()=>download("valuation",["model","divlabel","d","costlabel","r","growthlabel","g","formula","result","risk"].map(k=>el(k).textContent));
+el("download").onclick=()=>download("research-pilot",["Fintech Equity Research",el("scope").textContent,el("terms").textContent,el("label").textContent,el("needs").value,lang.value, (params.get("ref")||"direct").replace(/[^a-z0-9_-]/gi,"").slice(0,32)]);
+lang.onchange=translate;document.querySelectorAll("input").forEach(node=>node.oninput=calc);translate();
+</script></html>

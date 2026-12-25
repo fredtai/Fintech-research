@@ -131,6 +131,8 @@ def execute(query, year, inputs, check, annual):
             if (
                 not data.get("mock")
                 and not data.get("error")
+                and data.get("verification") == "single_source"
+                and data.get("source") == "Yahoo Finance"
                 and data.get("ticker") == ticker
                 and data.get("currency")
                 and len(selected) == 1
@@ -189,7 +191,6 @@ def execute(query, year, inputs, check, annual):
                 data["model"] = ctx["models"][0]
             out[key] = dict(
                 status="accepted",
-                industry=sector,
                 basis="caller_assumptions",
                 **sector_value(sector, data),
             )
