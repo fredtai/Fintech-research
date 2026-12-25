@@ -42,16 +42,19 @@ def filings(ticker, forms, limit, source):
                              "filing_date": date.fromisoformat(recent["filingDate"][i]).isoformat()})
         else:
             for item in yf.Ticker(ticker).get_sec_filings() or []:
-                form = item.get("type")
+                form = item.get("type") or item.get("formType")
                 if form not in allowed:
                     continue
-                links = [item.get("edgarUrl"), (item.get("exhibits") or {}).get(form)]
+                links = [item.get("edgarUrl"), (item.get("exhibits") or {}).get(form),item.get("url")]
                 for link in filter(None, links):
                     parts = urlsplit(link)
-                    if parts.scheme == "https" and parts.netloc in {"www.sec.gov", "sec.gov"}:
+                    if parts.scheme == "https" and parts.netloc in {"www.sec.gov", "sec.gov", "finance.yahoo.com"}:
                         rows.append({"form_type": form, "url": link,
                                      "filing_date": date.fromisoformat(str(item["date"])).isoformat()})
                         break
+                else:
+                    rows.append({"form_type":form, "url":None, "description":item.get("title",""),
+                                 "filing_date":date.fromisoformat(str(item["date"])).isoformat()})
         rows.sort(key=lambda r:r["filing_date"], reverse=True)
         rows = rows[:min(limit,20)]
         return {"source":source, "filings":rows, "count":len(rows)}

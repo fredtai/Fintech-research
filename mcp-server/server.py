@@ -12,6 +12,10 @@ from pathlib import Path
 
 DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, DIR)
+sys.path.insert(1, str(Path(DIR).parent))
+
+from scripts.planner import plan
+from scripts.industry import benchmark, sector_value
 
 import supplements
 from metrics import measure, snapshot
@@ -214,6 +218,35 @@ def get_annual_financials(ticker: str) -> dict:
     if not _valid_ticker(ticker):
         return {"error": "invalid ticker format"}
     return measure("annual_financials", supplements.financials, ticker)
+
+
+@mcp.tool()
+def plan_research(query: str, context: dict = None) -> dict:
+    """Parse tasks, dependencies, instruments and terms. Pass previous result.context for follow-ups."""
+    try:
+        return plan(query, context)
+    except ValueError as exc:
+        return {"error": str(exc)}
+
+
+@mcp.tool()
+def industry_benchmark(target: dict, peers: list, metrics: list = None) -> dict:
+    """Compare a normalized annual issuer record to other issuers. See docs/industries/README.md."""
+    if len(peers)>200:
+        return {"error":"Limit 200 peers"}
+    try:
+        return benchmark(target,peers,metrics)
+    except (TypeError,ValueError) as exc:
+        return {"error":str(exc)}
+
+
+@mcp.tool()
+def industry_valuation(industry: str, inputs: dict) -> dict:
+    """Use sector-appropriate P/B, P/AFFO or EV/EBITDA and explicit assumptions."""
+    try:
+        return sector_value(industry,inputs)
+    except ValueError as exc:
+        return {"error":str(exc)}
 
 
 if __name__ == "__main__":

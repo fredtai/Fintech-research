@@ -1,0 +1,658 @@
+{
+  "version": 1,
+  "markets": {
+    "US": [
+      "SIC",
+      "GICS"
+    ],
+    "HK": [
+      "HSICS",
+      "GICS"
+    ],
+    "CN": [
+      "CSRC2012",
+      "GICS"
+    ]
+  },
+  "industries": {
+    "bank": {
+      "name": "银行|銀行|banks|banking",
+      "aliases": [
+        "银行",
+        "銀行",
+        "banks",
+        "banking"
+      ],
+      "codes": {
+        "SIC": [
+          "6021",
+          "6022",
+          "6029"
+        ],
+        "HSICS": [
+          "銀行",
+          "Banks"
+        ],
+        "CSRC2012": [
+          "J66"
+        ],
+        "GICS": [
+          "40101010",
+          "40101015"
+        ]
+      },
+      "metrics": [
+        "nim",
+        "npl",
+        "cet1",
+        "roe",
+        "cost_income",
+        "pb"
+      ],
+      "model": "justified_pb"
+    },
+    "insurance": {
+      "name": "保险|保險|insurance",
+      "aliases": [
+        "保险",
+        "保險",
+        "insurance"
+      ],
+      "codes": {
+        "SIC": [
+          "6311",
+          "6331"
+        ],
+        "HSICS": [
+          "保險",
+          "Insurance"
+        ],
+        "CSRC2012": [
+          "J68"
+        ],
+        "GICS": [
+          "40301020",
+          "40301030",
+          "40301040"
+        ]
+      },
+      "metrics": [
+        "loss_ratio",
+        "combined",
+        "roe",
+        "pb"
+      ],
+      "model": "justified_pb"
+    },
+    "software": {
+      "name": "软件|軟件|SaaS|software",
+      "aliases": [
+        "软件",
+        "軟件",
+        "SaaS",
+        "software"
+      ],
+      "codes": {
+        "SIC": [
+          "7372"
+        ],
+        "HSICS": [
+          "軟件",
+          "Software"
+        ],
+        "CSRC2012": [
+          "I65"
+        ],
+        "GICS": [
+          "45103010",
+          "45103020"
+        ]
+      },
+      "metrics": [
+        "gross_margin",
+        "operating_margin",
+        "fcf_margin",
+        "rd_ratio",
+        "retention"
+      ],
+      "model": "ev_ebitda"
+    },
+    "semis": {
+      "name": "半导体|半導體|芯片|semiconductors",
+      "aliases": [
+        "半导体",
+        "半導體",
+        "芯片",
+        "semiconductors"
+      ],
+      "codes": {
+        "SIC": [
+          "3674"
+        ],
+        "HSICS": [
+          "半導體",
+          "Semiconductors"
+        ],
+        "CSRC2012": [
+          "C39"
+        ],
+        "GICS": [
+          "45301020"
+        ]
+      },
+      "metrics": [
+        "gross_margin",
+        "rd_ratio",
+        "capex_ratio",
+        "inventory_days",
+        "fcf_margin"
+      ],
+      "model": "ev_ebitda"
+    },
+    "auto": {
+      "name": "汽车|汽車|车企|automobiles",
+      "aliases": [
+        "汽车",
+        "汽車",
+        "车企",
+        "automobiles"
+      ],
+      "codes": {
+        "SIC": [
+          "3711"
+        ],
+        "HSICS": [
+          "汽車",
+          "Automobiles"
+        ],
+        "CSRC2012": [
+          "C36"
+        ],
+        "GICS": [
+          "25102010"
+        ]
+      },
+      "metrics": [
+        "gross_margin",
+        "inventory_days",
+        "capex_ratio",
+        "operating_margin"
+      ],
+      "model": "ev_ebitda"
+    },
+    "pharma": {
+      "name": "制药|製藥|医药|pharma",
+      "aliases": [
+        "制药",
+        "製藥",
+        "医药",
+        "pharma"
+      ],
+      "codes": {
+        "SIC": [
+          "2834"
+        ],
+        "HSICS": [
+          "藥品",
+          "Pharmaceuticals"
+        ],
+        "CSRC2012": [
+          "C27"
+        ],
+        "GICS": [
+          "35202010"
+        ]
+      },
+      "metrics": [
+        "rd_ratio",
+        "gross_margin",
+        "operating_margin",
+        "fcf_margin"
+      ],
+      "model": "ev_ebitda"
+    },
+    "retail": {
+      "name": "零售|retail",
+      "aliases": [
+        "零售",
+        "retail"
+      ],
+      "codes": {
+        "SIC": [
+          "5311",
+          "5411"
+        ],
+        "HSICS": [
+          "零售商",
+          "Retailers"
+        ],
+        "CSRC2012": [
+          "F52"
+        ],
+        "GICS": [
+          "30101030"
+        ]
+      },
+      "metrics": [
+        "inventory_days",
+        "gross_margin",
+        "operating_margin",
+        "same_store"
+      ],
+      "model": "ev_ebitda"
+    },
+    "telecom": {
+      "name": "电信|電訊|telecom",
+      "aliases": [
+        "电信",
+        "電訊",
+        "telecom"
+      ],
+      "codes": {
+        "SIC": [
+          "4813"
+        ],
+        "HSICS": [
+          "電訊服務",
+          "Telecommunications"
+        ],
+        "CSRC2012": [
+          "I63"
+        ],
+        "GICS": [
+          "50101020"
+        ]
+      },
+      "metrics": [
+        "capex_ratio",
+        "ebitda_margin",
+        "arpu_growth",
+        "leverage"
+      ],
+      "model": "ev_ebitda"
+    },
+    "utilities": {
+      "name": "电力|電力|utilities",
+      "aliases": [
+        "电力",
+        "電力",
+        "utilities"
+      ],
+      "codes": {
+        "SIC": [
+          "4911"
+        ],
+        "HSICS": [
+          "電力",
+          "Electricity"
+        ],
+        "CSRC2012": [
+          "D44"
+        ],
+        "GICS": [
+          "55101010"
+        ]
+      },
+      "metrics": [
+        "capex_ratio",
+        "leverage",
+        "interest_cover",
+        "roe"
+      ],
+      "model": "ev_ebitda"
+    },
+    "reit": {
+      "name": "房地产信托|房地產基金|REIT|REITs",
+      "aliases": [
+        "房地产信托",
+        "房地產基金",
+        "REIT",
+        "REITs"
+      ],
+      "codes": {
+        "SIC": [
+          "6798"
+        ],
+        "HSICS": [
+          "房地產投資信託",
+          "REITs"
+        ],
+        "CSRC2012": [],
+        "GICS": [
+          "60102510",
+          "60103010",
+          "60104010"
+        ]
+      },
+      "metrics": [
+        "occupancy",
+        "affo_payout",
+        "leverage",
+        "p_affo"
+      ],
+      "model": "p_affo"
+    },
+    "oil": {
+      "name": "油气|油氣|oil and gas",
+      "aliases": [
+        "油气",
+        "油氣",
+        "oil and gas"
+      ],
+      "codes": {
+        "SIC": [
+          "1311"
+        ],
+        "HSICS": [
+          "石油及燃氣",
+          "Oil & Gas"
+        ],
+        "CSRC2012": [
+          "B07"
+        ],
+        "GICS": [
+          "10102020"
+        ]
+      },
+      "metrics": [
+        "reserve_life",
+        "capex_ratio",
+        "operating_margin",
+        "leverage"
+      ],
+      "model": "ev_ebitda"
+    },
+    "industrial": {
+      "name": "机械|機械|machinery",
+      "aliases": [
+        "机械",
+        "機械",
+        "machinery"
+      ],
+      "codes": {
+        "SIC": [
+          "3569"
+        ],
+        "HSICS": [
+          "機械",
+          "Machinery"
+        ],
+        "CSRC2012": [
+          "C34"
+        ],
+        "GICS": [
+          "20106020"
+        ]
+      },
+      "metrics": [
+        "inventory_days",
+        "operating_margin",
+        "capex_ratio",
+        "roic"
+      ],
+      "model": "ev_ebitda"
+    }
+  },
+  "metrics": {
+    "nim": {
+      "terms": [
+        "净息差",
+        "淨息差",
+        "息差",
+        "NIM",
+        "net interest margin"
+      ],
+      "numerator": "net_interest_income",
+      "denominator": "avg_earning_assets",
+      "unit": "%",
+      "direction": "higher"
+    },
+    "npl": {
+      "terms": [
+        "不良率",
+        "不良贷款率",
+        "不良貸款率",
+        "NPL"
+      ],
+      "numerator": "bad_loans",
+      "denominator": "gross_loans",
+      "unit": "%",
+      "direction": "lower"
+    },
+    "cet1": {
+      "terms": [
+        "核心一级资本充足率",
+        "CET1"
+      ],
+      "numerator": "cet1_capital",
+      "denominator": "risk_weighted_assets",
+      "unit": "%",
+      "direction": "higher"
+    },
+    "roe": {
+      "terms": [
+        "净资产收益率",
+        "ROE",
+        "return on equity"
+      ],
+      "numerator": "net_income",
+      "denominator": "avg_equity",
+      "unit": "%",
+      "direction": "higher"
+    },
+    "cost_income": {
+      "terms": [
+        "成本收入比",
+        "cost to income"
+      ],
+      "numerator": "noninterest_expense",
+      "denominator": "operating_income_before_provisions",
+      "unit": "%",
+      "direction": "lower"
+    },
+    "pb": {
+      "terms": [
+        "市净率",
+        "市淨率",
+        "P/B",
+        "PB"
+      ],
+      "numerator": "market_cap",
+      "denominator": "equity",
+      "unit": "x",
+      "direction": "neutral"
+    },
+    "loss_ratio": {
+      "terms": [
+        "赔付率",
+        "loss ratio"
+      ],
+      "numerator": "claims",
+      "denominator": "earned_premiums",
+      "unit": "%",
+      "direction": "lower"
+    },
+    "combined": {
+      "terms": [
+        "综合成本率",
+        "combined ratio"
+      ],
+      "numerator": "claims_and_expenses",
+      "denominator": "earned_premiums",
+      "unit": "%",
+      "direction": "lower"
+    },
+    "gross_margin": {
+      "terms": [
+        "毛利率",
+        "gross margin"
+      ],
+      "numerator": "gross_profit",
+      "denominator": "revenue",
+      "unit": "%",
+      "direction": "higher"
+    },
+    "operating_margin": {
+      "terms": [
+        "营业利润率",
+        "经营利润率",
+        "operating margin"
+      ],
+      "numerator": "operating_income",
+      "denominator": "revenue",
+      "unit": "%",
+      "direction": "higher"
+    },
+    "fcf_margin": {
+      "terms": [
+        "自由现金流率",
+        "FCF margin"
+      ],
+      "numerator": "fcf",
+      "denominator": "revenue",
+      "unit": "%",
+      "direction": "higher"
+    },
+    "rd_ratio": {
+      "terms": [
+        "研发强度",
+        "研发费用率",
+        "R&D intensity"
+      ],
+      "numerator": "rd",
+      "denominator": "revenue",
+      "unit": "%",
+      "direction": "neutral"
+    },
+    "retention": {
+      "terms": [
+        "净收入留存率",
+        "NRR"
+      ],
+      "numerator": "closing_arr_same_cohort",
+      "denominator": "opening_arr",
+      "unit": "%",
+      "direction": "higher"
+    },
+    "capex_ratio": {
+      "terms": [
+        "资本开支占比",
+        "capex intensity"
+      ],
+      "numerator": "capex_spend",
+      "denominator": "revenue",
+      "unit": "%",
+      "direction": "neutral"
+    },
+    "inventory_days": {
+      "terms": [
+        "存货周转天数",
+        "库存天数",
+        "inventory days"
+      ],
+      "numerator": "avg_inventory",
+      "denominator": "cogs",
+      "unit": "days",
+      "direction": "lower"
+    },
+    "same_store": {
+      "terms": [
+        "同店增长",
+        "same-store growth"
+      ],
+      "numerator": "comparable_sales_change",
+      "denominator": "prior_comparable_sales",
+      "unit": "%",
+      "direction": "higher"
+    },
+    "ebitda_margin": {
+      "terms": [
+        "EBITDA margin",
+        "EBITDA利润率"
+      ],
+      "numerator": "ebitda",
+      "denominator": "revenue",
+      "unit": "%",
+      "direction": "higher"
+    },
+    "arpu_growth": {
+      "terms": [
+        "ARPU增长",
+        "ARPU growth"
+      ],
+      "numerator": "arpu_change",
+      "denominator": "prior_arpu",
+      "unit": "%",
+      "direction": "higher"
+    },
+    "leverage": {
+      "terms": [
+        "净债务倍数",
+        "net debt/EBITDA"
+      ],
+      "numerator": "net_debt",
+      "denominator": "ebitda",
+      "unit": "x",
+      "direction": "lower"
+    },
+    "interest_cover": {
+      "terms": [
+        "利息保障倍数",
+        "interest coverage"
+      ],
+      "numerator": "ebit",
+      "denominator": "interest_expense",
+      "unit": "x",
+      "direction": "higher"
+    },
+    "occupancy": {
+      "terms": [
+        "出租率",
+        "occupancy"
+      ],
+      "numerator": "occupied_area",
+      "denominator": "lettable_area",
+      "unit": "%",
+      "direction": "higher"
+    },
+    "affo_payout": {
+      "terms": [
+        "AFFO派息率",
+        "AFFO payout"
+      ],
+      "numerator": "dividends",
+      "denominator": "affo",
+      "unit": "%",
+      "direction": "neutral"
+    },
+    "p_affo": {
+      "terms": [
+        "P/AFFO"
+      ],
+      "numerator": "market_cap",
+      "denominator": "affo",
+      "unit": "x",
+      "direction": "neutral"
+    },
+    "reserve_life": {
+      "terms": [
+        "储采比",
+        "reserve life"
+      ],
+      "numerator": "proved_reserves",
+      "denominator": "annual_production",
+      "unit": "years",
+      "direction": "higher"
+    },
+    "roic": {
+      "terms": [
+        "投入资本回报率",
+        "ROIC"
+      ],
+      "numerator": "nopat",
+      "denominator": "avg_invested_capital",
+      "unit": "%",
+      "direction": "higher"
+    }
+  }
+}
