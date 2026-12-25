@@ -78,6 +78,8 @@ class Transport(unittest.IsolatedAsyncioTestCase):
                         "benchmark_history",
                         "statement_versions",
                         "valuation_backtest",
+                        "run_research",
+                        "compare_valuations",
                         "industry_valuation",
                         "plan_research",
                         "resolve_industry",

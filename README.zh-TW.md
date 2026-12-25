@@ -6,13 +6,15 @@
 
 [![Release](https://img.shields.io/github/v/release/fredtai/fintech-equity-research)](https://github.com/fredtai/fintech-equity-research/releases/latest)
 [![Research checks](https://github.com/fredtai/fintech-equity-research/actions/workflows/ci.yml/badge.svg)](https://github.com/fredtai/fintech-equity-research/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-MIT-126754)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache%202.0-126754)](LICENSE)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
 
 </div>
 
 為股票分析師、投資組合團隊與金融應用開發者設計。用同一套方法比較美股、港股與 A 股，逐項說明資料來源、會計基礎與估值假設。
+
+**[下載多語工作台](https://github.com/fredtai/fintech-equity-research/releases/latest/download/global-workbench.html) · [團隊試點](docs/pilot.md)**
 
 **[Download ZIP](https://github.com/fredtai/fintech-equity-research/releases/latest)　 · 　[Research handbook](docs/README.md)　 · 　[MCP tools](docs/tools.zh-TW.md)**
 
@@ -54,7 +56,7 @@ python -m pip install -r requirements.txt
 
 ## 資料與限制
 
-21 個 MCP 工具涵蓋研究規劃、財報、公告、總體經濟、同業與監控。FRED CSV 與個股新聞可免金鑰使用。SEC 可能限制請求，備用索引無法證實原文。產業與同業歸屬需提供證據，供應商的資料授權與程式碼授權分別適用。
+23 個 MCP 工具涵蓋研究規劃、財報、公告、總體經濟、同業與監控。FRED CSV 與個股新聞可免金鑰使用。SEC 可能限制請求，備用索引無法證實原文。產業與同業歸屬需提供證據，供應商的資料授權與程式碼授權分別適用。
 
 [Data sources](docs/data-sources.zh-TW.md) · [Live checks](https://github.com/fredtai/fintech-equity-research/actions/workflows/live.yml) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 

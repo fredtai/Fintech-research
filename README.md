@@ -6,7 +6,7 @@
 
 [![Release](https://img.shields.io/github/v/release/fredtai/fintech-equity-research)](https://github.com/fredtai/fintech-equity-research/releases/latest)
 [![Research checks](https://github.com/fredtai/fintech-equity-research/actions/workflows/ci.yml/badge.svg)](https://github.com/fredtai/fintech-equity-research/actions/workflows/ci.yml)
-[![License](https://img.shields.io/badge/license-MIT-126754)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache%202.0-126754)](LICENSE)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
 
@@ -14,9 +14,13 @@
 
 Compare US, Hong Kong and mainland Chinese companies with a clear record of the source, accounting basis and valuation assumptions behind each conclusion. Built for analysts, portfolio teams and developers working with MCP agents.
 
+**[Try the global workbench](https://github.com/fredtai/fintech-equity-research/releases/latest/download/global-workbench.html) · [Team pilots](docs/pilot.md)**
+
 **[Download ZIP](https://github.com/fredtai/fintech-equity-research/releases/latest)　 · 　[Research handbook](docs/README.md)　 · 　[MCP tools](docs/tools.md)**
 
 [Download interactive demo (Chinese)](https://github.com/fredtai/fintech-equity-research/releases/latest/download/research-demo.html) · [Routing evaluation](docs/evaluation.zh-CN.md) · [v3.6 · DDM / MAE / SQLite](docs/history.md)
+
+[![Global research workbench](assets/screenshots/global.png)](docs/pilot.md)
 
 ## Can a higher net interest margin justify a premium to book value?
 
@@ -54,7 +58,7 @@ python -m pip install -r requirements.txt
 
 ## Data and scope
 
-21 MCP tools cover research planning, financial statements, filings, macro series, peer analysis and diagnostics. FRED CSV and ticker news feeds work without API keys. SEC access varies. A secondary filing link does not prove that a report was verified. The tool requires issuer evidence and compatible peer inputs. Data licenses are separate from the source code license.
+23 MCP tools cover research planning, financial statements, filings, macro series, peer analysis and diagnostics. FRED CSV and ticker news feeds work without API keys. SEC access varies. A secondary filing link does not prove that a report was verified. The tool requires issuer evidence and compatible peer inputs. Data licenses are separate from the source code license.
 
 [Data sources](docs/data-sources.md) · [Live checks](https://github.com/fredtai/fintech-equity-research/actions/workflows/live.yml) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 

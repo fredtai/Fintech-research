@@ -35,3 +35,11 @@ CRM,salesforce,Salesforce,US,SIC,7372,software,https://www.sec.gov/edgar/browse/
 688012.SS,amec,中微公司,CN,SW2021,801081,semis,https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=688012
 603986.SS,gigadevice,兆易创新,CN,SW2021,801081,semis,https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=603986
 600584.SS,jcet,长电科技,CN,SW2021,801081,semis,https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=600584
+PFE,pfizer,Pfizer,US,SIC,2834,pharma,https://www.sec.gov/edgar/browse/?CIK=78003
+MRK,merck,Merck,US,SIC,2834,pharma,https://www.sec.gov/edgar/browse/?CIK=310158
+LLY,lilly,Eli Lilly,US,SIC,2834,pharma,https://www.sec.gov/edgar/browse/?CIK=59478
+BMY,bms,Bristol Myers Squibb,US,SIC,2834,pharma,https://www.sec.gov/edgar/browse/?CIK=14272
+EOG,eog,EOG Resources,US,SIC,1311,oil,https://www.sec.gov/edgar/browse/?CIK=821189
+DVN,devon,Devon Energy,US,SIC,1311,oil,https://www.sec.gov/edgar/browse/?CIK=1090012
+FANG,diamondback,Diamondback Energy,US,SIC,1311,oil,https://www.sec.gov/edgar/browse/?CIK=1539838
+APA,apa,APA Corporation,US,SIC,1311,oil,https://www.sec.gov/edgar/browse/?CIK=1841666

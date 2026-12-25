@@ -179,6 +179,11 @@ for fy in (2024, 2025):
         lambda: server.cross_check_financials("MSFT", "microsoft", fy),
         lambda x: x["status"] == "matched",
     )
+probe(
+    "MSFT-workflow",
+    lambda: server.run_research("核对微软2025年财报", 2025),
+    lambda x: x["complete"] and x["steps"]["verify"]["score"] > 0,
+)
 for row in reversed(rows):
     level = (
         "notice"
