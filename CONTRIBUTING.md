@@ -18,7 +18,7 @@ skills/
 
 Pick the folder that matches what your skill helps with. If none fit, propose a new folder in your PR description.
 
-Routing is centralized: `SKILL.md` holds the **Master Intent Map** — the single routing authority for every agent (hosted agents read only SKILL.md; local agents may also use `commands/` dispatchers). When a user's request matches an intent row, the agent loads the referenced skill file and follows it. New skills become discoverable by adding one row to the Master Intent Map in `SKILL.md` **and** a menu line in the relevant command dispatcher under `commands/`. If your skill fetches data, follow the field mapping in `skills/_shared/data-access.md` so both MCP and hosted modes work.
+Define each intent once in `config/intents.json`. Add its destination to the relevant command menu and add an utterance to the routing tests. Add industry codes, terms and field definitions in `config/industries.json`. Run `python ci/catalog.py` to refresh SKILL.md and the formula reference. See [architecture](docs/architecture.md) for dependency and follow-up rules.
 
 ---
 

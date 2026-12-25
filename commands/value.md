@@ -9,6 +9,8 @@ description: |
   /value all <ticker> - 运行所有估值方法
 ---
 
+If this step came from a research plan, follow its assigned skill directly. Reuse previous evidence, skip the menu and let the parent combine the output.
+
 # /value - Valuation Engine
 
 深度估值分析工具。基于 rollingSirius/equity-research-skill (MIT License) 重写，零外部依赖。

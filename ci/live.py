@@ -100,10 +100,9 @@ probe(
     lambda x: bool(x["articles"]),
 )
 probe(
-    "FRED",
+    "FRED-api" if os.getenv("FRED_API_KEY") else "FRED-csv",
     lambda: server.get_macro_data("DGS10"),
     lambda x: bool(x["data"]),
-    bool(os.getenv("FRED_API_KEY")),
 )
 probe(
     "NewsAPI",
@@ -111,7 +110,57 @@ probe(
     lambda x: bool(x["articles"]),
     bool(os.getenv("NEWS_API_KEY")),
 )
-for row in rows:
+for source in ("submissions", "yahoo"):
+    probe(
+        source + "-filings",
+        lambda: server.get_sec_filings("AAPL", ["10-K", "10-Q", "8-K"], 3, source),
+        lambda x: bool(x["filings"] and x["filings"][0]["url"]),
+    )
+probe(
+    "Yahoo-RSS",
+    lambda: server.get_news_signals("AAPL", "yahoo", 2),
+    lambda x: bool(x["articles"]),
+)
+probe(
+    "Yahoo-statements",
+    lambda: server.get_annual_financials("AAPL"),
+    lambda x: any({"revenue", "assets", "cfo"} <= set(r) for r in x["annual"]),
+)
+
+
+def auto_sample():
+    cohort = []
+    for symbol in ("TSLA", "F", "GM", "RIVN"):
+        payload = server.get_annual_financials(symbol)
+        if payload.get("currency") != "USD":
+            return {}
+        year = next(y for y in payload["annual"] if y["period_end"] == "2025-12-31")
+        cohort.append(
+            dict(
+                issuer=symbol,
+                ticker=symbol,
+                market="US",
+                standard="SIC",
+                code="3711",
+                industry="auto",
+                classification_source="SEC issuer profile",
+                source=payload["source"],
+                currency="USD",
+                basis="FY",
+                period_end=year["period_end"],
+                accounting="US GAAP",
+                values=year,
+            )
+        )
+    return server.industry_benchmark(cohort[0], cohort[1:], ["operating_margin"])
+
+
+probe(
+    "FY2025-auto-sample",
+    auto_sample,
+    lambda x: x["metrics"]["operating_margin"]["status"] == "ok",
+)
+for row in reversed(rows):
     level = (
         "notice"
         if any(flag in row for flag in ("=ok ", "=no-key ", "=matched "))

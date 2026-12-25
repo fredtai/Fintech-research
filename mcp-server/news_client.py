@@ -96,6 +96,10 @@ def get_news(query, source="newsapi", limit=5):
     try:
         if source == "newsapi":
             return _newsapi(query, limit)
+        elif source == "yahoo":
+            if not re.fullmatch(r"[a-zA-Z0-9.-]{1,20}", query):
+                return {"error": "Yahoo RSS requires a ticker"}
+            return _rss_feeds(query, limit, issuer=True)
         elif source == "rss":
             return _rss_feeds(query, limit)
         else:
@@ -154,7 +158,7 @@ def _newsapi(query, limit):
     return {"articles": articles, "source": "newsapi.org", "count": len(articles)}
 
 
-def _rss_feeds(query, limit):
+def _rss_feeds(query, limit, issuer=False):
     """Fetch from predefined RSS feeds."""
     if not HAS_FEEDPARSER:
         return {"articles": [], "count": 0, "error": "news_client unavailable"}
@@ -162,7 +166,8 @@ def _rss_feeds(query, limit):
     articles = []
     seen_titles = set()
 
-    for source_name, feed_url in _RSS_FEEDS:
+    feeds = [("Yahoo Finance RSS", f"https://feeds.finance.yahoo.com/rss/2.0/headline?s={query}&region=US&lang=en-US")] if issuer else _RSS_FEEDS
+    for source_name, feed_url in feeds:
         if len(articles) >= limit:
             break
         try:
@@ -172,14 +177,14 @@ def _rss_feeds(query, limit):
             content = b""
             for chunk in resp.iter_content(chunk_size=4096):
                 content += chunk
-                if len(content) > 512 * 1024:  # 512KB for RSS
-                    break
+                if len(content) > 512 * 1024:
+                    raise ValueError("RSS response too large")
 
             fp = feedparser.parse(content)
             for entry in fp.entries:
                 title = entry.get("title", "")
                 text = title + " " + entry.get("summary", "")
-                if query.casefold() not in text.casefold():
+                if not issuer and query.casefold() not in text.casefold():
                     continue
                 if title in seen_titles:
                     continue

@@ -5,7 +5,7 @@ Purpose: Fetch official macroeconomic time series (Treasury yields, Fed Funds,
           CPI, unemployment, DXY, etc.) from the free FRED API.
 
 Network behavior:
-  - 1 HTTPS GET request per call to api.stlouisfed.org
+  - FRED API with a key, public FRED graph CSV otherwise
   - 30-second connection timeout
   - Response size capped at 1MB
   - SSL certificate verification enabled
@@ -14,6 +14,8 @@ Network behavior:
 
 Free API key registration: https://fred.stlouisfed.org/docs/api/api_key.html
 """
+import csv
+import math
 import json
 import os
 import re
@@ -90,7 +92,7 @@ def get_series(series_id, start_date=None, end_date=None, limit=100):
 
     Security notes:
         - Series ID validated against alphanumeric pattern
-        - Only HTTPS requests to api.stlouisfed.org
+        - Only HTTPS requests to FRED
         - Response truncated at 1MB
         - API key optional — free registration at fred.stlouisfed.org
     """
@@ -125,8 +127,16 @@ def get_series(series_id, start_date=None, end_date=None, limit=100):
         if end_date:
             params["observation_end"] = str(end_date)
 
+        url = FRED_BASE
+        if not api_key:
+            url = "https://fred.stlouisfed.org/graph/fredgraph.csv"
+            params = {"id": cleaned_id}
+            if start_date:
+                params["cosd"] = start_date
+            if end_date:
+                params["coed"] = end_date
         resp = _session.get(
-            FRED_BASE,
+            url, headers={"Accept": "application/json" if api_key else "text/csv"},
             params=params,
             timeout=30,
             verify=True,
@@ -144,7 +154,21 @@ def get_series(series_id, start_date=None, end_date=None, limit=100):
                 }
 
         resp.raise_for_status()
-        data = json.loads(content)
+        if api_key:
+            data = json.loads(content)
+        else:
+            reader = csv.DictReader(content.decode("utf-8-sig").splitlines())
+            if not reader.fieldnames or reader.fieldnames[0].lower() not in ("date","observation_date") or cleaned_id not in reader.fieldnames:
+                return {"error": "Unexpected FRED CSV header"}
+            values = []
+            for row in reader:
+                day, value = row[reader.fieldnames[0]], row[cleaned_id]
+                if not value or value == "." or not math.isfinite(float(value)):
+                    continue
+                if (start_date and day < start_date) or (end_date and day > end_date):
+                    continue
+                values.append({"date": day, "value": value})
+            data = {"observations": sorted(values, key=lambda r:r["date"], reverse=True)[:limit]}
 
         observations = [
             {"date": o["date"], "value": o["value"]}
@@ -158,7 +182,7 @@ def get_series(series_id, start_date=None, end_date=None, limit=100):
             "units": _series_units(cleaned_id),
             "frequency": _series_freq(cleaned_id),
             "data": observations,
-            "source": "FRED — Federal Reserve Bank of St. Louis",
+            "source": "FRED API" if api_key else "FRED Graph CSV",
             "free_basis": "Free official API (api.stlouisfed.org)",
         }
 

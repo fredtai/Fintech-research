@@ -1,204 +1,63 @@
 <div align="center">
 
-# 📈 CC Fintech Research Toolkits
+# Fintech Equity Research
 
-**無料の株式リサーチエージェント — 米国・香港・中国株に対応する機関水準の分析、サブスク費用ゼロ**
+**市場をまたぐ企業分析に、検証できる根拠を**
 
-[![GitHub Stars](https://img.shields.io/github/stars/fredtai/fintech-equity-research?style=social)](https://github.com/fredtai/fintech-equity-research/stargazers)
-[![Version](https://img.shields.io/github/v/release/fredtai/fintech-equity-research)](https://github.com/fredtai/fintech-equity-research/releases)
-[![100% Free](https://img.shields.io/badge/cost-%240-brightgreen.svg)](#-データソース--完全無料)
-[![Zero Dependency Core](https://img.shields.io/badge/dependencies-stdlib%20core-brightgreen.svg)](scripts/)
-[![MCP-native](https://img.shields.io/badge/MCP-native-blueviolet.svg)](#-クイックスタート)
-[![License](https://img.shields.io/badge/license-MIT-yellow.svg)](#-ライセンス)
+[![Release](https://img.shields.io/github/v/release/fredtai/fintech-equity-research)](https://github.com/fredtai/fintech-equity-research/releases/latest)
+[![Research checks](https://github.com/fredtai/fintech-equity-research/actions/workflows/ci.yml/badge.svg)](https://github.com/fredtai/fintech-equity-research/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-MIT-126754)](LICENSE)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md)
 
 </div>
 
----
+米国株、香港株、中国本土の A 株を調査するアナリスト、運用チーム、金融アプリ開発者向けのツールです。数値の出典、会計基準、評価の前提を記録できます。
 
-## ✨ これは何？
+**[Download ZIP](https://github.com/fredtai/fintech-equity-research/releases/latest)　 · 　[Research handbook](docs/README.md)　 · 　[MCP tools](docs/tools.md)**
 
-**CC Fintech Research Toolkits** は、MCP 対応の任意 AI エージェントを、米国株（AAPL、NVDA、TSLA）・香港株（0700.HK、9988.HK）・中国株を統一的にカバーするプロフェッショナルな株式リサーチエージェントに変身させる、プロフェッショナルな株式リサーチエージェントです。
+## 利ざやの大きい銀行ほど、高い PBR が正当化されるのか。
 
-> 🎯 **データファースト・バリュエーション対応・誰にでもわかる。** 実際の市場データは無料のローカル MCP サーバー経由で自動流入。機関水準のバリュエーションエンジン（DCF、逆DCF、EPV、EVA、モンテカルロ）と財務品質スキャナー（Beneish M-Score、Altman Z-Score）が分析を実行し、すべての結論には非専門家向けの平易な解説が付きます。
+> Compare JPM, 0939.HK and 600036.SS on NIM and NPL. Verify earnings, estimate justified P/B, then monitor the thesis.
 
-### なぜ作ったのか
+プランナーが開示資料の確認、同業比較、株価評価、継続調査の順に作業を整理します。対象企業を除く同業が 2 社なら個別の指標だけを示し、順位の算出に必要な追加データを明示します。
 
-既存の株式リサーチツールは、おおよそ次の3択を強いられます。
+## 調査の流れ
 
-| 一般的なツール | 課題 |
-|----------------|------|
-| 有料ターミナル（Bloomberg、FactSet） | 高額・企業限定・習得コスト大 |
-| プロンプトのみのスキルパック | 実データなし——AI は数字を幻覚させるか貼り付けを要求する |
-| Web ダッシュボード | ワークフロー統合なし・テーゼ管理なし・再現性なし |
+| | |
+|---|---|
+| **複合的な質問を整理** | 英語と中国語を中心に 18 種類の意図を識別し、前の質問から銘柄や期間を引き継ぎます。 [Planner](docs/architecture.md) |
+| **比較対象を選定** | 12 業種と 26 指標に対応。サンプル数、除外理由、四分位数を確認できます。 [KPI](docs/industries/catalog.md) |
+| **評価の前提を検証** | DCF、逆算 DCF、収益力、シミュレーションに加え、業種に合わせて理論 PBR、EV/EBITDA、P/AFFO を選べます。 [Models](docs/industries/README.md) |
 
-このプロジェクトはそのトレードオフをなくします。**実データ＋機関水準メソッド＋ゼロコスト**をすべてセルフホストで。
+## クイックスタート
 
----
-
-## 🚀 クイックスタート
-
-### GitHub からインストール
+Python 3.11 または 3.12 を推奨します。プランナーと計算例は標準ライブラリだけで動作します。
 
 ```bash
 git clone https://github.com/fredtai/fintech-equity-research.git
 cd fintech-equity-research
-pip install -r requirements.txt
-claude  # or cursor / windsurf — any MCP-capable local agent
+python -m scripts.planner "Compare JPM, 0939.HK and 600036.SS on NIM and NPL. Verify earnings, estimate justified P/B, then monitor the thesis."
+python scripts/valuation.py --demo
+python scripts/forensic.py --demo-healthy
 ```
 
-MCP 対応ローカルエージェントで `/mcp` を実行してローカルサーバー接続を確認し、`/probe AI us` から始めてください。
-
-### ClawHub からインストール
+ローカル環境では .mcp.json と同じ Python 環境を使います。ホスト環境では SKILL.md を読み込み、金融データを接続します。ダウンロード後、docs/index.html で比較例を操作できます。
 
 ```bash
-clawhub install fredtai/fintech-equity-research
-# または
-npx clawhub@latest install fredtai/fintech-equity-research
+python -m pip install -r requirements.txt
 ```
 
----
+[/probe](commands/probe.md) · [/dive](commands/dive.md) · [/value](commands/value.md) · [/track](commands/track.md) · [/landscape](commands/landscape.md) · [SKILL.md](SKILL.md)
 
-## 📋 コマンド一覧
+## データと制約
 
-| コマンド | 目的 | 例 |
-|----------|------|-----|
-| `/probe` | テーマ発掘・スクリーニング・アイデア生成 | `/probe AI us`、`/probe EV hk` |
-| `/dive` | 単銘柄の深いファンダメンタル分析 | `/dive AAPL`、`/dive 0700.HK` |
-| `/track` | ポートフォリオ監視・テーゼ検証・ウォッチリスト | `/track NVDA`、`/track` |
-| `/landscape` | 中・港・米のマクロ分析 | `/landscape global` |
-| `/value` | 機関水準バリュエーションエンジン | `/value dcf 0700.HK`、`/value reverse AAPL` |
+17 個の MCP ツールが調査計画、財務、開示、マクロ、同業比較、監視を支援します。FRED CSV と銘柄別ニュースはキーなしで利用できます。SEC はアクセスを制限することがあります。代替索引だけで原文の確認はできません。業種判定には出典が必要です。データの利用条件はコードのライセンスとは別です。
 
-すべてのコマンドは `--depth quick|balanced|deep`（トークン制御）をサポートし、米国ティッカー、`.HK` ティッカー、AH ペアに対応します。
+[Data sources](docs/data-sources.md) · [Live checks](https://github.com/fredtai/fintech-equity-research/actions/workflows/live.yml) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
----
+## Credits
 
-## 🧮 バリュエーションエンジン（`scripts/valuation.py`）
+[Valuation methodology](https://github.com/rollingSirius/equity-research-skill) · [Signal format inspiration](https://github.com/yennanliu/InvestSkill) · [Anthropic skill library](anthropic-equity-research-skills/NOTICE.md) · [License and attribution](NOTICE.md)
 
-ゼロ依存 Python（標準ライブラリのみ）。スタンドアロン実行または `/value` 経由で利用：
-
-| メソッド | 解く問い |
-|----------|----------|
-| **3シナリオ DCF** | 確率加重フェアバリュー（強気 25%／中立 50%／弱気 25%） |
-| **逆 DCF** ⭐ | *現在の株価はどの程度の成長を織り込んでいるか？* |
-| **EPV** | Greenwald 収益力価値——今日から成長しなくなった場合の価値（モート判定） |
-| **EVA** | ROIC > WACC か？成長は価値を創造するか毀損するか |
-| **モンテカルロ** | 不確実性が高い場合の P10–P90 フェアバリュー分布 |
-| **PVGO** | 株価の内訳——既存事業 vs 成長期待 |
-| **Kelly-lite** | 上振れ/下振れの非対称性からポジションサイジング参考値 |
-
-```bash
-python3 scripts/valuation.py --demo   # 平易な解説付き完全デモ
-```
-
-## 🔍 財務品質スキャン（`scripts/forensic.py`）
-
-**買う前に**利益操作と財務危機を検出：
-
-| チェック | 検出器 |
-|----------|--------|
-| **Beneish M-Score** | 8 変数による利益操作統計モデル（M > −1.78 で警告） |
-| **Altman Z-Score** | 5 変数破産予測（Z < 1.81 で危険水域） |
-| **収益の質** | CFO vs 純利益——現金か会計利益か |
-| **レッドフラグ** | 売上を上回る受領書増、マージン低下、資産の「柔軟化」 |
-
-出力は **A/B/C/D 信頼性グレード**＋平易な解説。
-
-```bash
-python3 scripts/forensic.py --demo-healthy        # → A グレード
-python3 scripts/forensic.py --demo-manipulative # → D グレード 🚨
-```
-
----
-
-## 📡 標準出力：シグナルブロック
-
-24 スキルすべてが同一の出力契約——機械可読**かつ**人間可読：
-
-```
-╔══════════════════════════════════════════════════════════╗
-║                 投資シグナル（INVESTMENT SIGNAL）          ║
-╠══════════════════════════════════════════════════════════╣
-║  シグナル:  BULLISH  │  スコア:   8.5 / 10              ║
-║  信頼度:    HIGH     │  期間:     LONG-TERM            ║
-╠══════════════════════════════════════════════════════════╣
-║  アクション: BUY     │  信念:     STRONG               ║
-╚══════════════════════════════════════════════════════════╝
-```
-
-すべての分析は次の3要素で締めくくります。
-
-1. **Data & Sources ヘッダー**——基準日・出典・取得方式・信頼度
-2. **JSON フッター**——`{signal, score, confidence, ...}`（下流自動化向け）
-3. **一般投資家向け解説**——意味・主要ドライバー・最大リスク・誰に合うか・次の一手——**専門用語ゼロ**、技術用語が出る場合は用語集付き
-
----
-
-## 🌍 3 つの実行モード
-
-| モード | 用途 | 方法 |
-|--------|------|------|
-| **MCP モード**（デフォルト） | ローカルツール付きの任意エージェント | データ自動取得・キャッシュ・上限付き |
-| **純プロンプトモード** | 任意のクラウド AI | `prompts/stock-eval-prompt.md` を使用——ローカル環境不要 |
-| **スタンドアロンスクリプト** | CI・ノートブック・他エージェント | `python3 scripts/valuation.py --config x.json` |
-
-## 🏭 セクター KPI パック
-
-業界別の深掘りスキル（`docs/industries/`）：
-
-| パック | 業界固有メトリクス |
-|--------|-------------------|
-| `tech.md` | ARR、NRR、Rule of 40、Magic Number、LTV/CAC |
-| `bank.md` | CET1、NIM、Efficiency Ratio、NPL、P/B ロジック、AH 中国銀行メモ |
-
----
-
-## 🔌 データソース——完全無料
-
-| 優先度 | ソース | カバレッジ | 認証 |
-|--------|--------|-----------|------|
-| P0 | **yfinance** | 世界の相場・ファンダメンタル・履歴（米/港/中） | 不要 |
-| P0 | **HKEX News** | 香港開示情報 | 不要 |
-| P1 | **SEC EDGAR** | 米国提出書類（10-K/10-Q/8-K） | 不要 |
-| P1 | **FRED** | 米国・世界マクロ系列 | 不要 |
-| P2 | **NewsAPI + RSS** | ニュースシグナル（無料枠＋フィード） | 無料キー |
-| P3 | 東方財富 / 新浪 | 中国 A 株フォールバック（文書化済み） | 不要 |
-
-> サブスクゼロ。有料 API ゼロ。任意キーは NewsAPI 無料枠のみ。それ以外は一切の認証不要です。
-
-## 🗂️ リポジトリ構成
-
-```
-├── .mcp.json                     # ローカル MCP サーバー登録
-├── commands/                     # 5 command dispatchers
-├── config/                       # mode/style presets
-├── skills/                       # 24 スキル: probe(3) dive(5) track(3) landscape(3) + shared
-│   └── _shared/signal-block.md   # 出力標準（EN + 中文）
-├── anthropic-equity-research-skills/  # 内蔵深掘りリファレンス（遅延ロード）
-├── mcp-server/                   # FastMCP サーバー：SQLite キャッシュ + クライアント群
-├── scripts/                      # ⭐ valuation.py · forensic.py（標準ライブラリのみ）
-├── prompts/                      # クラウド/ウェブエージェント向け純プロンプトモード
-├── docs/
-│   ├── data-sources.md           # EN · 中文简体 · 中文繁體
-│   ├── tools.md                  # MCP ツールリファレンス（EN · 中文 · 繁體）
-│   └── industries/               # セクター KPI パック
-└── SKILL.md                      # レジストリ用スキルマニフェスト
-```
-
-## 🧠 トークン規律
-
-- スキルは各 300 行以下・オンデマンドロード。内蔵深掘りリファレンスは明示選択時のみ遅延ロード
-- MCP 出力上限：価格履歴 ≤100 行・一括 ≤10 銘柄・SQL ≤20 行
-- 単一銘柄の繰り返し呼び出しより `batch_ticker_info` を優先。生の財務諸表より事前集計レシオを優先
-- `--depth quick|balanced|deep` で証拠量を問いの規模に合わせる
-
-## 🤝 謝辞
-
-- バリュエーション手法は [rollingSirius/equity-research-skill](https://github.com/rollingSirius/equity-research-skill)（MIT）を改変——ゼロ依存標準ライブラリに書き直し
-- シグナルブロック形式とテーゼ反証パターンは [yennanliu/InvestSkill](https://github.com/yennanliu/InvestSkill) に着想
-- 内蔵深掘りスキルは Anthropic の株式リサーチスキル集を改変
-
-## 📄 ライセンス
-
-MIT —— [LICENSE](LICENSE) を参照。
+調査目的の資料です。例示した前提は投資助言ではありません。

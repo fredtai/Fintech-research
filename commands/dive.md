@@ -3,11 +3,14 @@ description: "Single-company deep analysis — business model, forensics, earnin
 argument-hint: "[ticker] [optional: skill name or what to analyze]"
 ---
 
+If this step came from a research plan, follow its assigned skill directly. Reuse previous evidence, skip the menu and let the parent combine the output.
+
 The user invoked `/dive`. This is the single-company deep-work category.
 
 **Step 0 — Data layer.** Fetch data per `skills/_shared/data-access.md` (detect MCP vs hosted mode first). Never start analysis without the field checklist.
 
 **Step 1 — Routing.**
+- Comparison and sector benchmarks → `skills/dive/peers.md`. For compound instructions follow the plan in `SKILL.md`.
 - Trigger words 造假/排雷/可信度/Beneish/Altman/manipulat/credibility → skip menu, go straight to `skills/engines/forensic-check.md` (runs `scripts/forensic.py`).
 - If `$ARGUMENTS` clearly names a lens, go straight to Step 3.
 - Otherwise, ask the user which lens. Present menu verbatim.

@@ -1,0 +1,576 @@
+{
+  "version": 1,
+  "entities": {
+    "AAPL": [
+      "苹果",
+      "Apple"
+    ],
+    "MSFT": [
+      "微软",
+      "Microsoft"
+    ],
+    "NVDA": [
+      "英伟达",
+      "NVIDIA"
+    ],
+    "0700.HK": [
+      "腾讯",
+      "騰訊",
+      "Tencent"
+    ],
+    "9988.HK": [
+      "阿里巴巴",
+      "Alibaba"
+    ],
+    "1810.HK": [
+      "小米",
+      "Xiaomi"
+    ],
+    "JPM": [
+      "摩根大通",
+      "JPMorgan"
+    ],
+    "0939.HK": [
+      "建设银行",
+      "建行"
+    ],
+    "600036.SS": [
+      "招商银行",
+      "招行"
+    ],
+    "1211.HK": [
+      "比亚迪港股"
+    ],
+    "002594.SZ": [
+      "比亚迪A股"
+    ],
+    "TSLA": [
+      "特斯拉",
+      "Tesla"
+    ],
+    "GOOGL": [
+      "谷歌",
+      "Google"
+    ],
+    "AMZN": [
+      "亚马逊",
+      "Amazon"
+    ],
+    "600519.SS": [
+      "贵州茅台",
+      "茅台"
+    ],
+    "601398.SS": [
+      "工商银行A股"
+    ],
+    "2318.HK": [
+      "中国平安港股"
+    ]
+  },
+  "models": {
+    "reverse_dcf": [
+      "反向DCF",
+      "reverse DCF",
+      "隐含增速",
+      "反向 DCF",
+      "reverse-dcf"
+    ],
+    "dcf": [
+      "DCF",
+      "现金流折现",
+      "現金流折現"
+    ],
+    "epv": [
+      "EPV",
+      "盈利能力价值"
+    ],
+    "eva": [
+      "EVA",
+      "经济增加值"
+    ],
+    "mc": [
+      "蒙特卡洛",
+      "Monte Carlo"
+    ],
+    "justified_pb": [
+      "合理市净率",
+      "justified P/B",
+      "合理 p/b",
+      "合理P/B",
+      "合理市淨率",
+      "合理股價淨值比"
+    ],
+    "pvgo": [
+      "PVGO",
+      "增长机会现值"
+    ],
+    "p_affo": [
+      "AFFO估值"
+    ],
+    "ev_ebitda": [
+      "EV/EBITDA",
+      "企业价值倍数"
+    ]
+  },
+  "intents": {
+    "screen": {
+      "command": "probe",
+      "skill": "skills/probe/themes.md",
+      "terms": [
+        "选股",
+        "篩選",
+        "筛选",
+        "找出",
+        "主题投资",
+        "概念股",
+        "screen",
+        "screener",
+        "themes",
+        "/probe"
+      ],
+      "after": [],
+      "tools": [
+        "batch_ticker_info"
+      ]
+    },
+    "supply": {
+      "command": "probe",
+      "skill": "skills/probe/supply-chain.md",
+      "terms": [
+        "供应链",
+        "产业链",
+        "供應鏈",
+        "上下游",
+        "供应商",
+        "supply chain",
+        "suppliers"
+      ],
+      "after": [
+        "screen"
+      ],
+      "tools": []
+    },
+    "alternatives": {
+      "command": "probe",
+      "skill": "skills/probe/alt-plays.md",
+      "terms": [
+        "替代标的",
+        "替代方案",
+        "间接受益",
+        "alternative plays"
+      ],
+      "after": [
+        "screen",
+        "supply"
+      ],
+      "tools": []
+    },
+    "macro": {
+      "command": "landscape",
+      "skill": "skills/landscape/yield-curve.md",
+      "terms": [
+        "宏观",
+        "宏觀",
+        "收益率曲线",
+        "利率",
+        "降息",
+        "加息",
+        "yield curve",
+        "interest rates",
+        "macro",
+        "/landscape"
+      ],
+      "after": [],
+      "tools": [
+        "get_macro_data"
+      ]
+    },
+    "labor": {
+      "command": "landscape",
+      "skill": "skills/landscape/labor-market.md",
+      "terms": [
+        "就业",
+        "非农",
+        "失业",
+        "payrolls",
+        "unemployment",
+        "labor market"
+      ],
+      "after": [],
+      "tools": [
+        "get_macro_data"
+      ]
+    },
+    "trade": {
+      "command": "landscape",
+      "skill": "skills/landscape/trade-flows.md",
+      "terms": [
+        "进出口",
+        "出口",
+        "关税",
+        "资金流",
+        "trade flows",
+        "tariffs"
+      ],
+      "after": [],
+      "tools": [
+        "get_macro_data"
+      ]
+    },
+    "business": {
+      "command": "dive",
+      "skill": "skills/dive/business-model.md",
+      "terms": [
+        "深度分析",
+        "分析",
+        "商业模式",
+        "护城河",
+        "主营业务",
+        "基本面",
+        "營運模式",
+        "怎么赚钱",
+        "怎么样",
+        "business model",
+        "moat",
+        "fundamentals",
+        "analyze",
+        "analyse",
+        "/dive",
+        "竞争优势",
+        "收入结构",
+        "利润来源",
+        "生意模式",
+        "竞争壁垒",
+        "商業模式",
+        "護城河"
+      ],
+      "after": [
+        "screen"
+      ],
+      "tools": [
+        "get_ticker_info"
+      ]
+    },
+    "preview": {
+      "command": "dive",
+      "skill": "anthropic-equity-research-skills/earnings-preview/SKILL.md",
+      "terms": [
+        "财报前瞻",
+        "业绩预告",
+        "财报前",
+        "财报预期",
+        "业绩前瞻",
+        "earnings preview",
+        "pre-earnings"
+      ],
+      "after": [
+        "business"
+      ],
+      "tools": [
+        "get_news_signals"
+      ]
+    },
+    "earnings": {
+      "command": "dive",
+      "skill": "skills/dive/earnings-scorecard.md",
+      "terms": [
+        "财报",
+        "財報",
+        "业绩",
+        "年报",
+        "季报",
+        "电话会",
+        "earnings",
+        "results",
+        "10-K",
+        "10-Q",
+        "季報",
+        "年報",
+        "業績",
+        "filings"
+      ],
+      "after": [
+        "business"
+      ],
+      "tools": [
+        "get_annual_financials"
+      ]
+    },
+    "verify": {
+      "command": "dive",
+      "skill": "skills/dive/reporting-quality.md",
+      "terms": [
+        "核对",
+        "核验",
+        "验证财报",
+        "交叉验证",
+        "口径",
+        "重述",
+        "披露质量",
+        "restatement",
+        "reconcile",
+        "verify",
+        "校验",
+        "核實",
+        "cross-check",
+        "核查",
+        "核對",
+        "查证",
+        "核實財務",
+        "check the filings",
+        "check filings",
+        "validate",
+        "audit the accounts"
+      ],
+      "after": [
+        "earnings"
+      ],
+      "tools": [
+        "cross_check_financials"
+      ]
+    },
+    "cash": {
+      "command": "dive",
+      "skill": "skills/dive/financial-forensics.md",
+      "terms": [
+        "现金流",
+        "現金流",
+        "应收账款",
+        "应计",
+        "利润含金量",
+        "现金转换",
+        "自由现金流",
+        "cash flow",
+        "accruals",
+        "FCF",
+        "赚的是真钱吗",
+        "利润变现",
+        "利润质量",
+        "经营净现金",
+        "CFO/NI",
+        "現金轉換",
+        "應收賬款"
+      ],
+      "after": [
+        "earnings",
+        "verify"
+      ],
+      "tools": [
+        "get_annual_financials"
+      ]
+    },
+    "management": {
+      "command": "dive",
+      "skill": "skills/dive/management.md",
+      "terms": [
+        "管理层",
+        "高管",
+        "资本配置",
+        "回购",
+        "governance",
+        "management",
+        "buybacks"
+      ],
+      "after": [
+        "business"
+      ],
+      "tools": []
+    },
+    "forensics": {
+      "command": "dive",
+      "skill": "skills/engines/forensic-check.md",
+      "terms": [
+        "排雷",
+        "财务造假",
+        "造假",
+        "粉饰",
+        "可信度",
+        "财务风险",
+        "盈利质量",
+        "Beneish",
+        "Altman",
+        "forensics",
+        "manipulation",
+        "排查风险",
+        "舞弊",
+        "盈餘品質"
+      ],
+      "after": [
+        "earnings",
+        "verify",
+        "cash"
+      ],
+      "tools": [
+        "get_annual_financials"
+      ]
+    },
+    "peers": {
+      "command": "dive",
+      "skill": "skills/dive/peers.md",
+      "terms": [
+        "同行",
+        "同业",
+        "对比",
+        "横向比较",
+        "比较",
+        "benchmark",
+        "peers",
+        "compare",
+        "vs",
+        "行业基准",
+        "可比公司",
+        "同业分位",
+        "relative value",
+        "comps",
+        "peer group",
+        "比較",
+        "對比",
+        "同業",
+        "可比企業",
+        "benchmarking"
+      ],
+      "after": [
+        "business",
+        "earnings",
+        "verify",
+        "cash",
+        "forensics"
+      ],
+      "tools": [
+        "resolve_industry",
+        "get_annual_financials",
+        "industry_benchmark"
+      ]
+    },
+    "value": {
+      "command": "value",
+      "skill": "commands/value.md",
+      "terms": [
+        "估值",
+        "合理价格",
+        "值得买吗",
+        "目标价",
+        "值多少钱",
+        "便宜吗",
+        "贵不贵",
+        "内在价值",
+        "定价",
+        "valuation",
+        "fair value",
+        "price target",
+        "/value",
+        "被低估",
+        "被高估",
+        "算一下值",
+        "合理价",
+        "估值区间",
+        "便宜",
+        "隐含预期",
+        "intrinsic value",
+        "upside",
+        "估價",
+        "目標價",
+        "值多少錢",
+        "高估",
+        "低估"
+      ],
+      "after": [
+        "screen",
+        "supply",
+        "alternatives",
+        "macro",
+        "labor",
+        "trade",
+        "business",
+        "preview",
+        "earnings",
+        "verify",
+        "cash",
+        "management",
+        "forensics",
+        "peers",
+        "events"
+      ],
+      "tools": [
+        "get_ticker_info"
+      ]
+    },
+    "events": {
+      "command": "track",
+      "skill": "skills/track/event-radar.md",
+      "terms": [
+        "事件",
+        "新闻",
+        "催化剂",
+        "公告",
+        "催化劑",
+        "catalyst",
+        "news",
+        "events"
+      ],
+      "after": [
+        "earnings",
+        "verify"
+      ],
+      "tools": [
+        "get_news_signals"
+      ]
+    },
+    "thesis": {
+      "command": "track",
+      "skill": "skills/track/thesis-check.md",
+      "terms": [
+        "证伪",
+        "逻辑变化",
+        "投资逻辑",
+        "假设失效",
+        "thesis",
+        "invalidation",
+        "加仓",
+        "减仓",
+        "止损",
+        "重估逻辑",
+        "推翻",
+        "投資假設",
+        "invalidate"
+      ],
+      "after": [
+        "events",
+        "value"
+      ],
+      "tools": []
+    },
+    "watch": {
+      "command": "track",
+      "skill": "skills/track/watchlist.md",
+      "terms": [
+        "跟踪",
+        "追踪",
+        "跟蹤",
+        "持仓",
+        "监控",
+        "观察名单",
+        "观察池",
+        "预警",
+        "watchlist",
+        "monitor",
+        "track",
+        "/track",
+        "盯住",
+        "加入自选",
+        "催化跟踪",
+        "追蹤",
+        "監控",
+        "持倉",
+        "加入观察",
+        "keep an eye on"
+      ],
+      "after": [
+        "thesis",
+        "events",
+        "value"
+      ],
+      "tools": []
+    }
+  }
+}

@@ -2,7 +2,7 @@
 name: fintech-equity-research
 description: Use when the user asks about stocks, equities, valuation, earnings, financial statements, or market analysis for US, HK, or CN markets. Handles single-stock deep dives, thematic sector screening, portfolio/thesis tracking, macro landscape analysis, valuation (DCF/EPV/EVA), and forensic earnings-quality checks (Beneish/Altman). Free, self-hosted, MCP or hosted mode. 当用户询问股票、估值、财报、财报质量、选股筛选、持仓跟踪或宏观市场分析（美股/港股/A股）时使用本技能。
 license: MIT
-version: 3.3.0
+version: 3.4.0
 displayName: Fintech Equity Research
 author: fredtai
 tags:
@@ -24,6 +24,8 @@ metadata:
     - "https://feeds.bloomberg.com"
     - "https://www1.hkexnews.hk"
     - "https://api.stlouisfed.org"
+    - "https://fred.stlouisfed.org"
+    - "https://feeds.finance.yahoo.com"
     - "https://newsapi.org"
   scopes:
     - read:market-data
@@ -52,29 +54,41 @@ A free, self-hosted equity research agent for US · HK · CN markets. Works in t
 
 ---
 
-## 🎯 Master Intent Map — SINGLE ROUTING AUTHORITY
+## Research planning · 多意图任务编排
 
-**This table is the only routing rulebook.** Match the user's request to exactly one row (top-to-bottom priority). Command files live in `commands/`; the referenced skill file in `skills/` then takes over.
+In MCP mode call `plan_research(query, context)` once for a compound question. Supply only the previous result's context when relevant. The planner returns tasks, never completed research. Check the original question for missing intents, ticker ambiguity, exclusions and requested order. Ask one focused question if a missing detail blocks the result. For unfamiliar names, verify the issuer and listing before fetching data.
 
-| User intent（中英触发词） | → Command | → Skill file | Output standard |
-|---|---|---|---|
-| Idea discovery · 选股/筛选/主题/概念/供应链/替代方案 | `/probe` | `skills/probe/themes.md` | Data & Sources + summary |
-| Deep-dive · 深度分析/商业模式/基本面/这家公司怎么样 | `/dive` | `skills/dive/business-model.md` | Full standards |
-| Earnings call · 财报/业绩/电话会/earnings | `/dive` | `skills/dive/earnings-scorecard.md` | Full standards |
-| Forensics · 财务造假/排雷/可信度/Beneish/Altman/造假了吗 | `/dive` | `skills/engines/forensic-check.md` | Full standards + Signal Block |
-| Valuation · 估值/值多少钱/目标价/DCF/合理价格 | `/value` | `commands/value.md` → `scripts/valuation.py` | Full standards |
-| Tracking · 跟踪/持仓/监控/watchlist/thesis | `/track` | `skills/track/watchlist.md` | Full standards |
-| Macro · 宏观/利率/收益率曲线/资金流/就业 | `/landscape` | `skills/landscape/yield-curve.md` | Data & Sources + summary |
+Hosted agents can apply the generated table below. Identify ALL requested goals. Use the longest specific phrase, keep negated steps out, and resolve references from the conversation. Preserve each ticker, fiscal period, industry, metric and valuation method. Include implicit prerequisites for data retrieval, even when the user only asks for a final value.
+
+<!-- routes -->
+| Intent | Examples | Command | Skill | After, if requested |
+|---|---|---|---|---|
+| screen | 选股 · 篩選 · screen · screener | `/probe` | `skills/probe/themes.md` | — |
+| supply | 供应链 · 产业链 · supply chain · suppliers | `/probe` | `skills/probe/supply-chain.md` | screen |
+| alternatives | 替代标的 · 替代方案 · alternative plays | `/probe` | `skills/probe/alt-plays.md` | screen, supply |
+| macro | 宏观 · 宏觀 · yield curve · interest rates | `/landscape` | `skills/landscape/yield-curve.md` | — |
+| labor | 就业 · 非农 · payrolls · unemployment | `/landscape` | `skills/landscape/labor-market.md` | — |
+| trade | 进出口 · 出口 · trade flows · tariffs | `/landscape` | `skills/landscape/trade-flows.md` | — |
+| business | 深度分析 · 分析 · business model · moat | `/dive` | `skills/dive/business-model.md` | screen |
+| preview | 财报前瞻 · 业绩预告 · earnings preview · pre-earnings | `/dive` | `anthropic-equity-research-skills/earnings-preview/SKILL.md` | business |
+| earnings | 财报 · 財報 · earnings · results | `/dive` | `skills/dive/earnings-scorecard.md` | business |
+| verify | 核对 · 核验 · restatement · reconcile | `/dive` | `skills/dive/reporting-quality.md` | earnings |
+| cash | 现金流 · 現金流 · cash flow · accruals | `/dive` | `skills/dive/financial-forensics.md` | earnings, verify |
+| management | 管理层 · 高管 · governance · management | `/dive` | `skills/dive/management.md` | business |
+| forensics | 排雷 · 财务造假 · Beneish · Altman | `/dive` | `skills/engines/forensic-check.md` | earnings, verify, cash |
+| peers | 同行 · 同业 · benchmark · peers | `/dive` | `skills/dive/peers.md` | business, earnings, verify, cash, forensics |
+| value | 估值 · 合理价格 · valuation · fair value | `/value` | `commands/value.md` | screen, supply, alternatives, macro, labor, trade, business, preview, earnings, verify, cash, management, forensics, peers, events |
+| events | 事件 · 新闻 · catalyst · news | `/track` | `skills/track/event-radar.md` | earnings, verify |
+| thesis | 证伪 · 逻辑变化 · thesis · invalidation | `/track` | `skills/track/thesis-check.md` | events, value |
+| watch | 跟踪 · 追踪 · watchlist · monitor | `/track` | `skills/track/watchlist.md` | thesis, events, value |
+<!-- /routes -->
 
 **Routing rules:**
-1. **Exact match wins.** A bare ticker + "analyze/分析" → `/dive` directly, skip the menu.
-2. **Ambiguity → ask ONE question** (e.g. "看看小米" = latest earnings? valuation? forensics?), then route.
-3. **Pre-print vs post-print earnings** are different skills — ask which side of the print if unclear (pre-print: `commands/dive.md` menu #8 [local-only]; post-print: `skills/dive/earnings-scorecard.md`).
-4. Skill files tagged **[local-only]** need the vendored `anthropic-equity-research-skills/` library (MCP mode). In hosted mode use the community skill alternative listed next to them or proceed manually per `skills/_shared/data-access.md`.
 
-**Command menu → output contract:** every command file ends by enforcing `skills/_shared/output-standards.md` (Data & Sources header → analysis → Signal Block where required → JSON footer → plain-language 普通投资者解读 → thesis invalidation variables).
-
----
+1. Run selected tasks only. A dependency in the last column orders two selected tasks. Run independent tasks in the user's order or in parallel. A direct instruction overrides an inferred match. Distinguish earnings preview from released results. Hosted preview uses guidance and explicit scenarios.
+2. Apply `skills/_shared/data-access.md` once. Share observations by issuer, period, basis and source. Review discrepancies before dependent work. If a required input is missing, mark that step blocked, continue independent tasks and state the gap.
+3. For peer requests, resolve the segment and source taxonomy first. Compute only compatible KPIs. Pass suitable multiples or explicitly stated assumptions to `industry_valuation`. For DCF, EPV, EVA or simulations use `commands/value.md` and `scripts/valuation.py`. Financial institutions need equity models. Cross-market filing lookup for mainland listings requires an issuer report or a host data tool.
+4. Execute each listed skill once, skip its entry menu, merge the findings and apply `skills/_shared/output-standards.md` once. The final report should show the tasks performed and unresolved questions. Never fabricate a score for blocked work.
 
 ## ⛔ Non-Negotiable Rules (MANDATORY on every analysis)
 
@@ -93,7 +107,7 @@ A free, self-hosted equity research agent for US · HK · CN markets. Works in t
 | `/track` | monitoring 跟踪 | rolling | watchlist · thesis-check · event-radar |
 | `/landscape` | macro 宏观 | monthly | yield-curve → trade-flows → labor-market |
 
-Run sub-lenses in parallel where independent; state evidence hierarchy (P0 financials > P1 filings > P2 sentiment).
+Run sub-lenses in parallel where independent; state evidence hierarchy (P0 issuer filings > P1 provider data > P2 sentiment).
 
 ## ⚙️ Engines (pure stdlib, `scripts/`)
 
@@ -105,8 +119,8 @@ Run sub-lenses in parallel where independent; state evidence hierarchy (P0 finan
 ```
 SKILL.md            ← routing authority + rules (this file)
 commands/           ← 5 command dispatchers (route → menu → skill)
-config/             ← mode.md (Analyst/PM/Skeptic) · style.md (CN/EN output)
-skills/             ← 24 community lenses + _shared standards + engines/
+config/             ← intents.json · industries.json · mode.md (Analyst/PM/Skeptic) · style.md (CN/EN output)
+skills/             ← research lenses + _shared standards + engines/
 scripts/            ← valuation.py · forensic.py (stdlib only)
 mcp-server/         ← local data server (MCP mode only)
 prompts/            ← hosted-mode no-data prompt templates

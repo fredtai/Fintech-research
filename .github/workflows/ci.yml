@@ -63,6 +63,7 @@ jobs:
           cd fintech-equity-research
           test -s .mcp.json
           test -s anthropic-equity-research-skills/LICENSE
+          python3 -m scripts.planner "AAPL earnings and valuation" > /dev/null
           python3 scripts/valuation.py --demo > /dev/null
           python3 scripts/forensic.py --demo-healthy > /dev/null
 
