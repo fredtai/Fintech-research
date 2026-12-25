@@ -143,3 +143,5 @@ python3 scripts/valuation.py --config assumptions.json
 - `skills/dive/financial-forensics.md` - 财报质量检查
 - `skills/engines/forensic-check.md` - 估值前置排雷（建议先跑）
 - `scripts/valuation.py` - 估值引擎脚本
+
+For sustainable bank or insurance dividends, consider the explicit ddm model. Use valuation_backtest only with dated, sourced assumptions and comparable outcomes. Report forecast horizon and error alongside a baseline where available. See [model checks](../docs/history.md).

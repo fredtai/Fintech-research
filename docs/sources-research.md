@@ -32,3 +32,5 @@
 | `cross_check_financials("600519.SS","eastmoney",2024)` | [东方财富资产负债表](https://data.eastmoney.com/bbsj/) 与 Yahoo，参考 [AKShare](https://github.com/akfamily/akshare/blob/main/akshare/stock/finance/stock_report_em.py) | 沪深人民币 A 股 12 月年报，已实测贵州茅台 2024。总资产、总负债、含少数股东权益的合并总权益。没有用归母权益代替总权益 |
 
 苹果报表属于公司发布的历史未经审计材料。东方财富和 Yahoo 属于两个供应商，其底层来源可能重叠。两者的匹配均不能替代监管机构原文、审计意见或最新一期核验。美国 Nasdaq 备选接口试连超时，未纳入正式工具。
+
+微软 FY2025 与 FY2024 的 6 月末余额现可经[官网年报核验](history.md)。访问 SEC 仍可能受限。

@@ -95,6 +95,8 @@ def check(ticker, source, year):
             report = eastmoney(ticker, year)
         elif source == "apple" and ticker == "AAPL" and year in APPLE:
             report = apple(year)
+        elif source == "microsoft" and ticker == "MSFT" and year in (2024, 2025):
+            report = microsoft(year)
         else:
             raise ValueError("Unsupported statement source, issuer or year")
         return {"ticker": ticker, **compare(report, yf.Ticker(ticker))}
@@ -133,5 +135,44 @@ def apple(year):
         values={
             "Total Assets": amount("Total assets"),
             "Stockholders Equity": amount("Total shareholders’ equity"),
+        },
+    )
+
+
+def microsoft(year):
+    from bs4 import BeautifulSoup
+
+    url = "https://www.microsoft.com/investor/reports/ar25/index.html"
+    doc = BeautifulSoup(download(url), "html.parser", from_encoding="utf-8")
+    tables = []
+    for table in doc.find_all("table"):
+        lines = [
+            " ".join(" ".join(row.stripped_strings).split())
+            for row in table.find_all("tr")
+        ]
+        if lines[:3] == ["(In millions)", "June 30, 2025 2024", "Assets"]:
+            tables.append(lines)
+    (lines,) = tables
+
+    def amount(label):
+        (pair,) = [
+            m.groups()
+            for line in lines
+            if (
+                m := re.fullmatch(label + r" (?:\$ )?([0-9,]+) (?:\$ )?([0-9,]+)", line)
+            )
+        ]
+        return int(pair[2025 - year].replace(",", "")) * 1000000
+
+    day = f"{year}-06-30"
+    return dict(
+        source="Microsoft Annual Report 2025",
+        url=url,
+        currency="USD",
+        period=day,
+        provider_period=day,
+        values={
+            "Total Assets": amount("Total assets"),
+            "Stockholders Equity": amount("Total stockholders’ equity"),
         },
     )

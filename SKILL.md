@@ -2,7 +2,7 @@
 name: fintech-equity-research
 description: Use when the user asks about stocks, equities, valuation, earnings, financial statements, or market analysis for US, HK, or CN markets. Handles single-stock deep dives, thematic sector screening, portfolio/thesis tracking, macro landscape analysis, valuation (DCF/EPV/EVA), and forensic earnings-quality checks (Beneish/Altman). Free, self-hosted, MCP or hosted mode. 当用户询问股票、估值、财报、财报质量、选股筛选、持仓跟踪或宏观市场分析（美股/港股/A股）时使用本技能。
 license: MIT
-version: 3.5.0
+version: 3.6.0
 displayName: Fintech Equity Research
 author: fredtai
 tags:

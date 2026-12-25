@@ -20,6 +20,7 @@ from scripts.industry import benchmark, sector_value, resolve
 
 import supplements
 import reported
+from scripts.evidence import versions, backtest, walk_forward
 from metrics import measure, snapshot
 from statement_check import check_statement
 from data_cache import Cache
@@ -208,7 +209,7 @@ def get_service_metrics() -> dict:
 
 @mcp.tool()
 def cross_check_financials(ticker: str, source: str = 'sec', year: int | None = None) -> dict:
-    """Check Yahoo against latest SEC (no year), apple (AAPL FY2024/25) or eastmoney (CN FY, specify year)."""
+    """Check Yahoo against latest SEC (no year), microsoft (MSFT FY2024/25), apple (AAPL FY2024/25) or eastmoney (CN FY, specify year)."""
     if not _valid_ticker(ticker):
         return {"error": "invalid ticker format"}
     if source != "sec":
@@ -225,6 +226,25 @@ def get_annual_financials(ticker: str) -> dict:
         return {"error": "invalid ticker format"}
     return measure("annual_financials", supplements.financials, ticker)
 
+
+@mcp.tool()
+def statement_versions(ticker: str, refresh: bool=False) -> dict:
+    """Read latest 100 local annual observations. Explicit refresh archives Yahoo changes, not confirmed restatements."""
+    if not _valid_ticker(ticker):
+        return {"error":"Invalid ticker"}
+    ticker=ticker.upper().replace(".SH",".SS")
+    try:
+        return versions(Path(DIR)/"statements.db",ticker,get_annual_financials(ticker) if refresh else None)
+    except (ValueError,KeyError,TypeError):
+        return {"error":"Invalid annual observation"}
+
+@mcp.tool()
+def valuation_backtest(industry: str, rows: list[dict]) -> dict:
+    """Score archived model inputs against later per-share prices. See docs/history.md for row format."""
+    try:
+        return backtest(industry,rows)
+    except (KeyError,ValueError,TypeError,AttributeError,OverflowError):
+        return {"error":"Check dates, supported model, numeric assumptions and provenance"}
 
 @mcp.tool()
 def plan_research(query: str, context: dict = None) -> dict:
@@ -257,7 +277,9 @@ def peer_universe(ticker: str, markets: list[str] | None = None) -> dict:
 def benchmark_history(ticker: str, metric: str, years: list[int]) -> dict:
     """Retrospective single-source FY metrics for the current US or CN auto sample, up to five years."""
     try:
-        return measure("benchmark_history", history, ticker, metric, years, get_annual_financials)
+        result=measure("benchmark_history",history,ticker,metric,years,get_annual_financials)
+        result["walk_forward"]=walk_forward(result["series"])
+        return result
     except ValueError as exc:
         return {"error": str(exc)}
 

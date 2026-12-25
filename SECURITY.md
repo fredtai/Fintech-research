@@ -11,6 +11,7 @@ This project makes outbound HTTPS connections to the following financial data se
 | Destination | Domain | Purpose | Protocol | Authentication |
 |-------------|--------|---------|----------|----------------|
 | Yahoo Finance (via yfinance library) | Various Yahoo Finance domains | Stock quotes, fundamentals, historical prices | HTTPS (library-managed) | None |
+| Microsoft | `www.microsoft.com` | FY25 annual report HTML | HTTPS GET | None |
 | Apple Newsroom | `www.apple.com` | Fixed FY25 quarterly release PDF, 24 MiB limit | HTTPS GET | None |
 | Eastmoney | `datacenter-web.eastmoney.com` | Annual consolidated balances, 3 MiB limit | HTTPS GET | None |
 | SEC EDGAR | `www.sec.gov`, `data.sec.gov` | US company filings (10-K, 10-Q, 8-K) | HTTPS GET | None (public API) |
@@ -83,3 +84,5 @@ If you discover a security issue, please email the project maintainer or open a 
 | v2.1.0 | Added SSL verification, input validation, response size limits, User-Agent identity headers |
 | v2.0.2 | Removed all external paid service references |
 | v2.0.0 | Replaced paid MCP with self-hosted local server |
+
+Explicit statement refresh stores financial observations in mcp-server/statements.db. Keep this file private. It persists until removed and is ignored by Git.

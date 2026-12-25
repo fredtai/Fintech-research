@@ -16,7 +16,7 @@
 
 **[Download ZIP](https://github.com/fredtai/fintech-equity-research/releases/latest)　 · 　[Research handbook](docs/README.md)　 · 　[MCP tools](docs/tools.md)**
 
-[デモをダウンロード（中国語）](https://github.com/fredtai/fintech-equity-research/releases/latest/download/research-demo.html) · [ルーティング評価](docs/evaluation.zh-CN.md)
+[デモをダウンロード（中国語）](https://github.com/fredtai/fintech-equity-research/releases/latest/download/research-demo.html) · [ルーティング評価](docs/evaluation.zh-CN.md) · [v3.6 · DDM / MAE / SQLite](docs/history.md)
 
 ## 利ざやの大きい銀行ほど、高い PBR が正当化されるのか。
 
@@ -54,7 +54,7 @@ python -m pip install -r requirements.txt
 
 ## データと制約
 
-19 個の MCP ツールが調査計画、財務、開示、マクロ、同業比較、監視を支援します。FRED CSV と銘柄別ニュースはキーなしで利用できます。SEC はアクセスを制限することがあります。代替索引だけで原文の確認はできません。業種判定には出典が必要です。データの利用条件はコードのライセンスとは別です。
+21 個の MCP ツールが調査計画、財務、開示、マクロ、同業比較、監視を支援します。FRED CSV と銘柄別ニュースはキーなしで利用できます。SEC はアクセスを制限することがあります。代替索引だけで原文の確認はできません。業種判定には出典が必要です。データの利用条件はコードのライセンスとは別です。
 
 [Data sources](docs/data-sources.md) · [Live checks](https://github.com/fredtai/fintech-equity-research/actions/workflows/live.yml) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 

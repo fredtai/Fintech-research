@@ -11,7 +11,9 @@ All tools are exposed through the local MCP server (`mcp-server/server.py`) and 
 | `plan_research` | [Intent rules](../config/intents.json) | Local | ✓ | 3000 chars | — |
 | `get_annual_financials` | Yahoo Finance | Single source | ✓ | 5 FY | — |
 | `resolve_industry` | [Crosswalk](industries/catalog.md) | Local | ✓ | — | — |
-| `peer_universe` | [Issuer map](../config/securities.csv) | Local | ✓ | 24 listings | — |
+| `statement_versions` | [Local SQLite](history.md) | Yahoo on refresh | ✓ | 100 versions | persistent |
+| `valuation_backtest` | [Archived inputs](history.md) | Local | ✓ | 100 | — |
+| `peer_universe` | [Issuer map](../config/securities.csv) | Local | ✓ | 36 listings | — |
 | `benchmark_history` | Yahoo Finance | Annual | US / CN auto | 5 FY | — |
 | `industry_benchmark` | [Peer inputs](industries/README.md) | Local | ✓ | 200 | — |
 | `industry_valuation` | [Models](industries/README.md) | Local | ✓ | — | — |
@@ -24,7 +26,7 @@ All tools are exposed through the local MCP server (`mcp-server/server.py`) and 
 | `get_news_signals` | NewsAPI + RSS | Free tier | Yes | 100/day (NewsAPI) | — |
 | `fiscal_calendar` | Local JSON | Self-maintained | Yes | N/A | Static |
 | `batch_ticker_info` | yfinance | Public data | Yes | Max 10/tick | 24h |
-| `cross_check_financials` | SEC / Apple / Eastmoney vs Yahoo | Annual | — | — | — |
+| `cross_check_financials` | SEC / Apple / Microsoft / Eastmoney vs Yahoo | Annual | — | — | — |
 | `get_service_metrics` | MCP process | — | — | — | — |
 | `get_ah_spread` | yfinance | Public data | Yes | Max 10/tick | 1h |
 

@@ -9,7 +9,9 @@
 | `plan_research` | [Intent rules](../config/intents.json) | Local | ✓ | 3000 chars | — |
 | `get_annual_financials` | Yahoo Finance | Single source | ✓ | 5 FY | — |
 | `resolve_industry` | [Crosswalk](industries/catalog.md) | Local | ✓ | — | — |
-| `peer_universe` | [Issuer map](../config/securities.csv) | Local | ✓ | 24 listings | — |
+| `statement_versions` | [Local SQLite](history.md) | Yahoo on refresh | ✓ | 100 versions | persistent |
+| `valuation_backtest` | [Archived inputs](history.md) | Local | ✓ | 100 | — |
+| `peer_universe` | [Issuer map](../config/securities.csv) | Local | ✓ | 36 listings | — |
 | `benchmark_history` | Yahoo Finance | Annual | US / CN auto | 5 FY | — |
 | `industry_benchmark` | [Peer inputs](industries/README.md) | Local | ✓ | 200 | — |
 | `industry_valuation` | [Models](industries/README.md) | Local | ✓ | — | — |
@@ -22,7 +24,7 @@
 | `get_news_signals` | NewsAPI + RSS | 免費額度 | 是 | 100 次/天（NewsAPI） | — |
 | `fiscal_calendar` | 本地 JSON | 自行維護 | 是 | 不適用 | 靜態 |
 | `batch_ticker_info` | yfinance | 公開數據 | 是 | 每次最多 10 檔 | 24h |
-| `cross_check_financials` | SEC / Apple / Eastmoney vs Yahoo | Annual | — | — | — |
+| `cross_check_financials` | SEC / Apple / Microsoft / Eastmoney vs Yahoo | Annual | — | — | — |
 | `get_service_metrics` | MCP process | — | — | — | — |
 | `get_ah_spread` | yfinance | 公開數據 | 是 | 每次最多 10 檔 | 1h |
 
