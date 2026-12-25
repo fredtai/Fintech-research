@@ -13,6 +13,7 @@ from pathlib import Path
 DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, DIR)
 
+import supplements
 from metrics import measure, snapshot
 from statement_check import check_statement
 from data_cache import Cache
@@ -43,7 +44,7 @@ _TICKER_RE = re.compile(r"^[A-Za-z0-9.\-]{1,20}$")
 _STOCK_CODE_RE = re.compile(r"^\d{1,6}$")
 _ALLOWED_PERIODS = {"1d", "5d", "1mo", "3mo", "6mo", "1y", "2y", "5y", "10y", "ytd", "max"}
 _ALLOWED_INTERVALS = {"1d", "5d", "1wk", "1mo", "3mo"}
-_ALLOWED_SOURCES = {"newsapi", "rss"}
+_ALLOWED_SOURCES = {"newsapi", "rss", "yahoo"}
 _READONLY_SQL = re.compile(r"^\s*(select|with|explain|pragma)\b", re.IGNORECASE)
 _FORBIDDEN_SQL = re.compile(
     r"\b(insert|update|delete|drop|alter|create|replace|attach|detach|vacuum|reindex)\b",
@@ -113,10 +114,14 @@ def get_price_history(ticker: str, period: str = "1y", interval: str = "1d") -> 
 
 
 @mcp.tool()
-def get_sec_filings(ticker: str, form_types: list = None, limit: int = 5) -> dict:
+def get_sec_filings(ticker: str, form_types: list = None, limit: int = 5, source: str = "edgar") -> dict:
     """Search SEC EDGAR filings. US equities only."""
     if not _valid_ticker(ticker):
         return {"error": "invalid ticker format"}
+    if source in ("yahoo", "submissions"):
+        return measure(source+"_filings", supplements.filings, ticker, form_types, _clamp_limit(limit), source)
+    if source != "edgar":
+        return {"error": "Expected edgar, submissions or yahoo"}
     return measure("search_filings", search_filings, ticker, form_types, _clamp_limit(limit))
 
 
@@ -201,6 +206,14 @@ def cross_check_financials(ticker: str) -> dict:
     if not _valid_ticker(ticker):
         return {"error": "invalid ticker format"}
     return measure("financials", check_statement, ticker.upper())
+
+
+@mcp.tool()
+def get_annual_financials(ticker: str) -> dict:
+    """Yahoo annual financial statements, single source, unverified by SEC."""
+    if not _valid_ticker(ticker):
+        return {"error": "invalid ticker format"}
+    return measure("annual_financials", supplements.financials, ticker)
 
 
 if __name__ == "__main__":

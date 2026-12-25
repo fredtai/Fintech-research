@@ -70,6 +70,7 @@ class Transport(unittest.IsolatedAsyncioTestCase):
                         "batch_ticker_info",
                         "get_ah_spread",
                         "get_service_metrics",
+                        "get_annual_financials",
                         "cross_check_financials",
                     },
                 )
@@ -157,6 +158,7 @@ class Tools(unittest.TestCase):
             self.assertEqual(server.batch_ticker_info(["AAPL"] * 12)["count"], 10)
             lookup.assert_called_once_with("AAPL")
 
+    @patch.dict(os.environ,FRED_API_KEY="test")
     def test_fred(self):
         body = '{"observations":[{"date":"2025-01-01","value":"."},{"date":"2025-01-02","value":"4.2"}]}'
         with patch.object(fred_client._session, "get", return_value=stream(body)):

@@ -100,10 +100,10 @@ probe(
     lambda x: bool(x["articles"]),
 )
 probe(
-    "FRED",
+    "FRED-api" if os.getenv("FRED_API_KEY") else "FRED-csv",
     lambda: server.get_macro_data("DGS10"),
     lambda x: bool(x["data"]),
-    bool(os.getenv("FRED_API_KEY")),
+
 )
 probe(
     "NewsAPI",
@@ -111,6 +111,12 @@ probe(
     lambda x: bool(x["articles"]),
     bool(os.getenv("NEWS_API_KEY")),
 )
+for source in ("submissions", "yahoo"):
+    probe(source + "-filings", lambda: server.get_sec_filings("AAPL", ["10-K","10-Q","8-K"], 3, source),
+          lambda x: bool(x["filings"]))
+probe("Yahoo-RSS", lambda: server.get_news_signals("AAPL","yahoo",2), lambda x: bool(x["articles"]))
+probe("Yahoo-statements", lambda: server.get_annual_financials("AAPL"),
+      lambda x: any({"revenue","assets","cfo"} <= set(r) for r in x["annual"]))
 for row in rows:
     level = (
         "notice"
