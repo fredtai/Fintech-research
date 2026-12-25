@@ -1,4 +1,5 @@
 """HKEXnews issuer lookup and disclosure search on the official search host."""
+
 from datetime import date, timedelta
 from html import unescape
 import json
@@ -11,8 +12,12 @@ from bs4 import BeautifulSoup
 
 _BASE = "https://www1.hkexnews.hk"
 _session = requests.Session()
-_session.headers.update({"User-Agent": "FintechResearch/3 https://github.com/fredtai/fintech-equity-research",
-                         "Referer": _BASE + "/search/titlesearch.xhtml?lang=en"})
+_session.headers.update(
+    {
+        "User-Agent": "FintechResearch/3 https://github.com/fredtai/fintech-equity-research",
+        "Referer": _BASE + "/search/titlesearch.xhtml?lang=en",
+    }
+)
 
 
 def _get(path, params):
@@ -35,18 +40,42 @@ def search_disclosures(stock_code, category="announcements", since=None, limit=5
     today = date.today()
     try:
         start = date.fromisoformat(since) if since else today - timedelta(days=30)
-        raw = _get("/search/prefix.do", {"callback": "callback", "lang": "EN",
-                   "type": "A", "name": code, "market": "SEHK"})
-        payload = json.loads(raw[raw.index("{"):raw.rindex("}")+1])
-        issuer = next(item for item in payload["stockInfo"]
-                      if str(item["code"]).zfill(5) == code)
+        raw = _get(
+            "/search/prefix.do",
+            {
+                "callback": "callback",
+                "lang": "EN",
+                "type": "A",
+                "name": code,
+                "market": "SEHK",
+            },
+        )
+        payload = json.loads(raw[raw.index("{") : raw.rindex("}") + 1])
+        issuer = next(
+            item for item in payload["stockInfo"] if str(item["code"]).zfill(5) == code
+        )
         time.sleep(2)
-        response = json.loads(_get("/search/titleSearchServlet.do", {
-            "sortDir": "0", "sortByOptions": "DateTime", "category": "0",
-            "market": "SEHK", "stockId": issuer["stockId"], "documentType": "-1",
-            "fromDate": start.strftime("%Y%m%d"), "toDate": today.strftime("%Y%m%d"),
-            "title": "", "searchType": "0", "language": "EN", "t1code": "-1",
-            "t2code": "-2", "rowRange": "25"}))
+        response = json.loads(
+            _get(
+                "/search/titleSearchServlet.do",
+                {
+                    "sortDir": "0",
+                    "sortByOptions": "DateTime",
+                    "category": "0",
+                    "market": "SEHK",
+                    "stockId": issuer["stockId"],
+                    "documentType": "-1",
+                    "fromDate": start.strftime("%Y%m%d"),
+                    "toDate": today.strftime("%Y%m%d"),
+                    "title": "",
+                    "searchType": "0",
+                    "language": "EN",
+                    "t1code": "-1",
+                    "t2code": "-2",
+                    "rowRange": "25",
+                },
+            )
+        )
         rows = response["result"]
         if isinstance(rows, str):
             rows = json.loads(rows)
@@ -56,11 +85,22 @@ def search_disclosures(stock_code, category="announcements", since=None, limit=5
             if code not in [c.zfill(5) for c in codes]:
                 continue
             url = urljoin(_BASE, row["FILE_LINK"])
-            if urlsplit(url).netloc != "www1.hkexnews.hk" or urlsplit(url).scheme != "https":
+            if (
+                urlsplit(url).netloc != "www1.hkexnews.hk"
+                or urlsplit(url).scheme != "https"
+            ):
                 continue
-            announcements.append({"date": BeautifulSoup(row["DATE_TIME"], "html.parser").get_text(" ", strip=True),
-                                  "title": unescape(row["TITLE"]), "category": row.get("LONG_TEXT", category),
-                                  "pdf_url": url, "stock_code": stock_code})
+            announcements.append(
+                {
+                    "date": BeautifulSoup(row["DATE_TIME"], "html.parser").get_text(
+                        " ", strip=True
+                    ),
+                    "title": unescape(row["TITLE"]),
+                    "category": row.get("LONG_TEXT", category),
+                    "pdf_url": url,
+                    "stock_code": stock_code,
+                }
+            )
             if len(announcements) >= min(limit, 20):
                 break
         return {"announcements": announcements, "count": len(announcements)}

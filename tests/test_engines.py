@@ -93,3 +93,112 @@ class Repository(unittest.TestCase):
             *ROOT.glob("mcp-server/**/*.json"),
         ]:
             json.loads(path.read_text(), object_pairs_hook=unique)
+
+
+class ModelLimits(unittest.TestCase):
+    def test_recovery_vs_unsustainable_terminal(self):
+        value = valuation.dcf_value({"fcf": [-10, 20]}, 0.1, 0.02, 1, 0)
+        self.assertGreater(value["ev"], 0)
+        for sc in [
+            {"fcf": [-1, 0]},
+            {"fcf": [-1, -3]},
+            {"fcf": [float("nan")]},
+            {"fcf": [1], "annual_dilution": -1},
+            {"fcf": [1], "fade_years": -1},
+            {"revenue": [], "fcf_margin": []},
+        ]:
+            with self.assertRaises(ValueError):
+                valuation.dcf_value(sc, 0.1, 0.02, 1, 0)
+
+    def test_extreme_reverse_dcf(self):
+        for interim in [[], [150, 150], [float("inf")]]:
+            with self.assertRaises(ValueError):
+                valuation.reverse_dcf(10, 1, 0, 0.1, 0.02, interim, [0.2], 1)
+
+    def test_monte_carlo_guards(self):
+        for invalid in [
+            dict(n=0),
+            dict(years=0),
+            dict(growth_std=-1),
+            dict(margin_high=0.01),
+            dict(wacc_low=0.01),
+        ]:
+            with self.assertRaises(ValueError):
+                valuation.run_montecarlo(
+                    dict(valuation.DEMO["montecarlo"], **invalid), valuation.DEMO
+                )
+
+    def test_loss_making_company(self):
+        for income in [-10, 0]:
+            with redirect_stdout(io.StringIO()) as out:
+                report = forensic.generate_report(
+                    dict(forensic.DEMO_HEALTHY, net_income=income, cfo=-20)
+                )
+            self.assertEqual(report["signal"], "REVIEW")
+            self.assertIsNone(report["grade"])
+            self.assertNotIn("QUALITY: HIGH", out.getvalue())
+            with self.assertRaises(ValueError):
+                valuation.epv_value(income, 0.09)
+        with self.assertRaises(ValueError):
+            valuation.run_eva(dict(valuation.DEMO["eva"], nopat=-2), valuation.DEMO)
+        with self.assertRaises(ValueError):
+            valuation.run_pvgo({"earnings_ps": -1}, valuation.DEMO)
+
+    def test_sector_applicability(self):
+        for sector in ["bank", "insurance", "REIT", "technology"]:
+            with redirect_stdout(io.StringIO()):
+                result = forensic.generate_report(
+                    dict(forensic.DEMO_HEALTHY, industry=sector)
+                )
+            self.assertIsNone(result["grade"])
+        for sector in ["bank", "insurance"]:
+            with self.assertRaises(ValueError):
+                valuation.run(dict(valuation.DEMO, industry=sector))
+        self.assertEqual(valuation.epv_value(5, 0.1, "NI")["equity"], 50)
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(
+                forensic.generate_report(
+                    dict(forensic.DEMO_HEALTHY, industry="manufacturing")
+                )["grade"],
+                "A",
+            )
+
+    def test_no_mock_or_nonfinite_inputs(self):
+        for obj in [dict(mock=True), dict(cfo=float("inf"))]:
+            with redirect_stdout(io.StringIO()), self.assertRaises(ValueError):
+                forensic.generate_report(dict(forensic.DEMO_HEALTHY, **obj))
+        for obj in [dict(mock=True), dict(price=0), dict(price=float("nan"))]:
+            with self.assertRaises(ValueError):
+                valuation.run(dict(valuation.DEMO, **obj))
+
+    def test_no_automated_position_for_negative_equity(self):
+        with redirect_stdout(io.StringIO()) as out:
+            valuation.run(dict(valuation.DEMO, net_debt=200))
+        self.assertNotIn("Position Sizing", out.getvalue())
+        self.assertIn("withheld", out.getvalue())
+
+    def test_price_sensitivity_and_calibration(self):
+        for price in (10, 54, 57, 64, 70):
+            with redirect_stdout(io.StringIO()) as report:
+                valuation.run(
+                    dict(valuation.DEMO, price=price, montecarlo=None, reverse=None)
+                )
+            self.assertIn("PLAIN-LANGUAGE SUMMARY", report.getvalue())
+        self.assertEqual(valuation.calibrate(150, 40, 70), "Significantly Overvalued")
+        self.assertEqual(valuation.calibrate(10, 40, 70), "Significantly Undervalued")
+
+    def test_risk_bands(self):
+        self.assertEqual(forensic.interpret_z_score(2.5)["zone"], "GREY")
+        self.assertEqual(forensic.interpret_m_score(-2)["risk"], "MEDIUM")
+        self.assertEqual(forensic.earnings_quality(130, 100)[1]["quality"], "HIGH")
+        for data, expected in [
+            (dict(x4=0, x5=0.8, dsri=1.21), "C"),
+            (dict(dsri=1.21), "B"),
+        ]:
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(
+                    forensic.generate_report(dict(forensic.DEMO_HEALTHY, **data))[
+                        "grade"
+                    ],
+                    expected,
+                )

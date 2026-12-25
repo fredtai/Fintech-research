@@ -9,10 +9,10 @@ User intent: 财务造假 / 排雷 / 财报可信度 / Beneish / Altman / manipu
 ## Execution (MCP mode)
 
 ```bash
-python3 scripts/forensic.py --ticker <TICKER>
+python3 scripts/forensic.py --config financials.json --company <TICKER>
 ```
 
-Falls back to `--manual` with hand-entered financials when the data layer is unreachable. In **hosted mode**, extract the 8 Beneish inputs from the host's financial-statement tool (see `skills/_shared/data-access.md` field checklist) and run the same formulas — the math is 20 lines and documented in the script header.
+Use verified filings to populate the fields in `DEMO_HEALTHY` with actual issuer data, including cash flow and net income. Set `industry` explicitly. The original Z model assumes public manufacturing firms. Other industries and non-positive income return REVIEW without a composite grade. Do not substitute demonstration values for missing data. In **hosted mode**, extract the 8 Beneish inputs from the host's financial-statement tool (see `skills/_shared/data-access.md` field checklist) and run the same formulas — the math is 20 lines and documented in the script header.
 
 ## What It Outputs
 

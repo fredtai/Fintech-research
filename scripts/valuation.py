@@ -17,6 +17,7 @@ Third-Party Attribution: Adapted from rollingSirius/equity-research-skill
 Rewritten for zero-dependency constraint (pure Python stdlib).
 MIT License terms: https://opensource.org/licenses/MIT
 """
+import math
 import json, random, sys, argparse
 
 def d(msg): raise ValueError(f"[Config Error] {msg}")
@@ -29,18 +30,29 @@ def need(dic, key, ctx):
 # 1. Three-Scenario DCF
 # ============================================================
 
+def finite(*values):
+    if any(type(x) not in (int, float) or not math.isfinite(x) for x in values):
+        d("Expected finite numeric inputs")
+
+
 def scenario_fcfs(sc, g_term):
     name = sc.get('name', '?')
     if 'fcf' in sc:
         if not isinstance(sc['fcf'], list) or not sc['fcf']: d(f"Scenario {name}: fcf must be non-empty array")
         fcfs = list(sc['fcf']); rev = None
+        finite(*fcfs)
     else:
         rev_p, m = need(sc, 'revenue', f"Scenario {name}"), need(sc, 'fcf_margin', f"Scenario {name}")
+        if not rev_p or not isinstance(rev_p, list) or not isinstance(m, list):
+            d("Revenue and margins must be nonempty arrays")
+        finite(*rev_p, *m)
         if len(rev_p) != len(m): d(f"Scenario {name}: revenue({len(rev_p)}) vs fcf_margin({len(m)}) length mismatch")
         fcfs = [r * mm for r, mm in zip(rev_p, m)]
         rev = rev_p[-1]
     fade, g0 = sc.get('fade_years', 0), sc.get('fade_g_start', g_term)
-    mm_last = sc['fcf_margin'][-1] if 'fcf_margin' in sc else None
+    if type(fade) is not int or fade < 0: d("Invalid fade_years")
+    finite(g0, g_term)
+    mm_last = sc['fcf_margin'][-1] if rev is not None else None
     for k in range(fade):
         gr = g0 + (g_term - g0) * (k + 1) / fade
         if rev is not None:
@@ -50,16 +62,23 @@ def scenario_fcfs(sc, g_term):
     return fcfs, rev
 
 def dcf_value(sc, wacc, g, shares, net_debt):
+    finite(wacc, g, shares, net_debt, sc.get('annual_dilution', 0))
+    if wacc <= 0 or g <= -1 or sc.get('annual_dilution', 0) <= -1:
+        d("Invalid discount, growth or dilution rate")
     if wacc <= g: d(f"WACC({wacc}) must exceed terminal growth g({g})")
     if shares <= 0: d(f"Shares must be positive (shares={shares})")
     fcfs, _ = scenario_fcfs(sc, g)
+    finite(*fcfs)
+    if fcfs[-1] <= 0: d("Gordon terminal value requires positive sustainable FCF")
     n = len(fcfs)
     pv = sum(f / (1 + wacc) ** (i + 1) for i, f in enumerate(fcfs))
     tv = fcfs[-1] * (1 + g) / (wacc - g)
     ev = pv + tv / (1 + wacc) ** n
     explicit = len(sc.get('fcf', sc.get('revenue', [])))
     sh_end = shares * (1 + sc.get('annual_dilution', 0.0)) ** explicit
-    tv_share = (tv / (1 + wacc) ** n) / ev if ev else float('nan')
+    finite(ev, sh_end)
+    if sh_end <= 0 or ev <= 0: d("DCF requires positive terminal shares and enterprise value")
+    tv_share = (tv / (1 + wacc) ** n) / ev
     return {'ev': ev, 'equity': ev - net_debt, 'per_share': (ev - net_debt) / sh_end,
             'shares_end': sh_end, 'terminal_fcf': fcfs[-1],
             'exit_pfcf': tv / fcfs[-1] if fcfs[-1] else float('nan'),
@@ -70,12 +89,19 @@ def dcf_value(sc, wacc, g, shares, net_debt):
 # ============================================================
 
 def reverse_dcf(price, shares, net_debt, wacc, g, interim_fcf, steady_margins, base_revenue):
+    if not interim_fcf or not steady_margins: d("Reverse DCF requires a horizon and margins")
+    finite(price, shares, net_debt, wacc, g, *interim_fcf, *steady_margins)
+    if base_revenue is not None:
+        finite(base_revenue)
+        if base_revenue <= 0: d("Reverse DCF requires positive base revenue")
+    if price <= 0 or shares <= 0 or wacc <= 0 or g <= -1: d("Invalid reverse DCF inputs")
     if wacc <= g: d(f"Reverse DCF: WACC({wacc}) must exceed g({g})")
     ev = price * shares + net_debt
     n = len(interim_fcf)
     pv_interim = sum(f / (1 + wacc) ** (i + 1) for i, f in enumerate(interim_fcf))
     tv_needed = (ev - pv_interim) * (1 + wacc) ** n
     fcf_req = tv_needed * (wacc - g)
+    if fcf_req <= 0: d("No positive terminal FCF implied by the price")
     rows = []
     for m in steady_margins:
         if m <= 0: d(f"Reverse DCF: steady_margin must be positive ({m})")
@@ -89,6 +115,8 @@ def reverse_dcf(price, shares, net_debt, wacc, g, interim_fcf, steady_margins, b
 # ============================================================
 
 def epv_value(e, coc, basis='NOPAT', net_debt=0.0, excess_cash=0.0):
+    finite(e, coc, net_debt, excess_cash)
+    if e <= 0: d("EPV requires positive normalized earnings")
     if coc <= 0: d("EPV: coc must be positive")
     ev = e / coc
     if basis.upper() == 'NOPAT':
@@ -112,6 +140,7 @@ def run_epv(c):
     e, coc = need(c, 'normalized_earnings', 'epv'), need(c, 'coc', 'epv')
     nd, xc = c.get('net_debt', 0.0), c.get('excess_cash', 0.0)
     sh, av, price = need(c, 'shares', 'epv'), c.get('asset_value'), c.get('price')
+    if sh <= 0: d("EPV requires positive shares")
     print(f"\n=== Earnings Power Value (EPV) === Basis {basis} | Normalized Earnings {e} | Cost of Capital {coc:.1%}")
     if basis.upper() != 'NOPAT':
         print("  [Note] Falling back to net income basis (coc treated as equity cost)")
@@ -152,6 +181,7 @@ def run_eva(c, top):
     growth = c.get('nopat_growth', 0.0)
     rr, roiic = c.get('reinvestment_rate'), c.get('roiic')
     if wacc is None or wacc <= 0: d("eva: valid wacc required")
+    if nopat <= 0: d("EVA fade requires positive normalized NOPAT")
     if ic <= 0: d("eva: invested_capital must be positive")
     roic = nopat / ic
     spread0 = roic - wacc
@@ -184,7 +214,7 @@ def run_pvgo(c, top):
     r = c.get('r', top.get('wacc'))
     price = c.get('price', top.get('price'))
     if r is None or r <= 0: d("pvgo: valid discount rate r required")
-    if not price: d("pvgo: price required")
+    if not price or price < 0 or e <= 0: d("PVGO requires positive price and EPS")
     zg = e / r
     pvgo = price - zg
     pct = pvgo / price
@@ -209,13 +239,18 @@ def run_montecarlo(c, top):
     g = c.get('terminal_g', top.get('terminal_g', 0.03))
     fade = c.get('fade_years', 5)
     shares, nd, price = top.get('shares'), top.get('net_debt', 0.0), top.get('price')
-    if not shares: d("montecarlo: top-level shares required")
+    finite(shares, nd, gm, gs, rev0, ml, mm, mh, wl, wh, g)
+    if any(type(v) is not int for v in (n, years, fade)) or n < 1 or years < 1 or fade < 0:
+        d("Invalid Monte Carlo sample count or horizon")
+    if shares <= 0 or rev0 <= 0 or gs < 0 or gm - 3 * gs <= -1:
+        d("Invalid Monte Carlo capital or growth assumptions")
+    if not 0 < ml <= mm <= mh or not max(0, g) < wl <= wh or g <= -1:
+        d("Check positive margin ordering and WACC range above terminal growth")
     vals = []
     for _ in range(n):
         gr = max(min(rng.gauss(gm, gs), gm + 3 * gs), gm - 3 * gs)
         mg = rng.triangular(ml, mh, mm)
         wc = rng.uniform(wl, wh)
-        if wc <= g: wc = g + 0.005
         rev, fcfs = rev0, []
         for _t in range(years):
             rev *= (1 + gr); fcfs.append(rev * mg)
@@ -359,10 +394,20 @@ def human_summary(results, cfg):
 # ============================================================
 
 def run(cfg):
+    if cfg.get('mock'): d("Synthetic input is not eligible for valuation")
+    industry = str(cfg.get('industry', '')).strip().casefold()
+    if industry in ('bank', 'banking', 'insurance', 'insurer', 'financials', 'financial services'):
+        if any(cfg.get(k) for k in ('scenarios', 'reverse', 'eva', 'montecarlo')) or (
+                cfg.get('epv') and cfg['epv'].get('earnings_basis', 'NOPAT').upper() == 'NOPAT'):
+            d("Use an equity-based model for financial institutions")
     shares = need(cfg, 'shares', 'top')
     nd = cfg.get('net_debt', 0.0)
     wacc, g = need(cfg, 'wacc', 'top'), need(cfg, 'terminal_g', 'top')
     price = cfg.get('price')
+    finite(shares, wacc, g, nd)
+    if price is not None:
+        finite(price)
+        if price <= 0: d("price must be positive")
     if shares <= 0: d('shares must be positive')
     if not (0 < wacc < 0.5): d(f'wacc={wacc} out of range (0, 0.5)')
 
@@ -375,7 +420,7 @@ def run(cfg):
     weighted_run = any('prob' in sc for sc in scenarios)
     if weighted_run:
         weights = [need(sc, 'prob', 'scenario') for sc in scenarios]
-        if not all(isinstance(p, (int, float)) and 0 <= p <= 1 for p in weights) or abs(sum(weights) - 1) > 1e-6:
+        if not all(type(p) in (int, float) and 0 <= p <= 1 for p in weights) or abs(sum(weights) - 1) > 1e-6:
             d("Scenario probabilities must be in [0, 1] and sum to 1")
     weighted, results = 0.0, {}
     if cfg.get('scenarios'):
@@ -413,7 +458,9 @@ def run(cfg):
     if cfg.get('epv'): run_epv(cfg['epv'])
     if cfg.get('eva'): run_eva(cfg['eva'], cfg)
     if cfg.get('montecarlo'): run_montecarlo(cfg['montecarlo'], cfg)
-    if weighted_run:
+    if any(r['equity'] <= 0 for r in results.values()):
+        print("[WARNING] Non-positive equity scenario. Automated position and summary withheld.")
+    elif weighted_run:
         run_position(results, cfg)
         human_summary(results, cfg)
 

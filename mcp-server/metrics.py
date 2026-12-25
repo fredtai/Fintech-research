@@ -1,4 +1,5 @@
 """Bounded process-local metrics. Labels are fixed by code, never user input."""
+
 from collections import Counter, defaultdict, deque
 from math import ceil
 from threading import Lock
@@ -22,7 +23,11 @@ def measure(name, fetch, *args, **kwargs):
     failed = True
     try:
         result = fetch(*args, **kwargs)
-        failed = bool(result.get("error") or result.get("mock") or result.get("status") == "mismatch")
+        failed = bool(
+            result.get("error")
+            or result.get("mock")
+            or result.get("status") == "mismatch"
+        )
         return result
     finally:
         elapsed = (perf_counter() - start) * 1000
@@ -33,13 +38,21 @@ def measure(name, fetch, *args, **kwargs):
 
 def snapshot():
     with _lock:
-        cache = {name: {"hits": c["hits"], "misses": c["misses"],
-                        "hit_rate": c["hits"] / (c["hits"] + c["misses"])}
-                 for name, c in _cache.items()}
+        cache = {
+            name: {
+                "hits": c["hits"],
+                "misses": c["misses"],
+                "hit_rate": c["hits"] / (c["hits"] + c["misses"]),
+            }
+            for name, c in _cache.items()
+        }
         api = {}
         for name, values in _latencies.items():
             data = sorted(values)
-            api[name] = {"samples": len(data), "errors_total": _errors[name],
-                         "mean_ms": round(sum(data)/len(data), 3),
-                         "p95_ms": round(data[ceil(.95*len(data))-1], 3)}
+            api[name] = {
+                "samples": len(data),
+                "errors_total": _errors[name],
+                "mean_ms": round(sum(data) / len(data), 3),
+                "p95_ms": round(data[ceil(0.95 * len(data)) - 1], 3),
+            }
         return {"cache": cache, "api": api}

@@ -1,5 +1,6 @@
 # 工程审查与交付基线
 
+本文件记录 v3.2.0 基线，后续验证和更新见 [v3.3.0 数据可信度和性能验证](reliability.zh-CN.md)。
 本轮从 GitHub 主分支 `60e771d` 开始，运行时修复见 `f9aa150`，自动化检查见 `71c187f`。首次 [GitHub Actions 运行](https://github.com/fredtai/fintech-equity-research/actions/runs/51549493994) 已在 Python 3.11 和 3.12 通过，并生成归档。原版本没有随仓库提交的自动化测试或 Actions 工作流。
 
 ## 从问题到研究报告

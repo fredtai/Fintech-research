@@ -15,6 +15,8 @@
 | `get_news_signals` | NewsAPI + RSS | 免費額度 | 是 | 100 次/天（NewsAPI） | — |
 | `fiscal_calendar` | 本地 JSON | 自行維護 | 是 | 不適用 | 靜態 |
 | `batch_ticker_info` | yfinance | 公開數據 | 是 | 每次最多 10 檔 | 24h |
+| `cross_check_financials` | SEC Company Facts + Yahoo | 10-K | — | — | — |
+| `get_service_metrics` | MCP process | — | — | — | — |
 | `get_ah_spread` | yfinance | 公開數據 | 是 | 每次最多 10 檔 | 1h |
 
 ## 工具詳情
@@ -78,3 +80,10 @@
 - `h_ticker="2318.HK"`
 - 最近共同交易日的收盤價、每港元兌人民幣匯率及日期。 `spread_pct = (a_price_cny / (h_price * cny_per_hkd) - 1) * 100`
 - **港股支援**：是——南向通資金流分析的核心功能
+
+### cross_check_financials / get_service_metrics
+
+核對已映射美股最新 10-K 總資產與股東權益，單位為美元。執行指標包括行程內快取命中率、資料來源耗時及累計錯誤數。
+
+- `cross_check_financials("AAPL")` → `matched`, `mismatch`, `unavailable`
+- `get_service_metrics()` → `cache.hit_rate`, `api.mean_ms`, `api.p95_ms`, `api.errors_total`

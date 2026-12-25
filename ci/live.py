@@ -1,4 +1,5 @@
 """Small read-only probes. No keys, raw responses or exception messages in output."""
+
 import math
 import os
 import sys
@@ -21,49 +22,110 @@ def probe(name, fetch, validate, enabled=True):
         try:
             data = fetch()
             if isinstance(data, dict) and (data.get("mock") or data.get("error")):
-                status = "invalid-response-" + str(data.get("error", "mock"))[:70]
+                status = "invalid-response"
+                if name == "SEC-filings" and data.get("error") == "SEC HTTP 403":
+                    status = "HTTP-403"
             else:
-                status = "ok" if validate(data) else ("mismatch" if isinstance(data, dict) and data.get("status") == "mismatch" else "empty-or-invalid")
+                status = (
+                    "ok"
+                    if validate(data)
+                    else (
+                        "mismatch"
+                        if isinstance(data, dict) and data.get("status") == "mismatch"
+                        else "empty-or-invalid"
+                    )
+                )
         except Exception as exc:
             status = type(exc).__name__
             if getattr(exc, "response", None) is not None:
                 status += f"-{exc.response.status_code}"
-    rows.append(f"{name}={status} ({(time.perf_counter()-started)*1000:.0f}ms)")
+    rows.append(f"{name}={status} ({(time.perf_counter() - started) * 1000:.0f}ms)")
     return data if status == "ok" else None
 
 
-probe("Yahoo-OHLC", lambda: server.get_price_history("AAPL", "1mo"),
-      lambda x: bool(x["data"]) and 0 < x["data"][-1]["close"] < math.inf)
-sec = probe("SEC-XBRL", lambda: sec_balance("AAPL"), lambda x: x["values"]["Assets"] > 0)
+probe(
+    "Yahoo-OHLC",
+    lambda: server.get_price_history("AAPL", "1mo"),
+    lambda x: bool(x["data"]) and 0 < x["data"][-1]["close"] < math.inf,
+)
+sec = probe(
+    "SEC-XBRL", lambda: sec_balance("AAPL"), lambda x: x["values"]["Assets"] > 0
+)
 company = yf.Ticker("AAPL")
 annual = probe("Yahoo-annual", lambda: company.balance_sheet, lambda x: not x.empty)
 if annual is not None:
-    info = probe("Yahoo-currency", lambda: company.info, lambda x: bool(x.get("financialCurrency")))
+    info = probe(
+        "Yahoo-currency",
+        lambda: company.info,
+        lambda x: bool(x.get("financialCurrency")),
+    )
     currency = info.get("financialCurrency") if info else None
     # Apple FY2024 Form 10-K, consolidated balance sheets in millions of USD.
     # https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm
-    historical = {"date": "2024-09-28", "filed": "2024-11-01", "accession": "0000320193-24-000123",
-                  "values": {"Assets": 364980000000, "StockholdersEquity": 56950000000}}
+    historical = {
+        "date": "2024-09-28",
+        "filed": "2024-11-01",
+        "accession": "0000320193-24-000123",
+        "values": {"Assets": 364980000000, "StockholdersEquity": 56950000000},
+    }
     historical_frame = annual.loc[:, annual.columns.strftime("%Y-%m") == "2024-09"]
-    probe("AAPL-2024-10K", lambda: reconcile(historical, historical_frame, currency, "AAPL"),
-          lambda x: x["status"] == "matched")
+    probe(
+        "AAPL-2024-10K",
+        lambda: reconcile(historical, historical_frame, currency, "AAPL"),
+        lambda x: x["status"] == "matched",
+    )
 if sec and annual is not None:
-    result = probe("AAPL-USD", lambda: reconcile(sec, annual, currency, "AAPL"),
-                   lambda x: x["status"] == "matched")
+    result = probe(
+        "AAPL-USD",
+        lambda: reconcile(sec, annual, currency, "AAPL"),
+        lambda x: x["status"] == "matched",
+    )
     if result:
-        rows.append(f'Assets+Equity={result["status"]} {result["date"]} {result["accession"]}')
-probe("SEC-filings", lambda: server.get_sec_filings("AAPL", ["10-K"], 1),
-      lambda x: bool(x["filings"] and x["filings"][0]["url"]))
-probe("HKEX", lambda: server.get_hkex_disclosures("0700", limit=1),
-      lambda x: bool(x["announcements"] and x["announcements"][0]["title"]))
-probe("RSS", lambda: server.get_news_signals("the", "rss", 1), lambda x: bool(x["articles"]))
-probe("FRED", lambda: server.get_macro_data("DGS10"), lambda x: bool(x["data"]), bool(os.getenv("FRED_API_KEY")))
-probe("NewsAPI", lambda: server.get_news_signals("Apple", limit=1),
-      lambda x: bool(x["articles"]), bool(os.getenv("NEWS_API_KEY")))
+        rows.append(
+            f"Assets+Equity={result['status']} {result['date']} {result['accession']}"
+        )
+probe(
+    "SEC-filings",
+    lambda: server.get_sec_filings("AAPL", ["10-K"], 1),
+    lambda x: bool(x["filings"] and x["filings"][0]["url"]),
+)
+probe(
+    "HKEX",
+    lambda: server.get_hkex_disclosures("0700", limit=1),
+    lambda x: bool(x["announcements"] and x["announcements"][0]["title"]),
+)
+probe(
+    "RSS",
+    lambda: server.get_news_signals("the", "rss", 1),
+    lambda x: bool(x["articles"]),
+)
+probe(
+    "FRED",
+    lambda: server.get_macro_data("DGS10"),
+    lambda x: bool(x["data"]),
+    bool(os.getenv("FRED_API_KEY")),
+)
+probe(
+    "NewsAPI",
+    lambda: server.get_news_signals("Apple", limit=1),
+    lambda x: bool(x["articles"]),
+    bool(os.getenv("NEWS_API_KEY")),
+)
 for row in rows:
-    level = "notice" if any(flag in row for flag in ("=ok ", "=no-key ", "=matched ")) else "warning"
-    print(f"::{level}::" + row.replace("%", "%25").replace("\n", "%0A").replace("\r", "%0D"))
+    level = (
+        "notice"
+        if any(flag in row for flag in ("=ok ", "=no-key ", "=matched "))
+        else "warning"
+    )
+    print(
+        f"::{level}::"
+        + row.replace("%", "%25").replace("\n", "%0A").replace("\r", "%0D")
+    )
 with open(os.environ.get("GITHUB_STEP_SUMMARY", os.devnull), "a") as summary:
     print("\n".join(f"- {row}" for row in rows), file=summary)
-if any("=mismatch " in r for r in rows) or not any("=ok " in r for r in rows):
+# A provider outage is distinct from conflicting statements. A partial run
+# emits warnings even if the primary data and historical control both pass.
+required = {"Yahoo-OHLC", "Yahoo-annual", "AAPL-2024-10K", "HKEX", "RSS"}
+passed = {r.split("=")[0] for r in rows if "=ok " in r}
+if any("=mismatch " in r for r in rows) or not required.issubset(passed):
     sys.exit(1)

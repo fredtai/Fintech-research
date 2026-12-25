@@ -18,6 +18,7 @@ import os
 import re
 import requests
 import json
+from urllib.parse import urlsplit
 
 # Security: Predefined allowed domains
 _SEC_DOMAIN = "www.sec.gov"
@@ -146,35 +147,34 @@ def search_filings(ticker, form_types=None, limit=5):
             for chunk in resp.iter_content(chunk_size=8192):
                 content += chunk
                 if len(content) > _MAX_RESPONSE_SIZE:
-                    break
+                    return {"filings": [], "count": 0, "error": "SEC response too large"}
 
             if resp.status_code != 200:
                 return {"filings": [], "count": 0, "error": f"SEC HTTP {resp.status_code}"}
-            if resp.status_code == 200:
-                import xml.etree.ElementTree as ET
+            import xml.etree.ElementTree as ET
 
-                try:
-                    root = ET.fromstring(content)
-                    ns = {"atom": "http://www.w3.org/2005/Atom"}
-                    for entry in root.findall("atom:entry", ns)[:limit]:
-                        title = entry.findtext("atom:title", "", ns)
-                        updated = entry.findtext("atom:updated", "", ns)
-                        link_el = entry.find("atom:link", ns)
-                        href = link_el.get("href", "") if link_el is not None else ""
-                        # Validate URL is within sec.gov
-                        if href and _SEC_DOMAIN not in href:
-                            href = ""
-                        results.append(
-                            {
-                                "accession_number": "",
-                                "form_type": ft,
-                                "filing_date": updated[:10],
-                                "description": title,
-                                "url": href,
-                            }
-                        )
-                except ET.ParseError:
-                    continue
+            try:
+                root = ET.fromstring(content)
+                ns = {"atom": "http://www.w3.org/2005/Atom"}
+                for entry in root.findall("atom:entry", ns)[:limit]:
+                    title = entry.findtext("atom:title", "", ns)
+                    updated = entry.findtext("atom:updated", "", ns)
+                    link_el = entry.find("atom:link", ns)
+                    href = link_el.get("href", "") if link_el is not None else ""
+                    # Validate URL is within sec.gov
+                    if href and (urlsplit(href).scheme != "https" or urlsplit(href).netloc != _SEC_DOMAIN):
+                        href = ""
+                    results.append(
+                        {
+                            "accession_number": "",
+                            "form_type": ft,
+                            "filing_date": updated[:10],
+                            "description": title,
+                            "url": href,
+                        }
+                    )
+            except ET.ParseError:
+                return {"filings": [], "count": 0, "error": "Invalid SEC feed"}
 
         results.sort(key=lambda item: item["filing_date"], reverse=True)
         return {"filings": results[:limit], "count": len(results[:limit])}

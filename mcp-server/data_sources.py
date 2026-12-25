@@ -51,7 +51,7 @@ class UnifiedDataSource:
             return {"ticker": ticker, "error": "Fundamentals unavailable"}
 
     def get_price_history(self, ticker, period="1y", interval="1d"):
-        cache_key = f"price:{ticker}:{period}:{interval}"
+        cache_key = f"price-v2:{ticker}:{period}:{interval}"
         cached = self.cache.get(cache_key)
         if cache_hit("prices", cached):
             return cached

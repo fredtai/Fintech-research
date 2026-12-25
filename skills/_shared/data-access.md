@@ -14,6 +14,7 @@ Every skill fetches the **same fields** through whichever data layer the host pr
 | Current price, market cap | `get_ticker_info` | host quote/fundamentals tool |
 | Price history (momentum) | `get_price_history` | host K-line/history tool |
 | Financial statements (multi-year) | Extract from issuer filings via SEC/HKEX links. `get_ticker_info` provides a snapshot only. | host financial-statement tool |
+| US annual balance sheet control | `cross_check_financials(ticker)` compares USD assets and equity for mapped 10-K issuers. Report both dates and accession. Only `matched` passes. Investigate `mismatch` before using either figure. Label `unavailable` explicitly. | compare issuer filing and independent feed |
 | US filings | `get_sec_filings` | host filings/EDGAR tool |
 | HK announcements | `get_hkex_disclosures` | host announcements tool |
 | Macro series (rates, CPI) | `get_macro_data` | host macro tool |
