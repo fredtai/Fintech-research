@@ -8,7 +8,13 @@ from statistics import mean
 from scripts.industry import number, sector_value
 
 
-def versions(path, ticker, report=None):
+def versions(path, ticker, report=None, as_of=None):
+    cutoff = None
+    if as_of is not None:
+        when = datetime.fromisoformat(as_of)
+        if not when.tzinfo or report is not None:
+            raise ValueError("Use an offset-aware cutoff without refresh")
+        cutoff = when.astimezone(timezone.utc).isoformat()
     with closing(sqlite3.connect(path, timeout=5)) as db, db:
         db.execute("""CREATE TABLE IF NOT EXISTS observations(
             id INTEGER PRIMARY KEY, ticker TEXT, period TEXT, provider TEXT,
@@ -52,8 +58,8 @@ def versions(path, ticker, report=None):
                         (*key, datetime.now(timezone.utc).isoformat(), payload),
                     )
         rows = db.execute(
-            "SELECT id,period,provider,observed,payload FROM observations WHERE ticker=? ORDER BY id DESC LIMIT 101",
-            (ticker,),
+            "SELECT id,period,provider,observed,payload FROM observations WHERE ticker=? AND (? IS NULL OR observed<=?) ORDER BY id DESC LIMIT 101",
+            (ticker, cutoff, cutoff),
         ).fetchall()
         out = []
         previous = {}

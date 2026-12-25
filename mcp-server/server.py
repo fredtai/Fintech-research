@@ -15,6 +15,7 @@ sys.path.insert(0, DIR)
 sys.path.insert(1, str(Path(DIR).parent))
 
 from scripts.planner import plan
+from scripts.workflow import compare_models, execute
 from scripts.universe import universe, history
 from scripts.industry import benchmark, sector_value, resolve
 
@@ -228,15 +229,31 @@ def get_annual_financials(ticker: str) -> dict:
 
 
 @mcp.tool()
-def statement_versions(ticker: str, refresh: bool=False) -> dict:
+def statement_versions(ticker: str, refresh: bool=False, as_of: str | None=None) -> dict:
     """Read latest 100 local annual observations. Explicit refresh archives Yahoo changes, not confirmed restatements."""
-    if not _valid_ticker(ticker):
-        return {"error":"Invalid ticker"}
+    if not _valid_ticker(ticker) or (refresh and as_of is not None):
+        return {"error":"Invalid ticker or historical refresh"}
     ticker=ticker.upper().replace(".SH",".SS")
     try:
-        return versions(Path(DIR)/"statements.db",ticker,get_annual_financials(ticker) if refresh else None)
+        return versions(Path(DIR)/"statements.db",ticker,get_annual_financials(ticker) if refresh else None,as_of)
     except (ValueError,KeyError,TypeError):
         return {"error":"Invalid annual observation"}
+
+@mcp.tool()
+def run_research(query: str, year: int, inputs: dict | None=None) -> dict:
+    """Execute one annual workflow. Review blocked, review and host_required tasks before proceeding."""
+    try:
+        return execute(query,year,inputs,cross_check_financials,get_annual_financials)
+    except (TypeError,KeyError,ValueError,AttributeError,OverflowError) as exc:
+        return {"error":str(exc)}
+
+@mcp.tool()
+def compare_valuations(industry: str, rows: list[dict]) -> dict:
+    """Compare DDM and justified P/B with paired assumptions and the same outcome dates."""
+    try:
+        return compare_models(industry,rows)
+    except (TypeError,KeyError,ValueError,AttributeError,OverflowError):
+        return {"error":"Check paired financial-sector assumptions and outcomes"}
 
 @mcp.tool()
 def valuation_backtest(industry: str, rows: list[dict]) -> dict:
