@@ -36,6 +36,8 @@ jobs:
 
   package:
     needs: verify
+    outputs:
+      bundle: ${{ steps.upload.outputs.artifact-id }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -44,15 +46,28 @@ jobs:
           persist-credentials: false
       - run: python3 ci/version.py
       - run: bash ci/package.sh
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: research-${{ github.sha }}
+          artifact-ids: ${{ needs.package.outputs.bundle }}
+          merge-multiple: true-${{ github.run_attempt }}
           path: dist/*
           if-no-files-found: error
           retention-days: 14
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - id: download
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: research-${{ github.sha }}
+          artifact-ids: ${{ steps.upload.outputs.artifact-id }}
+          merge-multiple: true
+          path: downloaded
+      - if: steps.download.outcome == 'failure'
+        run: sleep 12
+      - if: steps.download.outcome == 'failure'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ steps.upload.outputs.artifact-id }}
+          merge-multiple: true
           path: downloaded
       - name: Verify downloaded bundle and run its standalone engines
         working-directory: downloaded
@@ -84,7 +99,8 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: research-${{ github.sha }}
+          artifact-ids: ${{ needs.package.outputs.bundle }}
+          merge-multiple: true
           path: dist
       - name: Publish versioned release and verify asset digests
         env:
