@@ -160,6 +160,12 @@ probe(
     auto_sample,
     lambda x: x["metrics"]["operating_margin"]["status"] == "ok",
 )
+for symbol, provider, fy in [("AAPL", "apple", 2025), ("600519.SS", "eastmoney", 2024)]:
+    probe(
+        f"{symbol}-{provider}-{fy}",
+        lambda: server.cross_check_financials(symbol, provider, fy),
+        lambda x: x["status"] == "matched",
+    )
 for row in reversed(rows):
     level = (
         "notice"
